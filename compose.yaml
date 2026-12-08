@@ -1,0 +1,50 @@
+# ------------------------------------------------------------------
+# File        : compose.yaml
+# Description : design.itdice.net 스택. Universal Gateway(Traefik) 뒤에서 정적 파일을 서빙한다
+#               배포: git pull && docker compose up -d --build
+# Created     : 2026-12-08
+# Last Updated: 2026-12-08
+# ------------------------------------------------------------------
+name: itdice-design
+
+services:
+  web:
+    build: .
+    image: itdice-design:1.0.0
+    container_name: itdice-design-web
+    restart: unless-stopped
+    user: "1026:100"
+    read_only: true
+    tmpfs:
+      - /tmp:uid=1026,gid=100,mode=0700
+      - /var/cache/nginx:uid=1026,gid=100,mode=0700
+      - /run:uid=1026,gid=100,mode=0755
+    cap_drop:
+      - all
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - universal-gateway-service-network
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: universal-gateway-service-network
+      traefik.http.routers.itdice-design.rule: Host(`design.itdice.net`)
+      traefik.http.routers.itdice-design.entrypoints: https
+      traefik.http.routers.itdice-design.tls: "true"
+      traefik.http.routers.itdice-design.service: itdice-design
+      traefik.http.routers.itdice-design.middlewares: error-pages-gateway@file
+      traefik.http.services.itdice-design.loadbalancer.server.port: "8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+networks:
+  universal-gateway-service-network:
+    external: true

@@ -1,0 +1,9 @@
+# File        : .gitignore
+# Description : git에서 뺄 파일
+# Created     : 2026-12-08
+# Last Updated: 2026-12-08
+__pycache__/
+*.pyc
+node_modules/
+*.tgz
+.idea/

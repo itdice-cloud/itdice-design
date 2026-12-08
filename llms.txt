@@ -1,0 +1,11 @@
+# IT DICE Design
+
+> IT DICE 서비스 공용 디자인 리소스 팩. CSS 클래스는 `dc-`, 토큰은 `--dc-` 접두사.
+
+- [에이전트 규칙](AGENTS.md): 먼저 읽는다
+- [사용법](docs/usage.md): 링크, 파일 복사, Tailwind, 오프라인
+- [컴포넌트 마크업](docs/components.md)
+- [화면 구성](docs/layout.md)
+- [토큰](docs/tokens.md)
+- [원칙](docs/principles.md)
+- [새 리소스 추가](docs/extending.md)

@@ -1,0 +1,42 @@
+/*
+ * File        : src/css/components/screens.css
+ * Description : 전체 화면 패턴 (로그인, HTTP 오류, plexus 배경)
+ * Created     : 2026-12-08
+ * Last Updated: 2026-12-08
+ */
+.dc-frame { position: relative; overflow: hidden; background: var(--dc-color-surface); border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-lg); box-shadow: var(--dc-shadow-card); }
+.dc-page { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: var(--dc-space-4); }
+.dc-page > .dc-frame { width: 100%; max-width: 1180px; min-height: min(720px, calc(100svh - 32px)); }
+
+/* plexus: 로그인, 오류, 랜딩 첫 화면에만 쓴다. itdice.js가 그린다 */
+.dc-plexus { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--dc-color-fg); }
+
+.dc-login { display: grid; grid-template-columns: 1fr 1fr; }
+.dc-login__aside { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--dc-space-5); overflow: hidden; margin: 10px; padding: 40px; border: 1px solid var(--dc-color-line); border-radius: 20px; }
+.dc-login__aside > :not(canvas) { position: relative; }
+.dc-login__aside p { display: flex; flex-direction: column; font-size: var(--dc-text-lg); color: var(--dc-color-muted); }
+.dc-login__aside p b { font-size: 24px; color: var(--dc-color-fg); }
+.dc-login__form { display: flex; flex-direction: column; justify-content: center; gap: 14px; width: 100%; max-width: 360px; margin: 0 auto; padding: 40px 24px; }
+.dc-login__form a, .dc-login__form .dc-muted { font-size: 12.5px; }
+.dc-divider { display: flex; align-items: center; gap: var(--dc-space-3); font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
+.dc-divider::before, .dc-divider::after { content: ""; flex: 1; border-top: 1px solid var(--dc-color-line); }
+
+.dc-error { display: grid; grid-template-rows: auto 1fr auto; gap: var(--dc-space-5); padding: clamp(24px, 4.5vw, 56px); }
+.dc-error > :not(canvas) { position: relative; z-index: 1; }
+.dc-error::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--dc-color-surface) 0%, color-mix(in srgb, var(--dc-color-surface) 70%, transparent) 30%, transparent 55%); }
+.dc-error__body { align-self: end; display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+.dc-error__code { font-size: clamp(96px, 17vw, 184px); font-weight: 800; line-height: .9; letter-spacing: -.06em; }
+.dc-error__code--word { font-size: clamp(72px, 12vw, 140px); }
+.dc-error__body h1 { font-size: clamp(26px, 3.4vw, 40px); margin-top: var(--dc-space-2); }
+.dc-error__body p { margin-bottom: var(--dc-space-3); font-size: clamp(15px, 1.6vw, 18px); color: var(--dc-color-muted); }
+.dc-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; min-width: 0; font: 11px var(--dc-font-mono); color: var(--dc-color-muted); }
+.dc-meta span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-meta b { margin-right: 6px; color: var(--dc-color-fg); }
+.dc-meta i { font-style: normal; }
+
+@media (max-width: 720px) {
+  .dc-login { grid-template-columns: minmax(0, 1fr); }
+  .dc-login__aside { display: none; }
+  .dc-page > .dc-frame { border-radius: var(--dc-radius-md); }
+  .dc-error::after { background: linear-gradient(0deg, var(--dc-color-surface) 0%, color-mix(in srgb, var(--dc-color-surface) 85%, transparent) 45%, transparent 75%); }
+}

@@ -1,0 +1,66 @@
+/*
+ * File        : src/css/components/data.css
+ * Description : 표, 미터, 차트(라인·컬럼), 툴팁
+ * Created     : 2026-12-08
+ * Last Updated: 2026-12-08
+ */
+/* position: relative는 표 안의 .dc-sr이 스크롤 영역 밖으로 새는 것을 막는다 */
+.dc-scroll { position: relative; overflow-x: auto; }
+/* 카드 안의 넓은 표: 더 볼 내용이 있는 쪽 가장자리에 그림자 */
+.dc-card .dc-scroll {
+  --dc-edge: color-mix(in srgb, var(--dc-color-fg) 14%, transparent);
+  background:
+    linear-gradient(to right, var(--dc-color-surface) 40%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--dc-color-surface) 40%, transparent) right / 40px 100% no-repeat local,
+    linear-gradient(to right, var(--dc-edge), transparent) left / 14px 100% no-repeat scroll,
+    linear-gradient(to left, var(--dc-edge), transparent) right / 14px 100% no-repeat scroll;
+}
+.dc-table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.dc-table th, .dc-table td { padding: 10px; text-align: left; border-bottom: 1px solid var(--dc-color-line); }
+.dc-table thead th { font-size: var(--dc-text-xs); font-weight: 500; color: var(--dc-color-muted); }
+.dc-table tbody th { font-weight: 600; }
+.dc-table tbody tr:hover { background: var(--dc-color-sunken); }
+.dc-table tbody tr:last-child > * { border-bottom: 0; }
+.dc-table .dc-table__num { text-align: right; font-family: var(--dc-font-mono); }
+.dc-table .dc-table__actions { text-align: right; }
+.dc-table__actions .dc-btn { margin-left: 4px; }
+
+.dc-meter { display: inline-block; width: 64px; height: 8px; margin-right: 8px; overflow: hidden; background: var(--dc-color-sunken); border-radius: var(--dc-radius-pill); }
+.dc-meter i { display: block; height: 100%; background: var(--dc-color-chart-1); border-radius: inherit; }
+
+.dc-chart { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.dc-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dc-space-4); font-size: var(--dc-text-xs); }
+.dc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dc-legend span::before { content: ""; width: 16px; border-top: 2px solid var(--dc-color-chart-1); }
+.dc-legend .s2::before { border-top-color: var(--dc-color-chart-2); }
+.dc-legend .s3::before { border-top: 2px dashed var(--dc-color-chart-3); }
+.dc-legend em { margin-left: auto; font: normal 11px var(--dc-font-mono); color: var(--dc-color-muted); }
+.dc-chart__plot { position: relative; height: 200px; margin: 6px 6px 0 40px; }
+.dc-chart__grid span { position: absolute; left: 0; right: 0; border-top: 1px solid var(--dc-color-line); }
+.dc-chart__grid b { position: absolute; right: calc(100% + 10px); top: -8px; font: 400 11px var(--dc-font-mono); color: var(--dc-color-muted); }
+.dc-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.dc-chart__line { fill: none; stroke: var(--dc-color-chart-1); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.dc-chart__line.s2 { stroke: var(--dc-color-chart-2); }
+.dc-chart__line.s3 { stroke: var(--dc-color-chart-3); stroke-dasharray: 5 4; }
+.dc-chart__area { fill: color-mix(in srgb, var(--dc-color-chart-1) 6%, transparent); }
+/* hover 영역은 점과 점 사이를 빈틈없이 나눈다. --dc-at은 영역 안에서 점의 위치 */
+.dc-chart__hit { position: absolute; top: 0; bottom: 0; --dc-at: 50%; }
+.dc-chart__hit::before { content: ""; position: absolute; left: var(--dc-at); top: 0; bottom: 0; border-left: 1px dashed var(--dc-color-line-strong); opacity: 0; }
+.dc-chart__hit i { position: absolute; left: var(--dc-at); width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--dc-color-chart-1); box-shadow: 0 0 0 2px var(--dc-color-surface); opacity: 0; }
+.dc-chart__hit i.s2 { background: var(--dc-color-chart-2); }
+.dc-chart__hit i.s3 { background: var(--dc-color-chart-3); }
+.dc-chart__hit:hover::before, .dc-chart__hit:focus-visible::before, .dc-chart__hit:hover i, .dc-chart__hit:focus-visible i { opacity: 1; }
+/* 라벨은 데이터 점과 같은 x 위치(%)에 놓는다 */
+.dc-chart__x { position: relative; height: 16px; margin: 0 6px 0 40px; font: 11px var(--dc-font-mono); color: var(--dc-color-muted); }
+.dc-chart__x span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.dc-chart__table summary { cursor: pointer; font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
+.dc-chart__table[open] { max-height: 240px; overflow: auto; }
+
+.dc-columns { display: flex; gap: clamp(2px, .8vw, 8px); height: 240px; padding-top: 22px; }
+.dc-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; }
+.dc-col i { position: relative; flex: none; width: 100%; max-width: 18px; max-height: calc(100% - 28px); border-radius: var(--dc-radius-pill); background: var(--dc-color-line-strong); }
+.dc-col--peak i, .dc-col:hover i, .dc-col:focus-visible i { background: var(--dc-color-chart-1); }
+.dc-col b { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font: 700 11px var(--dc-font-mono); white-space: nowrap; }
+.dc-col span { font-size: var(--dc-text-xs); color: var(--dc-color-muted); white-space: nowrap; }
+
+.dc-tooltip { position: absolute; z-index: 100; display: flex; flex-direction: column; padding: 6px 10px; background: var(--dc-color-fg); color: var(--dc-color-surface); border-radius: var(--dc-radius-sm); font: 12px/1.5 var(--dc-font-mono); white-space: nowrap; pointer-events: none; }

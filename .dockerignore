@@ -1,0 +1,13 @@
+# File        : .dockerignore
+# Description : 이미지에 넣을 파일만 허용
+# Created     : 2026-12-08
+# Last Updated: 2026-12-08
+**
+!nginx.conf
+!dist
+!templates
+!docs
+!releases
+!AGENTS.md
+!llms.txt
+!README.md

@@ -1,0 +1,62 @@
+<!--
+File        : AGENTS.md
+Description : AI 에이전트용 디자인 규칙
+Created     : 2026-12-08
+Last Updated: 2026-12-08
+-->
+# AGENTS.md — IT DICE Design
+
+IT DICE 서비스의 UI를 만들거나 고치는 AI 에이전트를 위한 규칙이다. 이 문서의 규칙은 취향보다 우선한다.
+
+## 목표 모습
+
+![앱 셸의 구역과 클래스 이름](docs/images/anatomy.png)
+
+## 먼저 할 일
+
+1. CSS와 JS를 연결한다. 자체 reset, 자체 색 변수, 다른 UI 프레임워크를 함께 넣지 않는다.
+   ```html
+   <link rel="stylesheet" href="https://design.itdice.net/v1/itdice.css">
+   <script src="https://design.itdice.net/v1/itdice.js" defer></script>
+   ```
+   배포 전이거나 오프라인이면 `dist/`를 복사한다. 자세한 방법은 `docs/usage.md`.
+2. 화면 종류에 맞는 템플릿에서 시작한다: `templates/app-shell.html`, `login.html`, `error.html`, `landing.html`.
+3. 컴포넌트 마크업은 `docs/components.md`와 `templates/components.html`을 그대로 따른다. 클래스 이름을 추측하지 않는다.
+
+## 반드시 지킨다
+
+- 색, 간격, 모서리, 글꼴은 `var(--dc-…)` 토큰만 쓴다. hex, rgb 값을 직접 적지 않는다.
+- 클래스는 `dc-` 접두사의 것을 쓴다. 서비스 전용 클래스에는 `dc-`를 붙이지 않는다.
+- Light와 Dark 모두에서 확인한다. `color: black`, `background: white` 같은 고정값을 쓰지 않는다.
+- 360px 폭에서 가로 스크롤이 없어야 한다. 넓은 표는 `.dc-scroll`로 감싼다.
+- 화면마다 primary 버튼은 하나다. 삭제처럼 되돌릴 수 없는 동작은 `.dc-btn--danger`와 확인 대화상자를 쓴다.
+- 상태는 색만으로 표시하지 않는다. `.dc-badge`에 글자를 함께 적는다. ok/warn/err/info 색은 상태에만 쓴다.
+- 아이콘만 있는 버튼에는 `aria-label`을 단다. 입력창에는 `<label>`을 단다.
+- 코드, IP, ID, 수치 열은 고정폭(`<code>`, `.dc-mono`)으로 쓴다.
+- 상태(선택, 로딩, 복사 완료, 오류)가 바뀌어도 크기와 위치가 변하지 않게 한다.
+- 같은 서비스의 화면은 같은 상단바를 쓴다. 좁은 화면에서 이동 메뉴를 숨기지 않는다.
+- 동작하지 않는 UI(단축키 표시, 눌러도 반응 없는 버튼)를 두지 않는다.
+- 화면 문구는 `~해요`체로 짧게 쓴다. 오류는 무슨 일이 났는지와 다음에 할 일을 적는다.
+- 하단 문구는 `© <연도> IT DICE. All rights reserved.` 이다.
+
+## 하지 않는다
+
+- 그라데이션 배경, 글래스모피즘, 네온 효과
+- 이모지를 아이콘으로 쓰기. `dc-icon--*`를 쓴다
+- 로고를 다시 그리거나 비율, 각도, 사선 개수를 바꾸기. `dc-logo--*` 또는 `dist/logo/`를 쓴다
+- Inter 등 다른 글꼴 추가, 외부 CDN에서 글꼴·CSS·JS 불러오기
+- plexus 배경을 로그인, 오류, 소개 첫 화면 밖에서 쓰기
+- 카드 안에 카드 넣기, 그림자를 새로 정의하기
+- 차트에 y축 두 개, 시리즈 4개 이상, 무지개색
+
+## 필요한 것이 없을 때
+
+1. `docs/components.md`의 조합으로 해결되는지 먼저 본다.
+2. 안 되면 서비스 안에서 임의로 만들지 말고, `itdice-design` 저장소에 추가하는 방향을 사용자에게 제안한다. 절차는 `docs/extending.md`.
+
+## 끝내기 전 확인
+
+- [ ] 직접 적은 색 값이 없다
+- [ ] Light/Dark, 360px와 데스크톱에서 확인했다
+- [ ] 키보드만으로 조작되고 포커스 테두리가 보인다
+- [ ] 외부 도메인 요청이 `design.itdice.net`뿐이다

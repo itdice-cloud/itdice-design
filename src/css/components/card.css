@@ -1,0 +1,42 @@
+/*
+ * File        : src/css/components/card.css
+ * Description : 카드, KPI(stat), 목록, 코드 블록
+ * Created     : 2026-12-08
+ * Last Updated: 2026-12-08
+ */
+.dc-card {
+  display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  padding: var(--dc-space-5);
+  background: var(--dc-color-surface); border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-md); box-shadow: var(--dc-shadow-card);
+}
+.dc-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dc-space-2); min-height: 28px; }
+.dc-card__head h2, .dc-card__head h3 { font-size: 15px; }
+
+.dc-stat { gap: 6px; }
+.dc-stat header { display: flex; align-items: center; justify-content: space-between; color: var(--dc-color-muted); font-size: 12.5px; }
+.dc-stat strong { font-size: var(--dc-text-3xl); font-weight: 750; letter-spacing: -.025em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.dc-stat small { margin-left: 2px; font-size: .55em; font-weight: 500; color: var(--dc-color-muted); }
+.dc-delta { align-self: flex-start; font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
+.dc-delta--up, .dc-delta--down { padding: 1px 9px; border-radius: var(--dc-radius-pill); background: color-mix(in srgb, var(--dc-color-ok) 11%, transparent); }
+.dc-delta--down { background: color-mix(in srgb, var(--dc-color-err) 11%, transparent); }
+.dc-delta--up::before { content: "▲ "; font-size: 9px; color: var(--dc-color-ok); }
+.dc-delta--down::before { content: "▼ "; font-size: 9px; color: var(--dc-color-err); }
+.dc-iconbox { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border: 1px solid var(--dc-color-line); border-radius: 50%; color: var(--dc-color-fg); }
+
+.dc-list { list-style: none; }
+.dc-list > li { display: flex; align-items: center; gap: var(--dc-space-3); padding: 10px 0; border-bottom: 1px solid var(--dc-color-line); }
+.dc-list > li:last-child { border-bottom: 0; }
+.dc-list > li > div { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.dc-list b { font-weight: 600; }
+.dc-list div span, .dc-list time { font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
+
+.dc-code { overflow-x: auto; padding: 14px 16px; line-height: 1.7; background: var(--dc-color-sunken); border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-sm); }
+.dc-code .c { color: var(--dc-color-muted); font-style: italic; }
+.dc-code .p { color: var(--dc-color-muted); user-select: none; }
+.dc-code .k { font-weight: 700; }
+.dc-code .s { color: var(--dc-color-ok); }
+
+@media (max-width: 720px) {
+  .dc-card { padding: var(--dc-space-4); border-radius: 18px; }
+  .dc-stat strong { font-size: 24px; }
+}

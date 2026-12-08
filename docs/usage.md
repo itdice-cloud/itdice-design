@@ -1,0 +1,74 @@
+<!--
+File        : docs/usage.md
+Description : 서비스에서 쓰는 법
+Created     : 2026-12-08
+Last Updated: 2026-12-08
+-->
+# 사용법
+
+## 어떻게 가져가나
+
+```mermaid
+flowchart LR
+  src["itdice-design<br>tokens · src · assets"] -->|build.py| dist["dist/"]
+  dist -->|Docker| host["design.itdice.net/v1/"]
+  host -->|link · script| web["웹 서비스"]
+  dist -->|폴더 복사| offline["오프라인 · 내부 도구"]
+  dist -->|dist/error 복사| gw["게이트웨이 오류 페이지"]
+  dist -->|tailwind.css| tw["Tailwind v4 앱"]
+```
+
+## 파일
+
+| 파일 (`dist/`) | 내용 |
+|---|---|
+| `itdice.css` / `itdice.min.css` | 전부: 글꼴, reset, 토큰, 컴포넌트, 로고·아이콘 |
+| `itdice.tokens.css` | CSS 변수만 |
+| `itdice.js` | 선택 동작 (테마, 차트, 툴팁, 대화상자, plexus) |
+| `tailwind.css` | Tailwind v4 테마 |
+| `tokens.json` | 토큰 원본 |
+| `fonts/` `logo/` `favicon/` | 에셋 |
+| `error/<ko\|en>/<code>.html` | 외부 요청 없는 오류 페이지 |
+
+## 1. design.itdice.net (배포 후)
+
+```html
+<link rel="stylesheet" href="https://design.itdice.net/v1/itdice.min.css">
+<script src="https://design.itdice.net/v1/itdice.js" defer></script>
+```
+
+- `/v1/`: 최신 1.x. 호환되는 수정이 자동으로 반영된다.
+- `/v1.0.0/`: 릴리스한 버전만 있다. 바뀌지 않는다.
+- 글꼴은 `https://*.itdice.net`에서만 불러올 수 있다(CORS). 그 밖의 주소(`localhost` 포함)에서는 시스템 글꼴로 보인다. 같은 글꼴이 필요하면 아래 2번으로 자체 서빙한다.
+- 서비스에 CSP가 있으면 `style-src`, `script-src`, `font-src`에 `https://design.itdice.net`을, `img-src`에 `data:`를 허용한다(로고와 아이콘이 data URI다).
+
+## 2. 파일 복사
+
+`dist/`를 통째로 서비스의 정적 폴더에 복사한다. CSS가 글꼴을 상대 경로(`fonts/…`)로 찾으므로 구조를 유지한다. 복사한 버전은 `itdice.css` 첫 줄에 적혀 있다.
+
+## Tailwind v4
+
+```css
+@import "tailwindcss";
+@import "./vendor/itdice/tailwind.css";   /* dist/를 복사한 위치 */
+```
+
+`bg-dc-surface`, `text-dc-muted`, `rounded-dc-md`, `shadow-dc-card`, `font-dc-mono`처럼 쓴다. 컴포넌트 클래스(`dc-btn` 등)도 쓰려면 `itdice.css`를 함께 불러온다.
+
+## 테마
+
+기본은 OS 설정을 따른다. 고정하려면 `<html data-theme="light">` 또는 `"dark"`. 저장한 선택이 있을 때 깜박임을 없애려면 `<head>` 맨 앞에 넣는다.
+
+```html
+<script>try{var t=localStorage.getItem("dc-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+```
+
+선택은 도메인(origin)별로 저장되므로 서비스끼리 공유되지 않는다.
+
+## 덮어쓰기
+
+모든 스타일이 `@layer dc.*` 안에 있어서, 서비스의 일반 CSS가 선택자 우선순위와 상관없이 이긴다. 그래도 색과 모서리는 토큰을 쓴다.
+
+## 지원 브라우저
+
+`light-dark()`, `color-mix()`, `@layer`, popover를 쓴다. Chrome/Edge 123+, Safari 17.5+, Firefox 125+ 기준이다. 실제 확인은 Chrome에서만 했다.

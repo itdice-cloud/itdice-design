@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+File        : templates/landing.html
+Description : 서비스 소개(랜딩) 화면
+              서비스에 복사한 뒤 ../dist/ 를 https://design.itdice.net/v1/ 로 바꾼다.
+Created     : 2026-12-08
+Last Updated: 2026-12-08
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eceded" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+<title>IT DICE Cloud · IT DICE</title>
+<link rel="icon" href="../dist/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../dist/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../dist/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="../dist/itdice.css">
+<script src="../dist/itdice.js"></script>
+</head>
+<body>
+<header class="dc-topbar">
+  <a class="dc-brand" href="#todo"><span class="dc-logo dc-logo--full" role="img" aria-label="IT DICE"></span><span class="dc-brand__svc">Cloud</span></a>
+  <nav class="dc-gnb" aria-label="주 메뉴"><a href="app-shell.html">콘솔</a><a href="components.html">컴포넌트</a><a href="landing.html" aria-current="page">소개</a></nav>
+  <div class="dc-topbar__end"><button class="dc-btn dc-btn--ghost dc-btn--icon" type="button" data-dc-theme-toggle aria-label="테마 전환"><i class="dc-icon dc-icon--theme" aria-hidden="true"></i></button><button class="dc-avatar" type="button" popovertarget="user-menu" aria-label="계정 메뉴">AD</button></div>
+</header>
+<div class="dc-menu" id="user-menu" popover><a href="#todo"><i class="dc-icon dc-icon--user" aria-hidden="true"></i>내 계정</a><a href="#todo"><i class="dc-icon dc-icon--gear" aria-hidden="true"></i>설정</a><hr><a href="login.html"><i class="dc-icon dc-icon--power" aria-hidden="true"></i>로그아웃</a></div>
+<main class="dc-container">
+  <section class="dc-frame dc-error" style="min-height:520px">
+    <canvas class="dc-plexus" aria-hidden="true"></canvas>
+    <header></header>
+    <div class="dc-error__body">
+      <h1>내 머신과 서비스를 한 곳에서</h1>
+      <p>IT DICE Cloud는 집과 사무실의 컴퓨터를 하나로 이어요.</p>
+      <div class="dc-row"><a class="dc-btn dc-btn--primary dc-btn--lg" href="login.html">로그인</a><a class="dc-btn dc-btn--secondary dc-btn--lg" href="#todo">문서 보기</a></div>
+    </div>
+  </section>
+  <div class="dc-grid dc-grid--3"><article class="dc-card"><span class="dc-iconbox"><i class="dc-icon dc-icon--monitor" aria-hidden="true"></i></span><h3>원격 데스크톱</h3><p class="dc-muted">브라우저에서 바로 내 컴퓨터에 접속해요.</p></article><article class="dc-card"><span class="dc-iconbox"><i class="dc-icon dc-icon--route" aria-hidden="true"></i></span><h3>게이트웨이</h3><p class="dc-muted">하나의 입구에서 모든 서비스로 연결해요.</p></article><article class="dc-card"><span class="dc-iconbox"><i class="dc-icon dc-icon--key" aria-hidden="true"></i></span><h3>통합 로그인</h3><p class="dc-muted">계정 하나로 여러 서비스를 써요.</p></article></div>
+</main>
+<footer class="dc-footer">
+  <div class="dc-footer__brand"><span class="dc-logo dc-logo--full" role="img" aria-label="IT DICE"></span><span>© 2026 IT DICE. All rights reserved.</span></div>
+  <nav aria-label="하단 메뉴"><a href="#todo">서비스 상태</a><a href="#todo">문서</a><a href="#todo">개인정보처리방침</a></nav>
+  <span class="dc-footer__version">Cloud v1.0.0</span>
+</footer>
+</body>
+</html>
