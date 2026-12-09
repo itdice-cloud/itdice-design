@@ -4,7 +4,7 @@ File        : templates/app-shell.html
 Description : 앱 셸 + 대시보드 (샘플 데이터)
               서비스에 복사한 뒤 ../dist/ 를 https://design.itdice.net/v1/ 로 바꾼다.
 Created     : 2026-12-08
-Last Updated: 2026-12-08
+Last Updated: 2026-12-09
 -->
 <html lang="ko">
 <head>
@@ -20,6 +20,8 @@ Last Updated: 2026-12-08
 <script src="../dist/itdice.js"></script>
 </head>
 <body>
+<!-- href="#todo": 아직 연결하지 않은 자리. 서비스에서 실제 주소로 바꾼다 -->
+<span id="todo" hidden></span>
 <a class="dc-skip" href="#main">본문 바로가기</a>
 <div class="dc-menu" id="user-menu" popover><a href="#todo"><i class="dc-icon dc-icon--user" aria-hidden="true"></i>내 계정</a><a href="#todo"><i class="dc-icon dc-icon--gear" aria-hidden="true"></i>설정</a><hr><a href="login.html"><i class="dc-icon dc-icon--power" aria-hidden="true"></i>로그아웃</a></div>
 <div class="dc-shell">
@@ -48,7 +50,7 @@ Last Updated: 2026-12-08
   </div>
   <section class="dc-card">
     <header class="dc-card__head"><h2>머신</h2><div class="dc-tabs" id="filter" role="group" aria-label="필터" data-dc-toggle-group><button type="button" aria-pressed="true">전체 3</button><button type="button" aria-pressed="false">온라인 2</button><button type="button" aria-pressed="false">절전 1</button></div></header>
-    <div class="dc-scroll"><table class="dc-table"><thead><tr><th>이름</th><th>프로토콜</th><th>상태</th><th>IP</th><th>CPU</th><th><span class="dc-sr">동작</span></th></tr></thead><tbody><tr><th scope="row">workstation-01</th><td><code>RDP</code></td><td><span class="dc-badge dc-badge--ok">온라인</span></td><td class="dc-mono">192.0.2.11</td><td><span class="dc-meter" aria-hidden="true"><i style="width:62%"></i></span><span class="dc-mono">62%</span></td><td class="dc-table__actions"><button class="dc-btn dc-btn--secondary dc-btn--sm" type="button">접속</button><button class="dc-btn dc-btn--ghost dc-btn--icon dc-btn--sm" type="button" popovertarget="row-menu" aria-label="workstation-01 더보기"><i class="dc-icon dc-icon--more" aria-hidden="true"></i></button></td></tr><tr><th scope="row">build-server</th><td><code>SSH</code></td><td><span class="dc-badge dc-badge--warn">부하 높음</span></td><td class="dc-mono">192.0.2.24</td><td><span class="dc-meter" aria-hidden="true"><i style="width:91%"></i></span><span class="dc-mono">91%</span></td><td class="dc-table__actions"><button class="dc-btn dc-btn--secondary dc-btn--sm" type="button">접속</button><button class="dc-btn dc-btn--ghost dc-btn--icon dc-btn--sm" type="button" popovertarget="row-menu" aria-label="build-server 더보기"><i class="dc-icon dc-icon--more" aria-hidden="true"></i></button></td></tr><tr><th scope="row">lab-mini</th><td><code>RDP</code></td><td><span class="dc-badge dc-badge--off">절전</span></td><td class="dc-mono">192.0.2.37</td><td><span class="dc-meter" aria-hidden="true"><i style="width:0%"></i></span><span class="dc-mono">0%</span></td><td class="dc-table__actions"><button class="dc-btn dc-btn--secondary dc-btn--sm" type="button">깨우기</button><button class="dc-btn dc-btn--ghost dc-btn--icon dc-btn--sm" type="button" popovertarget="row-menu" aria-label="lab-mini 더보기"><i class="dc-icon dc-icon--more" aria-hidden="true"></i></button></td></tr></tbody></table></div>
+    <div class="dc-scroll"><table class="dc-table"><thead><tr><th>이름</th><th>프로토콜</th><th>상태</th><th>IP</th><th>CPU</th><th><span class="dc-sr">동작</span></th></tr></thead><tbody><tr><th scope="row">workstation-01</th><td><code>RDP</code></td><td><span class="dc-badge dc-badge--ok">온라인</span></td><td class="dc-mono">192.0.2.11</td><td><span class="dc-meter" aria-hidden="true"><i style="width:62%"></i></span><span class="dc-mono">62%</span></td><td class="dc-table__actions"><button class="dc-btn dc-btn--secondary dc-btn--sm" type="button">접속</button><button class="dc-btn dc-btn--ghost dc-btn--icon dc-btn--sm" type="button" popovertarget="row-menu" aria-label="workstation-01 더보기"><i class="dc-icon dc-icon--more" aria-hidden="true"></i></button></td></tr><tr><th scope="row">build-server</th><td><code>SSH</code></td><td><span class="dc-badge dc-badge--warn">부하 높음</span></td><td class="dc-mono">192.0.2.24</td><td><span class="dc-meter" aria-hidden="true"><i style="width:91%"></i></span><span class="dc-mono">91%</span></td><td class="dc-table__actions"><button class="dc-btn dc-btn--secondary dc-btn--sm" type="button">접속</button><button class="dc-btn dc-btn--ghost dc-btn--icon dc-btn--sm" type="button" popovertarget="row-menu" aria-label="build-server 더보기"><i class="dc-icon dc-icon--more" aria-hidden="true"></i></button></td></tr><tr><th scope="row">lab-mini</th><td><code>RDP</code></td><td><span class="dc-badge dc-badge--off">절전</span></td><td class="dc-mono">192.0.2.37</td><td><span class="dc-meter" aria-hidden="true"><i style="width:0"></i></span><span class="dc-mono">0%</span></td><td class="dc-table__actions"><button class="dc-btn dc-btn--secondary dc-btn--sm" type="button">깨우기</button><button class="dc-btn dc-btn--ghost dc-btn--icon dc-btn--sm" type="button" popovertarget="row-menu" aria-label="lab-mini 더보기"><i class="dc-icon dc-icon--more" aria-hidden="true"></i></button></td></tr></tbody></table></div>
     <div class="dc-menu" id="row-menu" popover><button type="button"><i class="dc-icon dc-icon--edit" aria-hidden="true"></i>설정 편집</button><button type="button"><i class="dc-icon dc-icon--power" aria-hidden="true"></i>절전</button><hr><button type="button"><i class="dc-icon dc-icon--trash" aria-hidden="true"></i>삭제</button></div>
   </section>
   <section class="dc-card"><header class="dc-card__head"><h2>최근 활동</h2></header><ul class="dc-list"><li><span class="dc-iconbox"><i class="dc-icon dc-icon--user" aria-hidden="true"></i></span><div><b>workstation-01에 접속</b><span>RDP · 192.0.2.101</span></div><time>14:32</time></li><li><span class="dc-iconbox"><i class="dc-icon dc-icon--power" aria-hidden="true"></i></span><div><b>lab-mini 절전 전환</b><span>자동 정책</span></div><time>13:05</time></li><li><span class="dc-iconbox"><i class="dc-icon dc-icon--key" aria-hidden="true"></i></span><div><b>SSH 키 교체</b><span>build-server</span></div><time>어제</time></li></ul></section>
@@ -60,7 +62,7 @@ Last Updated: 2026-12-08
 </footer>
 </div>
 <script>
-var PERIODS = {
+const PERIODS = {
   "24h": { title: "시각", labels: ["00", "02", "04", "06", "08", "10", "12", "14", "16", "18", "20", "22"],
            rx: [12, 9, 7, 8, 18, 31, 38, 34, 41, 36, 27, 19], tx: [6, 5, 4, 4, 9, 15, 22, 19, 24, 26, 17, 11] },
   "7d":  { title: "요일", labels: ["월", "화", "수", "목", "금", "토", "일"],
@@ -69,7 +71,7 @@ var PERIODS = {
            rx: [1320, 1480, 1610, 1550, 690], tx: [760, 820, 940, 900, 410] }
 };
 function traffic(key) {
-  var d = PERIODS[key];
+  const d = PERIODS[key];
   ITDice.lineChart(document.getElementById("traffic"), {
     title: d.title, unit: "GB", labels: d.labels,
     series: [{ name: "수신", values: d.rx }, { name: "송신", values: d.tx }]
@@ -78,9 +80,9 @@ function traffic(key) {
 traffic("24h");
 document.getElementById("period").addEventListener("dc-change", function (e) { traffic(e.detail.button.textContent); });
 document.getElementById("filter").addEventListener("dc-change", function (e) {
-  var want = e.detail.button.textContent.split(" ")[0];
+  const want = e.detail.button.textContent.split(" ")[0];
   document.querySelectorAll(".dc-table tbody tr").forEach(function (row) {
-    var asleep = row.querySelector(".dc-badge--off") !== null;
+    const asleep = row.querySelector(".dc-badge--off") !== null;
     row.hidden = (want === "온라인" && asleep) || (want === "절전" && !asleep);
   });
 });

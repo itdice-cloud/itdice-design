@@ -2,10 +2,10 @@
  * File        : src/css/components/screens.css
  * Description : 전체 화면 패턴 (로그인, HTTP 오류, plexus 배경)
  * Created     : 2026-12-08
- * Last Updated: 2026-12-08
+ * Last Updated: 2026-12-09
  */
 .dc-frame { position: relative; overflow: hidden; background: var(--dc-color-surface); border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-lg); box-shadow: var(--dc-shadow-card); }
-.dc-page { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: var(--dc-space-4); }
+.dc-page { display: grid; place-items: center; min-height: 100svh; padding: var(--dc-space-4); }
 .dc-page > .dc-frame { width: 100%; max-width: 1180px; min-height: min(720px, calc(100svh - 32px)); }
 
 /* plexus: 로그인, 오류, 랜딩 첫 화면에만 쓴다. itdice.js가 그린다 */
@@ -17,7 +17,7 @@
 .dc-login__aside p { display: flex; flex-direction: column; font-size: var(--dc-text-lg); color: var(--dc-color-muted); }
 .dc-login__aside p b { font-size: 24px; color: var(--dc-color-fg); }
 .dc-login__form { display: flex; flex-direction: column; justify-content: center; gap: 14px; width: 100%; max-width: 360px; margin: 0 auto; padding: 40px 24px; }
-.dc-login__form a, .dc-login__form .dc-muted { font-size: 12.5px; }
+.dc-login__form a, .dc-login__form .dc-muted { font-size: var(--dc-text-xs); }
 .dc-divider { display: flex; align-items: center; gap: var(--dc-space-3); font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
 .dc-divider::before, .dc-divider::after { content: ""; flex: 1; border-top: 1px solid var(--dc-color-line); }
 

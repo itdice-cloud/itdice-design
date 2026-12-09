@@ -4,7 +4,7 @@ File        : templates/login.html
 Description : 로그인 화면. 폼 action과 SSO 링크는 서비스에서 채운다
               서비스에 복사한 뒤 ../dist/ 를 https://design.itdice.net/v1/ 로 바꾼다.
 Created     : 2026-12-08
-Last Updated: 2026-12-08
+Last Updated: 2026-12-09
 -->
 <html lang="ko">
 <head>
@@ -20,6 +20,8 @@ Last Updated: 2026-12-08
 <script src="../dist/itdice.js"></script>
 </head>
 <body class="dc-page">
+<!-- href="#todo": 아직 연결하지 않은 자리. 서비스에서 실제 주소로 바꾼다 -->
+<span id="todo" hidden></span>
 <main class="dc-frame dc-login">
   <div class="dc-login__aside">
     <canvas class="dc-plexus" aria-hidden="true"></canvas>

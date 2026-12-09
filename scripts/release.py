@@ -5,7 +5,7 @@
 #               python3 scripts/release.py prepare 1.0.1   버전 반영 + dist/ + releases/<버전>/
 #               python3 scripts/release.py check           배포해도 되는 상태인지 검사
 # Created     : 2026-12-08
-# Last Updated: 2026-12-08
+# Last Updated: 2026-12-09
 # ------------------------------------------------------------------
 import hashlib
 import json
@@ -35,7 +35,7 @@ def build(*args):
 def snapshot():
     """빌드 결과물의 지문"""
     digest = hashlib.sha256()
-    files = sorted(p for p in (ROOT / "dist").rglob("*") if p.is_file()) + [ROOT / "docs/tokens.md"]
+    files = sorted(p for p in (ROOT / "dist").rglob("*") if p.is_file()) + [ROOT / "docs/tokens.md", ROOT / "src/css/tokens.generated.css"]
     for path in files:
         digest.update(str(path.relative_to(ROOT)).encode() + b"\0" + path.read_bytes())
     return digest.hexdigest()

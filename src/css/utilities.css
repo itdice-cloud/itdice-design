@@ -2,7 +2,7 @@
  * File        : src/css/utilities.css
  * Description : 배치 보조 클래스. 로고·아이콘 클래스는 scripts/build.py가 뒤에 덧붙인다
  * Created     : 2026-12-08
- * Last Updated: 2026-12-08
+ * Last Updated: 2026-12-09
  */
 .dc-grid { display: grid; gap: 14px; align-items: stretch; }
 .dc-grid > * { min-width: 0; }
@@ -15,7 +15,7 @@
 .dc-row--between { justify-content: space-between; }
 .dc-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .dc-muted { color: var(--dc-color-muted); }
-.dc-mono { font-family: var(--dc-font-mono); font-variant-numeric: tabular-nums; }
+.dc-mono { font-family: var(--dc-font-mono), monospace; font-variant-numeric: tabular-nums; }
 .dc-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 1100px) {

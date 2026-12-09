@@ -2,7 +2,7 @@
 File        : docs/components.md
 Description : 컴포넌트 마크업
 Created     : 2026-12-08
-Last Updated: 2026-12-08
+Last Updated: 2026-12-09
 -->
 # 컴포넌트
 
@@ -10,7 +10,7 @@ Last Updated: 2026-12-08
 
 ## Button
 
-<img src="images/c-button.png" alt="버튼 종류, 크기, 로딩, 비활성" width="640">
+<img src="images/c-button.png" alt="버튼 종류, 크기, 로딩, 비활성">
 
 ```html
 <button class="dc-btn dc-btn--primary">저장</button>
@@ -27,7 +27,7 @@ Last Updated: 2026-12-08
 
 ## Card, Stat
 
-<img src="images/c-card.png" alt="KPI 카드와 목록 카드" width="640">
+<img src="images/c-card.png" alt="KPI 카드와 목록 카드">
 
 ```html
 <section class="dc-card">
@@ -54,7 +54,7 @@ Last Updated: 2026-12-08
 
 ## Field
 
-<img src="images/c-field.png" alt="입력 필드, 오류 상태, 체크와 스위치" width="640">
+<img src="images/c-field.png" alt="입력 필드, 오류 상태, 체크와 스위치">
 
 ```html
 <label class="dc-field"><span>머신 이름</span><input class="dc-input"><small>도움말</small></label>
@@ -74,7 +74,7 @@ Last Updated: 2026-12-08
 
 ## Table
 
-<img src="images/c-table.png" alt="머신 표" width="640">
+<img src="images/c-table.png" alt="머신 표">
 
 ```html
 <div class="dc-scroll">
@@ -94,7 +94,7 @@ Last Updated: 2026-12-08
 
 ## Chart
 
-<img src="images/c-chart.png" alt="선 차트와 컬럼 차트" width="640">
+<img src="images/c-chart.png" alt="선 차트와 컬럼 차트">
 
 `itdice.js`가 필요하다.
 
@@ -116,7 +116,7 @@ ITDice.columnChart(element, { unit: "h", labels: ["월", "화"], values: [5.2, 6
 
 ## Badge, Alert, Toast
 
-<img src="images/c-feedback.png" alt="배지, 알림, 빈 상태, 로딩" width="640">
+<img src="images/c-feedback.png" alt="배지, 알림, 빈 상태, 로딩">
 
 ```html
 <span class="dc-badge dc-badge--ok">정상</span>   <!-- --ok --warn --err --info --off -->
@@ -142,7 +142,7 @@ ITDice.columnChart(element, { unit: "h", labels: ["월", "화"], values: [5.2, 6
 
 ## Dialog, Menu
 
-<img src="images/c-overlay.png" alt="확인 대화상자, 메뉴, 토스트" width="640">
+<img src="images/c-overlay.png" alt="확인 대화상자, 메뉴, 토스트">
 
 ```html
 <button class="dc-btn dc-btn--secondary" data-dc-open="#confirm">삭제</button>
@@ -161,7 +161,7 @@ ITDice.columnChart(element, { unit: "h", labels: ["월", "화"], values: [5.2, 6
 
 ## Segmented, Tabs, Pagination, Breadcrumb
 
-<img src="images/c-nav.png" alt="탭, 페이지네이션, 코드 블록" width="640">
+<img src="images/c-nav.png" alt="탭, 페이지네이션, 코드 블록">
 
 ```html
 <div class="dc-segmented" role="group" aria-label="기간" data-dc-toggle-group>

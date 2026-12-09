@@ -1225,7 +1225,7 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -.015em; }
 h1 { font-size: var(--dc-text-2xl); font-weight: 750; }
 h2 { font-size: var(--dc-text-xl); font-weight: 750; }
 h3, h4 { font-size: var(--dc-text-lg); }
-code, kbd, pre, samp, time { font-family: var(--dc-font-mono); font-size: .92em; font-variant-numeric: tabular-nums; }
+code, kbd, pre, samp, time { font-family: var(--dc-font-mono), monospace; font-size: .92em; font-variant-numeric: tabular-nums; }
 kbd { border: 1px solid var(--dc-color-line-strong); border-radius: var(--dc-radius-xs); padding: 1px 6px; font-size: 11px; color: var(--dc-color-muted); white-space: nowrap; }
 img, svg, canvas { max-width: 100%; }
 :focus-visible { outline: 2px solid var(--dc-color-accent); outline-offset: 2px; }
@@ -1283,7 +1283,7 @@ img, svg, canvas { max-width: 100%; }
 .dc-card__head h2, .dc-card__head h3 { font-size: 15px; }
 
 .dc-stat { gap: 6px; }
-.dc-stat header { display: flex; align-items: center; justify-content: space-between; color: var(--dc-color-muted); font-size: 12.5px; }
+.dc-stat header { display: flex; align-items: center; justify-content: space-between; color: var(--dc-color-muted); font-size: var(--dc-text-sm); }
 .dc-stat strong { font-size: var(--dc-text-3xl); font-weight: 750; letter-spacing: -.025em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .dc-stat small { margin-left: 2px; font-size: .55em; font-weight: 500; color: var(--dc-color-muted); }
 .dc-delta { align-self: flex-start; font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
@@ -1311,14 +1311,14 @@ img, svg, canvas { max-width: 100%; }
   .dc-stat strong { font-size: 24px; }
 }
 .dc-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.dc-field > span { font-size: 12.5px; font-weight: 600; }
+.dc-field > span { font-size: var(--dc-text-sm); font-weight: 600; }
 .dc-field small { font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
 .dc-fieldrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--dc-space-3); }
 .dc-input { width: 100%; height: var(--dc-size-control); padding: 0 12px; background: var(--dc-color-surface); border: 1px solid var(--dc-color-line-strong); border-radius: var(--dc-radius-sm); }
 textarea.dc-input { height: auto; padding: 8px 12px; resize: vertical; }
 .dc-input:focus { outline: 2px solid var(--dc-color-accent); outline-offset: -1px; border-color: transparent; }
 .dc-input:disabled { background: var(--dc-color-sunken); color: var(--dc-color-muted); cursor: not-allowed; }
-.dc-input--mono { font-family: var(--dc-font-mono); }
+.dc-input--mono { font-family: var(--dc-font-mono), monospace; }
 .dc-field--invalid .dc-input { border-color: var(--dc-color-err); }
 .dc-field--invalid small { color: var(--dc-color-err); }
 .dc-field--invalid small::before { content: "! "; font: 700 12px var(--dc-font-mono); }
@@ -1350,7 +1350,7 @@ textarea.dc-input { height: auto; padding: 8px 12px; resize: vertical; }
 .dc-table tbody th { font-weight: 600; }
 .dc-table tbody tr:hover { background: var(--dc-color-sunken); }
 .dc-table tbody tr:last-child > * { border-bottom: 0; }
-.dc-table .dc-table__num { text-align: right; font-family: var(--dc-font-mono); }
+.dc-table .dc-table__num { text-align: right; font-family: var(--dc-font-mono), monospace; }
 .dc-table .dc-table__actions { text-align: right; }
 .dc-table__actions .dc-btn { margin-left: 4px; }
 
@@ -1438,12 +1438,12 @@ dialog.dc-dialog::backdrop { background: rgb(0 0 0 / .45); }
 /* 대화상자가 열려 있으면 뒤 화면을 스크롤하지 않는다 */
 html:has(dialog.dc-dialog:modal) { overflow: hidden; }
 dialog.dc-dialog { overscroll-behavior: contain; }
-.dc-shell { display: grid; grid-template: "top top" var(--dc-size-topbar) "side main" 1fr "foot foot" auto / var(--dc-size-rail) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.dc-shell { display: grid; grid-template: "header header" var(--dc-size-topbar) "side main" 1fr "footer footer" auto / var(--dc-size-rail) minmax(0, 1fr); min-height: 100dvh; }
 .dc-skip { position: absolute; left: -9999px; }
 .dc-skip:focus { left: var(--dc-space-3); top: var(--dc-space-3); z-index: 100; padding: 8px 12px; background: var(--dc-color-surface); border-radius: var(--dc-radius-sm); }
 
 /* 상단바 높이는 어떤 화면에서도 같다. 셸 밖에서 써도 동일해야 메뉴 이동 때 흔들리지 않는다 */
-.dc-topbar { grid-area: top; position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: var(--dc-space-5); height: var(--dc-size-topbar); min-width: 0; padding: 0 20px; background: var(--dc-color-bg); }
+.dc-topbar { grid-area: header; position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: var(--dc-space-5); height: var(--dc-size-topbar); min-width: 0; padding: 0 20px; background: var(--dc-color-bg); }
 .dc-brand { display: inline-flex; flex: none; align-items: center; gap: 10px; text-decoration: none; }
 /* 서비스 이름 길이와 상관없이 GNB가 같은 자리에서 시작한다 */
 .dc-topbar .dc-brand { min-width: 200px; }
@@ -1461,9 +1461,9 @@ dialog.dc-dialog { overscroll-behavior: contain; }
 button.dc-avatar:hover { border-color: var(--dc-color-line-strong); }
 
 /* 긴 화면에서도 메뉴가 남아 있게 고정한다 */
-.dc-side { grid-area: side; position: sticky; top: var(--dc-size-topbar); align-self: start; height: calc(100vh - var(--dc-size-topbar)); height: calc(100dvh - var(--dc-size-topbar)); overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; justify-content: space-between; gap: var(--dc-space-5); padding: 8px 10px 24px 14px; }
+.dc-side { grid-area: side; position: sticky; top: var(--dc-size-topbar); align-self: start; height: calc(100dvh - var(--dc-size-topbar)); overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; justify-content: space-between; gap: var(--dc-space-5); padding: 8px 10px 24px 14px; }
 .dc-side nav { display: flex; flex-direction: column; align-items: center; gap: var(--dc-space-2); }
-.dc-side__item { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; width: 68px; min-height: 62px; padding: 4px; border-radius: 18px; color: var(--dc-color-muted); font-size: 10.5px; line-height: 1.2; text-align: center; text-decoration: none; }
+.dc-side__item { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; width: 68px; min-height: 62px; padding: 4px; border-radius: 18px; color: var(--dc-color-muted); font-size: 11px; line-height: 1.2; text-align: center; text-decoration: none; }
 .dc-side__item .dc-icon { width: 19px; height: 19px; }
 .dc-side__item:hover { background: var(--dc-color-sunken); color: var(--dc-color-fg); }
 /* 선택 상태는 색으로만 표시한다. 굵기를 바꾸면 글자 폭이 변한다 */
@@ -1480,23 +1480,23 @@ button.dc-avatar:hover { border-color: var(--dc-color-line-strong); }
 .dc-segmented { display: inline-flex; gap: 2px; padding: 2px; background: var(--dc-color-surface); border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-pill); }
 .dc-segmented button { height: 34px; padding: 0 12px; border-radius: var(--dc-radius-pill); font: 12px var(--dc-font-mono); color: var(--dc-color-muted); }
 .dc-tabs { display: flex; flex-wrap: wrap; gap: 2px; }
-.dc-tabs button { padding: 4px 10px; border-radius: var(--dc-radius-pill); font-size: 12.5px; color: var(--dc-color-muted); }
+.dc-tabs button { padding: 4px 10px; border-radius: var(--dc-radius-pill); font-size: var(--dc-text-sm); color: var(--dc-color-muted); }
 .dc-segmented button[aria-pressed="true"], .dc-tabs button[aria-pressed="true"] { background: var(--dc-color-accent); color: var(--dc-color-on-accent); }
 .dc-pager { display: flex; flex-wrap: wrap; gap: 4px; }
-.dc-pager button, .dc-pager a { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-pill); font-size: 12.5px; text-decoration: none; }
+.dc-pager button, .dc-pager a { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-pill); font-size: var(--dc-text-sm); text-decoration: none; }
 .dc-pager [aria-current="page"] { background: var(--dc-color-accent); border-color: var(--dc-color-accent); color: var(--dc-color-on-accent); }
 .dc-pager :disabled { opacity: .38; }
 .dc-segmented button[aria-pressed="false"]:hover, .dc-tabs button[aria-pressed="false"]:hover,
 .dc-pager button:not(:disabled):not([aria-current]):hover, .dc-pager a:not([aria-current]):hover { background: var(--dc-color-sunken); color: var(--dc-color-fg); }
 .dc-container { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 1180px; margin: 0 auto; padding: var(--dc-space-4); }
 
-.dc-footer { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dc-space-4); padding: 20px 24px; font-size: 12.5px; color: var(--dc-color-muted); }
+.dc-footer { grid-area: footer; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--dc-space-4); padding: 20px 24px; font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
 .dc-footer__brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dc-space-4); }
 .dc-footer__brand .dc-logo { color: var(--dc-color-fg); }
 .dc-footer nav { display: flex; flex-wrap: wrap; gap: var(--dc-space-4); }
 .dc-footer nav a { text-decoration: none; }
 .dc-footer nav a:hover { color: var(--dc-color-fg); text-decoration: underline; }
-.dc-footer__version { font-family: var(--dc-font-mono); }
+.dc-footer__version { font-family: var(--dc-font-mono), monospace; }
 
 @media (max-width: 1100px) {
   .dc-topbar { gap: var(--dc-space-3); }
@@ -1510,7 +1510,7 @@ button.dc-avatar:hover { border-color: var(--dc-color-line-strong); }
   .dc-search { width: 150px; }
 }
 @media (max-width: 720px) {
-  .dc-shell { grid-template: "top" auto "side" auto "main" 1fr "foot" auto / minmax(0, 1fr); }
+  .dc-shell { grid-template: "header" auto "side" auto "main" 1fr "footer" auto / minmax(0, 1fr); }
   /* 좁은 화면: 고정하지 않고, GNB는 둘째 줄에 둔다 (숨기지 않는다) */
   .dc-topbar { position: static; gap: 10px; padding: 0 12px; }
   .dc-topbar:has(.dc-gnb) { flex-wrap: wrap; align-content: center; row-gap: 4px; height: 112px; }
@@ -1523,7 +1523,7 @@ button.dc-avatar:hover { border-color: var(--dc-color-line-strong); }
   .dc-main { padding: 8px 12px 32px; }
 }
 .dc-frame { position: relative; overflow: hidden; background: var(--dc-color-surface); border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-lg); box-shadow: var(--dc-shadow-card); }
-.dc-page { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: var(--dc-space-4); }
+.dc-page { display: grid; place-items: center; min-height: 100svh; padding: var(--dc-space-4); }
 .dc-page > .dc-frame { width: 100%; max-width: 1180px; min-height: min(720px, calc(100svh - 32px)); }
 
 /* plexus: 로그인, 오류, 랜딩 첫 화면에만 쓴다. itdice.js가 그린다 */
@@ -1535,7 +1535,7 @@ button.dc-avatar:hover { border-color: var(--dc-color-line-strong); }
 .dc-login__aside p { display: flex; flex-direction: column; font-size: var(--dc-text-lg); color: var(--dc-color-muted); }
 .dc-login__aside p b { font-size: 24px; color: var(--dc-color-fg); }
 .dc-login__form { display: flex; flex-direction: column; justify-content: center; gap: 14px; width: 100%; max-width: 360px; margin: 0 auto; padding: 40px 24px; }
-.dc-login__form a, .dc-login__form .dc-muted { font-size: 12.5px; }
+.dc-login__form a, .dc-login__form .dc-muted { font-size: var(--dc-text-xs); }
 .dc-divider { display: flex; align-items: center; gap: var(--dc-space-3); font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
 .dc-divider::before, .dc-divider::after { content: ""; flex: 1; border-top: 1px solid var(--dc-color-line); }
 
@@ -1571,7 +1571,7 @@ button.dc-avatar:hover { border-color: var(--dc-color-line-strong); }
 .dc-row--between { justify-content: space-between; }
 .dc-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .dc-muted { color: var(--dc-color-muted); }
-.dc-mono { font-family: var(--dc-font-mono); font-variant-numeric: tabular-nums; }
+.dc-mono { font-family: var(--dc-font-mono), monospace; font-variant-numeric: tabular-nums; }
 .dc-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 1100px) {

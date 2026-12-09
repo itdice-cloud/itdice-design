@@ -3,7 +3,7 @@
 # Description : design.itdice.net 스택. Universal Gateway(Traefik) 뒤에서 정적 파일을 서빙한다
 #               배포: git pull && docker compose up -d --build
 # Created     : 2026-12-08
-# Last Updated: 2026-12-08
+# Last Updated: 2026-12-09
 # ------------------------------------------------------------------
 name: itdice-design
 
@@ -20,7 +20,7 @@ services:
       - /var/cache/nginx:uid=1026,gid=100,mode=0700
       - /run:uid=1026,gid=100,mode=0755
     cap_drop:
-      - all
+      - ALL
     security_opt:
       - no-new-privileges:true
     networks:

@@ -7,7 +7,7 @@
 #               사용법: python3 scripts/build.py            dist/ 갱신
 #                       python3 scripts/build.py --release  releases/<버전>/ 고정본 추가
 # Created     : 2026-12-08
-# Last Updated: 2026-12-08
+# Last Updated: 2026-12-09
 # ------------------------------------------------------------------
 import base64
 import html
@@ -270,8 +270,8 @@ def error_pages(core_css, script):
 <script>{script}</script>
 <script>
 (function(){{
-var u=document.querySelector("[data-url]"),t=document.querySelector("[data-time]");
-var url=location.href.replace(/^https?:\\/\\//,"");u.lastElementChild.textContent=url;u.title=url;u.hidden=false;
+const u=document.querySelector("[data-url]"),t=document.querySelector("[data-time]");
+const url=location.href.replace(/^https?:\\/\\//,"");u.lastElementChild.textContent=url;u.title=url;u.hidden=false;
 t.lastElementChild.textContent=new Date().toLocaleString("{'ko-KR' if lang == 'ko' else 'en-US'}",{{dateStyle:"medium",timeStyle:"medium"}});t.hidden=false;
 }})();
 </script>
@@ -292,6 +292,9 @@ def main():
     shutil.copy(ROOT / "vendor/modern-normalize.LICENSE", DIST / "licenses")
 
     variables = tokens_css(tokens)
+    # IDE가 var(--dc-…)를 해석·자동완성할 수 있게 원본 폴더에도 둔다. 빌드 입력으로는 쓰지 않는다
+    (SRC / "css/tokens.generated.css").write_text(
+        "/* 생성 파일: scripts/build.py. tokens/tokens.json을 고친다 */\n" + variables, encoding="utf-8")
     normalize = read(ROOT / "vendor/modern-normalize.css")
     base = strip_header(read(SRC / "css/base.css"))
     components = "".join(strip_header(read(SRC / f"css/components/{name}.css")) for name in COMPONENTS)

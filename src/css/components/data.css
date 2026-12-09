@@ -2,7 +2,7 @@
  * File        : src/css/components/data.css
  * Description : 표, 미터, 차트(라인·컬럼), 툴팁
  * Created     : 2026-12-08
- * Last Updated: 2026-12-08
+ * Last Updated: 2026-12-09
  */
 /* position: relative는 표 안의 .dc-sr이 스크롤 영역 밖으로 새는 것을 막는다 */
 .dc-scroll { position: relative; overflow-x: auto; }
@@ -21,7 +21,7 @@
 .dc-table tbody th { font-weight: 600; }
 .dc-table tbody tr:hover { background: var(--dc-color-sunken); }
 .dc-table tbody tr:last-child > * { border-bottom: 0; }
-.dc-table .dc-table__num { text-align: right; font-family: var(--dc-font-mono); }
+.dc-table .dc-table__num { text-align: right; font-family: var(--dc-font-mono), monospace; }
 .dc-table .dc-table__actions { text-align: right; }
 .dc-table__actions .dc-btn { margin-left: 4px; }
 
