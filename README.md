@@ -2,7 +2,7 @@
 File        : README.md
 Description : 저장소 소개
 Created     : 2026-12-08
-Last Updated: 2026-12-08
+Last Updated: 2026-12-11
 -->
 # IT DICE Design
 
@@ -60,7 +60,7 @@ IT DICE 서비스가 함께 쓰는 디자인 리소스 팩과 가이드라인. I
 <button class="dc-btn dc-btn--primary">저장</button>
 ```
 
-> `design.itdice.net`은 아직 배포 전이다. 그 전에는 `dist/`를 서비스에 복사해서 쓴다.
+> `design.itdice.net`은 2026-12-11부터 서비스 중이다. 오프라인이어야 하는 곳은 `dist/`를 복사해서 쓴다.
 
 파일 복사, Tailwind, 오프라인 사용법은 [docs/usage.md](docs/usage.md).
 

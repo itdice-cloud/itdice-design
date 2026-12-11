@@ -2,7 +2,7 @@
 File        : docs/usage.md
 Description : 서비스에서 쓰는 법
 Created     : 2026-12-08
-Last Updated: 2026-12-08
+Last Updated: 2026-12-11
 -->
 # 사용법
 
@@ -30,7 +30,7 @@ flowchart LR
 | `fonts/` `logo/` `favicon/` | 에셋 |
 | `error/<ko\|en>/<code>.html` | 외부 요청 없는 오류 페이지 |
 
-## 1. design.itdice.net (배포 후)
+## 1. design.itdice.net
 
 ```html
 <link rel="stylesheet" href="https://design.itdice.net/v1/itdice.min.css">
