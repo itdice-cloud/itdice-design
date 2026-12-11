@@ -7,7 +7,7 @@
 #               사용법: python3 scripts/build.py            dist/ 갱신
 #                       python3 scripts/build.py --release  releases/<버전>/ 고정본 추가
 # Created     : 2026-12-08
-# Last Updated: 2026-12-09
+# Last Updated: 2026-12-11
 # ------------------------------------------------------------------
 import base64
 import html
@@ -59,7 +59,8 @@ ICONS = {
 }
 LOGOS = {"full": ("itdice-horizontal.svg", 18), "mark": ("itdice-symbol.svg", 28), "word": ("itdice-wordmark.svg", 20)}
 
-# references: universal-gateway/scripts/build-error-pages.py 의 문구를 그대로 쓴다
+# 에러 문구(ERROR_UI, ERRORS)의 기준은 이 파일이다. universal-gateway는 dist/error/를 복사해서 쓴다.
+# dist/error/의 경로·파일명·구조를 바꾸면 게이트웨이의 복사 절차에 영향이 있으니 알린다.
 ERROR_UI = {
     "en": {"retry": "Try again", "retrying": "Retrying…", "home": "Go to IT DICE", "url": "URL", "time": "Time", "error": "Error"},
     "ko": {"retry": "다시 시도", "retrying": "다시 시도하는 중…", "home": "IT DICE 홈", "url": "URL", "time": "시각", "error": "오류"},
