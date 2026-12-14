@@ -2,7 +2,7 @@
 File        : docs/extending.md
 Description : 리소스 추가, 릴리스, 배포
 Created     : 2026-12-08
-Last Updated: 2026-12-08
+Last Updated: 2026-12-11
 -->
 # 새 리소스 추가, 릴리스, 배포
 
@@ -18,7 +18,7 @@ flowchart LR
 1. `src/css/components/`의 알맞은 파일에 `dc-` 클래스를 쓴다. 새 파일이면 `scripts/build.py`의 `COMPONENTS`에 이름을 넣는다.
 2. 색·간격·모서리는 토큰만 쓴다. 새 값이 필요하면 `tokens/tokens.json`에 먼저 추가한다.
 3. 아이콘은 `scripts/build.py`의 `ICONS`에 24×24 path로 추가한다.
-4. `templates/components.html`에 예시를, `docs/components.md`에 마크업을 넣는다.
+4. `site/components.html`에 예시를, `docs/components.md`에 마크업을 넣는다.
 5. `python3 scripts/build.py`, 이어서 `python3 scripts/make-screenshots.py` (Chrome, Pillow 필요)
 6. Light/Dark, 360px와 데스크톱, 키보드 조작을 확인한다.
 7. `dist/`와 `docs/images/`까지 함께 커밋한다.
@@ -59,7 +59,13 @@ curl -s --resolve design.itdice.net:443:$GATEWAY_IP -D- -o /dev/null -H 'Origin:
   https://design.itdice.net/v1/fonts/hack/hack-regular-subset.woff2    # access-control-allow-origin 확인
 ```
 
-`design.itdice.net`을 게이트웨이 가이드의 "이미 쓰고 있는 호스트" 표에 추가한다.
+`design.itdice.net`은 게이트웨이 가이드의 "이미 쓰고 있는 호스트" 표에 등록돼 있다.
+
+### 사이트와 오류 화면
+
+- `site/`의 파일은 컨테이너의 루트(`/`)에 놓인다. 페이지의 `../dist/`는 루트에서도 `/dist/`로 풀리므로 저장소에서 열어도(`/site/`), 배포 후에도 같은 마크업이 동작한다.
+- 없는 주소, 폴더, 허용되지 않는 메서드는 nginx 기본 화면 대신 `dist/error/`의 공통 오류 페이지로 응답한다 (`nginx.conf`의 `error_page`). 언어는 `Accept-Language`, 확인은 `?lang=ko|en`.
+- 게이트웨이의 `error-pages-gateway` 미들웨어는 502~504만 바꾼다. 앱이 보낸 4xx를 바꾸면 JSON 응답이 깨지므로 정적 서비스는 이렇게 자기 nginx에서 처리한다.
 
 ## 로고나 favicon을 바꿀 때
 

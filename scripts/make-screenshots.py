@@ -6,7 +6,7 @@
 #               필요: google-chrome(또는 chromium), Pillow
 #               사용법: python3 scripts/make-screenshots.py [이름…]
 # Created     : 2026-12-08
-# Last Updated: 2026-12-08
+# Last Updated: 2026-12-11
 # ------------------------------------------------------------------
 import functools
 import http.server
@@ -107,9 +107,9 @@ def specimen(body, width, script="", style=""):
 
 
 def card(title):
-    """templates/components.html의 카드를 그대로 가져온다 (이미지와 실제 마크업이 어긋나지 않게)"""
-    source = read("templates/components.html")
-    start = source.index(f'<section class="dc-card"><header class="dc-card__head"><h2>{title}</h2>')
+    """site/components.html의 카드를 그대로 가져온다 (이미지와 실제 마크업이 어긋나지 않게)"""
+    source = read("site/components.html")
+    start = re.search(rf'<section class="dc-card"[^>]*><header class="dc-card__head"><h2>{re.escape(title)}</h2>', source).start()
     return source[start:source.index("</section>", start) + len("</section>")]
 
 
@@ -123,7 +123,7 @@ def logo(kind, height, extra=""):
 
 def build_pages():
     tokens = json.loads(read("tokens/tokens.json"))
-    chart_script = re.search(r"</footer>\n<script>\n(ITDice\.lineChart.*?\n\}\);\nITDice\.columnChart.*?\n)", read("templates/components.html"), re.S).group(1)
+    chart_script = re.search(r"</footer>\n<script>\n(ITDice\.lineChart.*?\n\}\);\nITDice\.columnChart.*?\n)", read("site/components.html"), re.S).group(1)
 
     two = ".two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}"
     PAGES["c-button"] = specimen(card("Button"), 620)

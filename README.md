@@ -8,6 +8,8 @@ Last Updated: 2026-12-11
 
 IT DICE 서비스가 함께 쓰는 디자인 리소스 팩과 가이드라인. IT DICE 서비스용이다.
 
+**https://design.itdice.net** — 소개, 설계 방향, 규칙, 요소, 예시 화면을 웹에서 볼 수 있다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
   <img src="docs/images/hero-light.png" alt="IT DICE Cloud 콘솔 화면: 상단 메뉴, 아이콘 레일, KPI 카드, 차트, 머신 표">
@@ -68,12 +70,14 @@ IT DICE 서비스가 함께 쓰는 디자인 리소스 팩과 가이드라인. I
 
 ```sh
 python3 -m http.server 8766
-# http://localhost:8766/templates/components.html
+# http://localhost:8766/site/
 ```
 
 | 화면 | 파일 |
 |---|---|
-| 컴포넌트 전체 | `templates/components.html` |
+| 소개, 설계 방향, 규칙 (대문) | `site/index.html` |
+| 요소 전체 | `site/components.html` |
+| 예시 화면 모아보기 | `site/examples.html` |
 | 앱 셸 + 대시보드 | `templates/app-shell.html` |
 | 로그인 | `templates/login.html` |
 | HTTP 오류 | `templates/error.html`, 외부 요청 없는 완성본 `dist/error/<ko\|en>/<code>.html` |
@@ -101,6 +105,7 @@ vendor/      modern-normalize
 scripts/     build.py (dist 생성), release.py (릴리스 검사),
              make-assets.py (로고·favicon), make-screenshots.py (문서 이미지)
 dist/        배포물. 커밋한다
+site/        design.itdice.net 소개 사이트 (대문, 요소, 예시)
 templates/   복사해서 쓰는 화면
 docs/        문서와 이미지
 releases/    버전 고정본

@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+File        : site/examples.html
+Description : 예시 화면 보기. 화면을 고르고 데스크톱·태블릿·모바일 폭으로 확인한다
+Created     : 2026-12-11
+Last Updated: 2026-12-11
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eceded" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+<title>예시 · IT DICE Design</title>
+<link rel="icon" href="../dist/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../dist/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../dist/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="../dist/itdice.css">
+<link rel="stylesheet" href="site.css">
+<script src="../dist/itdice.js"></script>
+</head>
+<body>
+<a class="dc-skip" href="#main">본문 바로가기</a>
+<header class="dc-topbar">
+  <a class="dc-brand" href="index.html"><span class="dc-logo dc-logo--full" role="img" aria-label="IT DICE"></span><span class="dc-brand__svc">Design</span></a>
+  <nav class="dc-gnb" aria-label="주 메뉴"><a href="index.html">소개</a><a href="components.html">요소</a><a href="examples.html" aria-current="page">예시</a></nav>
+  <div class="dc-topbar__end">
+    <a class="dc-btn dc-btn--ghost dc-btn--sm" href="https://github.com/itdice-cloud/itdice-design">GitHub<i class="dc-icon dc-icon--external" aria-hidden="true"></i></a>
+    <button class="dc-btn dc-btn--ghost dc-btn--icon" type="button" data-dc-theme-toggle aria-label="테마 전환"><i class="dc-icon dc-icon--theme" aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<main class="site-main" id="main" style="gap:20px">
+  <div class="dc-pagehead">
+    <div><h1>예시</h1><p class="dc-muted">요소를 조합해서 만든 화면이에요. 복사해서 시작점으로 쓸 수 있어요.</p></div>
+    <div class="dc-segmented" id="device" role="group" aria-label="화면 폭" data-dc-toggle-group>
+      <button type="button" aria-pressed="true" data-width="100%">데스크톱</button>
+      <button type="button" aria-pressed="false" data-width="820px">태블릿</button>
+      <button type="button" aria-pressed="false" data-width="390px">모바일</button>
+    </div>
+  </div>
+
+  <div class="site-viewer">
+    <aside class="dc-card">
+      <div class="site-examples" id="examples" role="group" aria-label="예시 화면" data-dc-toggle-group>
+        <button type="button" aria-pressed="true" data-id="app-shell" data-src="../templates/app-shell.html" data-file="templates/app-shell.html"><b>콘솔</b><span>상단바, 아이콘 레일, 대시보드</span></button>
+        <button type="button" aria-pressed="false" data-id="login" data-src="../templates/login.html" data-file="templates/login.html"><b>로그인</b><span>네트워크 배경과 로그인 폼</span></button>
+        <button type="button" aria-pressed="false" data-id="error" data-src="../templates/error.html" data-file="templates/error.html"><b>HTTP 오류</b><span>404. 외부 요청 없는 완성본은 dist/error/</span></button>
+        <button type="button" aria-pressed="false" data-id="landing" data-src="../templates/landing.html" data-file="templates/landing.html"><b>소개</b><span>첫 화면과 기능 카드</span></button>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--dc-color-line)">
+      <div class="dc-stack" style="gap:8px">
+        <span class="dc-muted">복사할 파일</span>
+        <code id="file">templates/app-shell.html</code>
+        <a class="dc-btn dc-btn--secondary dc-btn--sm" id="open" href="../templates/app-shell.html" target="_blank" rel="noopener">새 탭에서 열기<i class="dc-icon dc-icon--external" aria-hidden="true"></i></a>
+        <p class="dc-muted">복사한 뒤 <code>../dist/</code>를 <code>https://design.itdice.net/v1/</code>로 바꿔요.</p>
+      </div>
+    </aside>
+    <div class="site-stage" id="stage"><iframe id="frame" title="예시 화면 미리보기" src="../templates/app-shell.html"></iframe></div>
+  </div>
+</main>
+
+<footer class="dc-footer">
+  <div class="dc-footer__brand"><span class="dc-logo dc-logo--full" role="img" aria-label="IT DICE"></span><span>© 2026 IT DICE. All rights reserved.</span></div>
+  <nav aria-label="하단 메뉴"><a href="https://github.com/itdice-cloud/itdice-design">GitHub</a><a href="../docs/usage.md">사용법</a><a href="../AGENTS.md">AGENTS.md</a></nav>
+  <span class="dc-footer__version">Design v1.0.0</span>
+</footer>
+<script>
+(function () {
+  const frame = document.getElementById("frame"), stage = document.getElementById("stage");
+  const buttons = Array.from(document.querySelectorAll("#examples button"));
+
+  function show(button) {
+    frame.src = button.dataset.src;
+    document.getElementById("file").textContent = button.dataset.file;
+    document.getElementById("open").href = button.dataset.src;
+    history.replaceState(null, "", "#" + button.dataset.id);
+  }
+  /* 선택한 화면에도 같은 테마를 적용한다 (같은 출처라 문서에 바로 접근할 수 있다) */
+  function syncTheme() {
+    const theme = document.documentElement.dataset.theme;
+    try {
+      const root = frame.contentDocument.documentElement;
+      if (theme) root.dataset.theme = theme; else delete root.dataset.theme;
+    } catch (e) { /* 접근 불가 */ }
+  }
+
+  document.getElementById("examples").addEventListener("dc-change", function (e) { show(e.detail.button); });
+  document.getElementById("device").addEventListener("dc-change", function (e) {
+    stage.style.setProperty("--stage", e.detail.button.dataset.width);
+  });
+  frame.addEventListener("load", syncTheme);
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  /* 주소의 #login 같은 값으로 바로 열기 */
+  const wanted = buttons.find(function (b) { return "#" + b.dataset.id === location.hash; });
+  if (wanted) {
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === wanted)); });
+    show(wanted);
+  }
+})();
+</script>
+</body>
+</html>

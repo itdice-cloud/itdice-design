@@ -2,11 +2,11 @@
 File        : docs/components.md
 Description : 컴포넌트 마크업
 Created     : 2026-12-08
-Last Updated: 2026-12-09
+Last Updated: 2026-12-11
 -->
 # 컴포넌트
 
-직접 눌러 보려면 `templates/components.html`. 이미지는 `scripts/make-screenshots.py`가 실제 CSS로 찍은 것이다.
+직접 눌러 보려면 [요소 페이지](https://design.itdice.net/components.html)(`site/components.html`). 이미지는 `scripts/make-screenshots.py`가 실제 CSS로 찍은 것이다.
 
 ## Button
 
