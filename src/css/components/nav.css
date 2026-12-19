@@ -4,7 +4,7 @@
  * Created     : 2026-12-08
  * Last Updated: 2026-12-19
  */
-.ids-shell { display: grid; grid-template: "header header" var(--ids-size-topbar) "side main" 1fr "footer footer" auto / var(--ids-size-rail) minmax(0, 1fr); min-height: 100dvh; }
+.ids-shell { display: grid; grid-template: "header header" var(--ids-size-topbar) "side main" 1fr "side footer" auto / var(--ids-size-rail) minmax(0, 1fr); min-height: 100dvh; }
 .ids-skip { position: absolute; left: -9999px; }
 .ids-skip:focus { left: var(--ids-space-3); top: var(--ids-space-3); z-index: 100; padding: 8px 12px; background: var(--ids-color-surface); border-radius: var(--ids-radius-sm); }
 
@@ -27,7 +27,7 @@
 button.ids-avatar:hover { border-color: var(--ids-color-line-strong); }
 
 /* 긴 화면에서도 메뉴가 남아 있게 고정한다 */
-.ids-side { grid-area: side; position: sticky; top: var(--ids-size-topbar); align-self: start; height: calc(100dvh - var(--ids-size-topbar)); overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; justify-content: space-between; gap: var(--ids-space-5); padding: 8px 10px 24px 14px; }
+.ids-side { grid-area: side; position: sticky; top: var(--ids-size-topbar); align-self: start; height: min(calc(100dvh - var(--ids-size-topbar)), 100%); contain: size; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; justify-content: space-between; gap: var(--ids-space-5); padding: 8px 10px 24px 14px; }
 .ids-side nav { display: flex; flex-direction: column; align-items: center; gap: var(--ids-space-2); }
 .ids-side__item { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; width: 68px; min-height: 62px; padding: 4px; border-radius: 18px; color: var(--ids-color-muted); font-size: 11px; line-height: 1.2; text-align: center; text-decoration: none; }
 .ids-side__item .ids-icon { width: 19px; height: 19px; }
@@ -83,7 +83,7 @@ button.ids-avatar:hover { border-color: var(--ids-color-line-strong); }
   .ids-gnb { order: 1; flex-basis: 100%; }
   .ids-topbar__end { flex: 1; justify-content: flex-end; }
   .ids-search { width: auto; flex: 1; min-width: 0; }
-  .ids-side { position: static; height: auto; flex-direction: row; justify-content: flex-start; gap: 2px; padding: 4px 12px; overflow-x: auto; }
+  .ids-side { position: static; height: auto; contain: none; flex-direction: row; justify-content: flex-start; gap: 2px; padding: 4px 12px; overflow-x: auto; }
   .ids-side nav { flex-direction: row; }
   .ids-side__item { flex: none; }
   .ids-main { padding: 8px 12px 32px; }
@@ -108,7 +108,6 @@ button.ids-avatar:hover { border-color: var(--ids-color-line-strong); }
 
 /* 작업 영역: 도구줄 + 원격 화면. 평소에는 상단바 아래의 창을 가득 채우고,
    전체 화면(Fullscreen API)과 몰입형(창 가득)이 모두 이 요소를 기준으로 한다 */
-.ids-main:has(> .ids-stage) { min-height: calc(100dvh - var(--ids-size-topbar)); }
 .ids-stage { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 .ids-stage > .ids-viewer { flex: 1; max-height: none; aspect-ratio: auto; }
 .ids-stage:fullscreen { padding: 8px; background: var(--ids-color-bg); }

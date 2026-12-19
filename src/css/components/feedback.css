@@ -59,6 +59,8 @@ dialog.ids-dialog { overscroll-behavior: contain; }
 .ids-toast.is-leaving { opacity: 0; transform: translateY(8px); transition: opacity 160ms, transform 160ms; }
 @keyframes ids-rise { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 720px) { .ids-toasts { align-items: stretch; } .ids-toast { max-width: none; } }
+/* 선택 바가 떠 있을 때는 알림이 그 위로 올라가서 겹치지 않는다 */
+@media (max-width: 720px) { html:has(.ids-bulkbar:not([hidden])) .ids-toasts { bottom: 128px; } }
 
 /* ---------- 상태 점: 색과 모양을 함께 쓴다 (원 = 정상, 마름모 = 주의, 사각 = 장애, 빈 원 = 꺼짐) ---------- */
 .ids-status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }

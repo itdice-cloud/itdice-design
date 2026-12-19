@@ -29,26 +29,34 @@
   }
 
   /* ---------- 툴팁 ---------- */
+  /* 툴팁은 popover(최상위 레이어)라서 대화상자, Drawer, 전체 화면 위에서도 보인다.
+     data-ids-tip 이 없어도 아이콘 버튼(.ids-btn--icon)과 .ids-avatar 는 aria-label 을 이름표로 보여준다 */
+  const TIP_TARGET = "[data-ids-tip], .ids-btn--icon[aria-label], .ids-avatar[aria-label]";
   let tip, copied;
   function showTip(el, message) {
     if (!tip) {
       tip = document.createElement("div");
       tip.className = "ids-tooltip";
-      tip.setAttribute("role", "status");
+      tip.setAttribute("popover", "manual");
       document.body.appendChild(tip);
     }
+    const auto = !message && !el.dataset.idsTip;
+    /* 이름표는 버튼의 aria-label 과 같은 말이라 스크린 리더에는 한 번만 읽히게 한다 */
+    if (auto) { tip.removeAttribute("role"); tip.setAttribute("aria-hidden", "true"); }
+    else { tip.setAttribute("role", "status"); tip.removeAttribute("aria-hidden"); }
     tip.replaceChildren();
-    (message || el.dataset.idsTip).split("|").forEach(function (text, i) {
+    (message || el.dataset.idsTip || el.getAttribute("aria-label")).split("|").forEach(function (text, i) {
       const line = document.createElement(i ? "span" : "b");
       line.textContent = text;
       tip.appendChild(line);
     });
-    tip.hidden = false;
-    let anchor = (el.querySelector("i") || el).getBoundingClientRect(), w = tip.offsetWidth;
-    tip.style.left = Math.max(8, Math.min(root.clientWidth - w - 8, anchor.left + anchor.width / 2 - w / 2)) + scrollX + "px";
-    tip.style.top = anchor.top - tip.offsetHeight - 10 + scrollY + "px";
+    if (!tip.matches(":popover-open")) tip.showPopover();
+    const anchor = (el.querySelector("i") || el).getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(root.clientWidth - w - 8, anchor.left + anchor.width / 2 - w / 2)) + "px";
+    tip.style.top = (anchor.top - h - 10 < 8 ? anchor.bottom + 10 : anchor.top - h - 10) + "px";
   }
-  function hideTip() { if (tip) tip.hidden = true; }
+  function hideTip() { if (tip && tip.matches(":popover-open")) tip.hidePopover(); }
+  addEventListener("scroll", hideTip, true);
 
   /* ---------- 로딩 상태 ---------- */
   function busy(button) {
@@ -132,13 +140,14 @@
   });
   ["pointerover", "focusin"].forEach(function (name) {
     document.addEventListener(name, function (e) {
-      const el = e.target.closest && e.target.closest("[data-ids-tip]");
-      if (el) showTip(el);
+      const el = e.target.closest && e.target.closest(TIP_TARGET);
+      /* 이름표는 마우스와 키보드에서만 보인다. 터치는 손을 떼도 남아서 거슬린다 */
+      if (el && !(e.pointerType === "touch" && !el.dataset.idsTip)) showTip(el);
     });
   });
   ["pointerout", "focusout"].forEach(function (name) {
     document.addEventListener(name, function (e) {
-      const el = e.target.closest && e.target.closest("[data-ids-tip]");
+      const el = e.target.closest && e.target.closest(TIP_TARGET);
       /* 터치는 손을 떼면 pointerout이 바로 오므로 툴팁을 남긴다 */
       if (el && e.pointerType !== "touch" && !el.contains(e.relatedTarget)) hideTip();
     });
@@ -411,6 +420,9 @@
   });
   document.addEventListener("fullscreenchange", function () {
     const on = !!document.fullscreenElement;
+    hideTip();
+    /* 전체 화면에서는 창 가득이 의미가 없으므로 끈다 */
+    document.querySelectorAll("[data-ids-immersive-toggle]").forEach(function (b) { b.disabled = on; });
     document.querySelectorAll("[data-ids-fullscreen]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(on));
       b.setAttribute("aria-label", on ? "전체 화면 끝내기" : "전체 화면");

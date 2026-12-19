@@ -25,6 +25,13 @@ Last Updated: 2026-12-19
 
 변형: `--primary` `--secondary` `--ghost` `--danger` / 크기: `--sm` `--lg` / `--icon` `--block`. 링크에도 같은 클래스를 쓴다.
 
+**아이콘 버튼의 이름표**: `ids-btn--icon`(그리고 `ids-avatar`)은 마우스를 올리거나 키보드로 포커스하면 `aria-label`이 이름표로 자동으로 뜬다. 따로 쓸 코드는 없다.
+
+- 이름은 동작을 짧게 적는다(예: "전체 화면", "삭제"). 라벨이 바뀌면(예: "전체 화면" → "전체 화면 끝내기") 이름표도 따라 바뀐다.
+- 이름표는 최상위 레이어라서 대화상자, Drawer, 전체 화면 위에서도 보인다.
+- 터치에서는 띄우지 않는다. 스크린 리더에는 `aria-label`로만 한 번 읽힌다.
+- 제목과 설명을 함께 보여주려면 `data-ids-tip="제목|설명"`을 쓴다. 이때는 `data-ids-tip`이 우선한다.
+
 ## Card, Stat
 
 <img src="images/c-card.png" alt="KPI 카드와 목록 카드">
@@ -341,6 +348,7 @@ Esc, 닫기 버튼, 바깥 클릭으로 닫히고 열려 있는 동안 뒤 화�
 </div>
 ```
 
+- 전체 화면 중에는 `data-ids-immersive-toggle` 버튼이 비활성화된다(`disabled`). 전체 화면이 끝나면 다시 켜지고, 그 전에 켜 둔 몰입형은 유지된다.
 - `data-ids-immersive-toggle`을 누르면 `<html>`에 `data-ids-immersive`가 붙고, 상단바·레일·경로·페이지 머리·하단이 숨는다. 버튼의 `aria-pressed`와 `aria-label`("창 가득" ↔ "창 가득 끝내기")이 바뀐다.
 - 코드에서는 `IDS.setImmersive(true|false)`. 바뀔 때 `document`에서 `ids-immersive-change` 이벤트(`detail.on`)가 난다. 원격 화면 크기가 바뀌므로 이 이벤트나 `ResizeObserver`로 원격 해상도를 다시 맞춘다.
 - 뷰어 화면은 하단(`ids-footer`)을 넣지 않는다.
@@ -363,7 +371,7 @@ Esc, 닫기 버튼, 바깥 클릭으로 닫히고 열려 있는 동안 뒤 화�
 |---|---|
 | `data-ids-theme-toggle` | Light/Dark 전환, 선택 저장 |
 | `data-ids-toggle-group` | 자식 버튼 중 하나만 눌림 |
-| `data-ids-tip="제목\|줄1"` | 툴팁 |
+| `data-ids-tip="제목\|줄1"` | 툴팁(제목과 설명 줄). 없어도 `ids-btn--icon`과 `ids-avatar`는 `aria-label`을 이름표로 자동 표시 |
 | `data-ids-copy="선택자"` | 대상의 글자 복사, 말풍선으로 알림 (`data-ids-copied`: 문구) |
 | `data-ids-open="선택자"`, `data-ids-close` | 대화상자, Drawer 열기·닫기 |
 | `data-ids-retry` | 누르면 로딩 상태 (`data-ids-busy-label`: 화면낭독 문구) |

@@ -36,7 +36,7 @@ def read(path):
 # ---------------------------------------------------------------- server
 ANATOMY = """<style>
 /* 긴 캡처에서는 레일의 100dvh 높이가 화면을 늘리므로 푼다 */
-.ids-side{position:static!important;height:auto!important}
+.ids-side{position:static!important;height:auto!important;contain:none!important}
 .an.below b{top:auto;bottom:-11px}
 .an{position:absolute;z-index:200;border:2px dashed #e0447a;border-radius:10px;pointer-events:none}
 .an b{position:absolute;left:-2px;top:-11px;background:#e0447a;color:#fff;font:700 11px/18px var(--ids-font-mono);padding:0 7px;border-radius:9px;white-space:nowrap}

@@ -63,6 +63,8 @@
 .ids-col b { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font: 700 11px var(--ids-font-mono); white-space: nowrap; }
 .ids-col span { font-size: var(--ids-text-xs); color: var(--ids-color-muted); white-space: nowrap; }
 
+.ids-tooltip[popover] { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; }
+.ids-tooltip[popover]:not(:popover-open) { display: none; }
 .ids-tooltip { position: absolute; z-index: 100; display: flex; flex-direction: column; padding: 6px 10px; background: var(--ids-color-fg); color: var(--ids-color-surface); border-radius: var(--ids-radius-sm); font: 12px/1.5 var(--ids-font-mono); white-space: nowrap; pointer-events: none; }
 
 /* ---------- 표 확장: 정렬, 행 선택, 고정 헤더, 선택 바 ---------- */
