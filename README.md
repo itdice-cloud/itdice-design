@@ -36,6 +36,8 @@ IT DICE 서비스가 함께 쓰는 디자인 시스템(**itdice-design-system**,
 | <img src="docs/images/screen-login.png" alt="로그인 화면"> | <img src="docs/images/screen-error.png" alt="404 화면"> |
 | **소개** | **HTTP 오류 (Dark)** |
 | <img src="docs/images/screen-landing.png" alt="소개 화면"> | <img src="docs/images/screen-error-dark.png" alt="Dark 404 화면"> |
+| **머신 목록** | **원격 화면** |
+| <img src="docs/images/screen-machines.png" alt="머신 목록 화면"> | <img src="docs/images/screen-viewer.png" alt="원격 화면"> |
 
 모바일에서도 같은 구성이다. 이동 메뉴는 숨기지 않는다.
 
@@ -50,6 +52,8 @@ IT DICE 서비스가 함께 쓰는 디자인 시스템(**itdice-design-system**,
 | <img src="docs/images/c-button.png" alt="버튼"> | <img src="docs/images/c-card.png" alt="카드와 목록"> |
 | <img src="docs/images/c-table.png" alt="표"> | <img src="docs/images/c-feedback.png" alt="배지, 알림, 빈 상태"> |
 | <img src="docs/images/c-chart.png" alt="차트"> | <img src="docs/images/c-field.png" alt="입력 필드"> |
+| <img src="docs/images/c-toast.png" alt="알림과 확인"> | <img src="docs/images/c-status.png" alt="상태, 진행, 단계"> |
+| <img src="docs/images/c-table-more.png" alt="정렬과 행 선택"> | <img src="docs/images/c-field-more.png" alt="폼 확장"> |
 
 마크업은 [docs/components.md](docs/components.md).
 
@@ -82,6 +86,9 @@ python3 -m http.server 8766
 | 로그인 | `templates/login.html` |
 | HTTP 오류 | `templates/error.html`, 외부 요청 없는 완성본 `dist/error/<ko\|en>/<code>.html` |
 | 서비스 소개 | `templates/landing.html` |
+| 머신 목록 (상태 점, 정렬·선택, Drawer, 연결 단계) | `templates/machines.html` |
+| 머신 상세 (패널 탭, 진행 바, 설정 폼) | `templates/machine-detail.html` |
+| 원격 화면 (도구줄, 전체 화면) | `templates/viewer.html` |
 
 ## 문서
 

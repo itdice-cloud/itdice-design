@@ -64,3 +64,19 @@
 .ids-col span { font-size: var(--ids-text-xs); color: var(--ids-color-muted); white-space: nowrap; }
 
 .ids-tooltip { position: absolute; z-index: 100; display: flex; flex-direction: column; padding: 6px 10px; background: var(--ids-color-fg); color: var(--ids-color-surface); border-radius: var(--ids-radius-sm); font: 12px/1.5 var(--ids-font-mono); white-space: nowrap; pointer-events: none; }
+
+/* ---------- 표 확장: 정렬, 행 선택, 고정 헤더, 선택 바 ---------- */
+.ids-table th.ids-table__check, .ids-table td.ids-table__check { width: 44px; padding: 10px 0 10px 12px; }
+.ids-sort { display: inline-flex; align-items: center; gap: 6px; margin: -4px -6px; padding: 4px 6px; color: inherit; font: inherit; border-radius: var(--ids-radius-xs); }
+.ids-sort:hover { background: var(--ids-color-sunken); color: var(--ids-color-fg); }
+.ids-sort .ids-icon { width: 14px; height: 14px; vertical-align: 0; opacity: .5; }
+.ids-table th[aria-sort="ascending"] .ids-icon, .ids-table th[aria-sort="descending"] .ids-icon { opacity: 1; }
+.ids-table th[aria-sort="ascending"], .ids-table th[aria-sort="descending"] { color: var(--ids-color-fg); }
+.ids-table tbody tr[aria-selected="true"] { background: color-mix(in srgb, var(--ids-color-accent) 6%, transparent); }
+.ids-scroll--tall { max-height: 360px; overflow: auto; }
+.ids-table--sticky thead th { position: sticky; top: 0; z-index: 1; background: var(--ids-color-surface); }
+/* 선택 바는 화면 아래에 떠서, 나타나고 사라져도 아래 내용이 밀리지 않는다 */
+.ids-bulkbar { position: fixed; left: 50%; bottom: 24px; z-index: 60; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; max-width: calc(100vw - 24px); padding: 8px 8px 8px 18px; background: var(--ids-color-surface); border: 1px solid var(--ids-color-line-strong); border-radius: var(--ids-radius-pill); box-shadow: var(--ids-shadow-overlay); transform: translateX(-50%); animation: ids-bulk-in var(--ids-motion-base) ease-out; }
+.ids-bulkbar[hidden] { display: none; }
+.ids-bulkbar b { font-family: var(--ids-font-mono), monospace; }
+@keyframes ids-bulk-in { from { opacity: 0; transform: translate(-50%, 8px); } }

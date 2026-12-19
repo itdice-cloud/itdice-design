@@ -188,7 +188,156 @@ IDS.columnChart(element, { unit: "h", labels: ["월", "화"], values: [5.2, 6.8]
 
 `ids-grid` + `--2` `--3` `--4` `--2-1`, `ids-row` + `--end` `--between`, `ids-stack`, `ids-muted`, `ids-mono`, `ids-sr`(화면낭독 전용).
 
-## JS 속성
+## Toast, Confirm
+
+![톤별 알림과 삭제 확인 대화상자](images/c-toast.png)
+
+모서리에 잠깐 떴다 사라지는 **결과 알림**과, 되돌릴 수 없는 동작 전의 **확인**이다. 둘 다 코드로 부른다.
+
+```js
+IDS.toast("설정을 저장했어요");
+IDS.toast("접속할 수 없어요", { tone: "err" });                    // ok(기본) · info · warn · err
+IDS.toast("삭제했어요", { tone: "info", label: "삭제",
+  action: { label: "되돌리기", onClick: () => restore() } });     // 버튼이 있는 알림
+
+if (await IDS.confirm({ title: "lab-mini를 삭제할까요?", message: "되돌릴 수 없어요.",
+                        confirm: "삭제", tone: "danger" })) { remove(); }
+```
+
+- 4초(`err`는 7초) 뒤에 사라지고, 마우스를 올리거나 포커스가 있으면 멈춘다. `timeout: 0`은 닫을 때까지 둔다. 최대 4개가 쌓인다.
+- 알림은 `aria-live`로 읽히고 `err`는 `role="alert"`다.
+- `confirm`은 `true`/`false`를 돌려준다. `tone: "danger"`는 포커스가 **취소**에 있어서 Enter로 실수로 지우지 않는다.
+- 화면 안에 계속 남아야 하는 안내(폼 오류, 장애 공지)는 Toast가 아니라 `ids-alert`다.
+
+## Tabs (패널)
+
+<img src="images/c-tabs.png" alt="개요, 로그, 설정 탭" width="640">
+
+화면 안에서 **내용 구역을 바꾸는** 탭이다. 목록을 거르는 `ids-tabs`(버튼)와 섞어 쓰지 않는다.
+
+```html
+<div class="ids-tablist" role="tablist" aria-label="머신 상세">
+  <button class="ids-tab" role="tab" id="tab-logs" aria-controls="logs" aria-selected="false">로그</button> …
+</div>
+<div class="ids-tabpanel" role="tabpanel" id="logs" aria-labelledby="tab-logs" hidden>…</div>
+```
+
+화살표, Home, End 키로 옮기고, 주소가 `#logs`처럼 패널 id면 그 탭이 열린다. 바뀔 때 `ids-tab-change` 이벤트(`detail.tab`, `detail.panel`)가 난다. 코드로는 `IDS.selectTab(tab)`.
+
+## Field 확장
+
+<img src="images/c-field-more.png" alt="필수 표시, 접두·접미 입력, 숫자 스테퍼, 비밀번호 보기, 파일 선택, 글자 수" width="560">
+
+```html
+<div class="ids-field ids-field--required">                         <!-- 필수 표시(*) -->
+  <label class="ids-field__label" for="host">주소</label>
+  <div class="ids-input-group"><span class="ids-input-group__text">rdp://</span><input class="ids-input" id="host"><span class="ids-input-group__text">.local</span></div>
+</div>
+
+<div class="ids-input-group" data-ids-stepper>                       <!-- 숫자 스테퍼 -->
+  <button class="ids-input-group__btn" type="button" data-ids-step="-1" aria-label="줄이기"><i class="ids-icon ids-icon--minus"></i></button>
+  <input class="ids-input" type="number" min="1" max="65535" value="3389">
+  <button class="ids-input-group__btn" type="button" data-ids-step="1" aria-label="늘리기"><i class="ids-icon ids-icon--plus"></i></button>
+</div>
+
+<div class="ids-input-group">                                        <!-- 비밀번호 보기 -->
+  <input class="ids-input" type="password" id="pw">
+  <button class="ids-input-group__btn" type="button" data-ids-reveal aria-label="비밀번호 보기" aria-pressed="false"><i class="ids-icon ids-icon--eye"></i></button>
+</div>
+
+<label class="ids-file"><input type="file"><i class="ids-icon ids-icon--upload"></i>   <!-- 파일 선택(끌어다 놓기) -->
+  <span class="ids-file__text"><b>파일 선택</b><span class="ids-file__name">끌어다 놓거나 눌러서 선택해요</span></span></label>
+
+<textarea class="ids-input" data-ids-count="120"></textarea><small class="ids-count">0 / 120</small>   <!-- 글자 수 -->
+
+<fieldset class="ids-fieldset"><legend>연결 정보</legend> … </fieldset>                          <!-- 필드 묶음 -->
+```
+
+## Status, Progress, Steps
+
+<img src="images/c-status.png" alt="상태 점, 진행 바, 단계 표시" width="640">
+
+```html
+<span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>온라인</span>
+<!-- --ok 원 · --warn 마름모 · --err 사각 · --off 빈 원 · --busy 파문(깨우는 중) · --info -->
+
+<div class="ids-progress" role="progressbar" aria-label="업로드" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--ids-progress:60%"><i></i></div>
+<!-- 모디파이어: --ok --err --indeterminate(얼마나 걸릴지 모를 때). 값 바꾸기: IDS.setProgress(el, 80) -->
+
+<ol class="ids-steps" aria-label="연결 단계">
+  <li class="is-done"><span class="ids-steps__mark"><i class="ids-icon ids-icon--check"></i></span><span class="ids-steps__label">깨우는 중</span></li>
+  <li class="is-current" aria-current="step"><span class="ids-steps__mark">2</span><span class="ids-steps__label">부팅 대기</span></li> …
+</ol>
+```
+
+점은 항상 **글자와 함께** 쓴다. 색을 못 보는 사람도 점의 모양과 글자로 구분한다.
+
+## Drawer
+
+<img src="images/c-drawer.png" alt="머신 추가 Drawer" width="360">
+
+목록을 떠나지 않고 옆에서 편집한다. `dialog` 요소이고 `data-ids-open`으로 연다.
+
+```html
+<button class="ids-btn ids-btn--primary" data-ids-open="#add">머신 추가</button>
+<dialog class="ids-drawer" id="add" aria-labelledby="add-title">
+  <div class="ids-drawer__head"><h3 id="add-title">머신 추가</h3><button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" data-ids-close aria-label="닫기">…</button></div>
+  <form class="ids-drawer__body" id="add-form" method="dialog"> … </form>
+  <div class="ids-drawer__foot"><button class="ids-btn ids-btn--ghost" data-ids-close>취소</button><button class="ids-btn ids-btn--primary" type="submit" form="add-form">추가</button></div>
+</dialog>
+```
+
+Esc, 닫기 버튼, 바깥 클릭으로 닫히고 열려 있는 동안 뒤 화면은 스크롤되지 않는다. `method="dialog"` 폼은 제출하면 닫힌다(`submit` 이벤트에서 값을 읽는다).
+
+## Table 확장
+
+<img src="images/c-table-more.png" alt="정렬 가능한 열, 행 선택, 선택 바" width="640">
+
+```html
+<table class="ids-table ids-table--sticky" data-ids-table data-ids-bulkbar="#bulk">
+  <thead><tr>
+    <th class="ids-table__check"><input type="checkbox" data-ids-select-all aria-label="전체 선택"></th>
+    <th aria-sort="none"><button class="ids-sort" data-ids-sort>이름<i class="ids-icon ids-icon--sort"></i></button></th> …
+  <tbody><tr><td class="ids-table__check"><input type="checkbox" data-ids-select aria-label="workstation-01 선택"></td>
+         <th scope="row">workstation-01</th><td data-sort="62">62%</td> …
+</table>
+<div class="ids-bulkbar" id="bulk" hidden><span><b data-ids-selected>0</b>개 선택</span> … <button data-ids-clear-selection aria-label="선택 해제">…</button></div>
+```
+
+- 정렬은 셀의 `data-sort` 값(없으면 글자)을 쓴다. 숫자면 숫자로, 아니면 한글 순서로 정렬한다.
+- 선택 바는 화면 아래에 떠서, 나타나고 사라져도 표가 밀리지 않는다.
+- 높이를 제한하려면 표를 `ids-scroll ids-scroll--tall`로 감싼다(헤더가 고정된다).
+- 코드로 행을 지우거나 되돌린 뒤에는 `IDS.syncSelection(table)`로 선택 상태를 다시 계산한다. 이벤트: `ids-select`, `ids-sort`.
+
+## Toolbar, Viewer
+
+<img src="images/c-toolbar.png" alt="원격 화면 도구줄과 화면 프레임" width="640">
+
+```html
+<div class="ids-toolbar" role="toolbar" aria-label="원격 화면 도구">
+  <div class="ids-toolbar__group"><span class="ids-status"><i class="ids-dot ids-dot--ok"></i>연결됨</span> …</div>
+  <span class="ids-toolbar__spacer"></span>
+  <div class="ids-toolbar__group"><button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" aria-label="전체 화면" data-ids-fullscreen="#screen">…</button></div>
+  <span class="ids-toolbar__sep" aria-hidden="true"></span>
+  <button class="ids-btn ids-btn--danger ids-btn--sm">연결 끊기</button>
+</div>
+<div class="ids-viewer" id="screen"> … </div>
+```
+
+`data-ids-fullscreen`은 대상을 전체 화면으로 바꾸고, 끝나면 아이콘과 `aria-label`이 돌아온다.
+
+## JS API와 속성
+
+| API | 설명 |
+|---|---|
+| `IDS.toast(message, opts)` | 알림 (위 참고) |
+| `IDS.confirm(opts)` | 확인 대화상자, `Promise<boolean>` |
+| `IDS.setProgress(el, n)` | 진행 바 값 |
+| `IDS.syncSelection(table)` | 표 선택 상태 다시 계산 |
+| `IDS.selectTab(tab)` | 탭 선택 |
+| `IDS.lineChart(el, opts)`, `IDS.columnChart(el, opts)` | 차트 |
+| `IDS.setTheme("light"\|"dark")`, `IDS.busy(btn)`, `IDS.idle()`, `IDS.plexus(canvas)` | 테마, 로딩, 배경 |
+
 
 | 속성 | 동작 |
 |---|---|
@@ -196,9 +345,15 @@ IDS.columnChart(element, { unit: "h", labels: ["월", "화"], values: [5.2, 6.8]
 | `data-ids-toggle-group` | 자식 버튼 중 하나만 눌림 |
 | `data-ids-tip="제목\|줄1"` | 툴팁 |
 | `data-ids-copy="선택자"` | 대상의 글자 복사, 말풍선으로 알림 (`data-ids-copied`: 문구) |
-| `data-ids-open="선택자"`, `data-ids-close` | 대화상자 열기·닫기 |
+| `data-ids-open="선택자"`, `data-ids-close` | 대화상자, Drawer 열기·닫기 |
 | `data-ids-retry` | 누르면 로딩 상태 (`data-ids-busy-label`: 화면낭독 문구) |
 | `form[data-ids-busy]` | 제출하면 누른 버튼이 로딩 상태 |
 | `.ids-search` 안의 입력창 | Ctrl K(⌘ K)로 이동 |
 | `.ids-menu` 항목 | 누르거나 스크롤하면 메뉴가 닫힘 |
+| `data-ids-reveal` | 앞의 입력창의 비밀번호 보기·숨기기 |
+| `data-ids-step="-1\|1"` | 숫자 입력 스테퍼 버튼 |
+| `data-ids-count="120"` | 글자 수 표시와 최대 길이 |
+| `data-ids-table`, `data-ids-sort`, `data-ids-select`, `data-ids-select-all`, `data-ids-bulkbar`, `data-ids-clear-selection` | 표의 정렬과 행 선택 |
+| `data-ids-fullscreen="선택자"` | 대상을 전체 화면으로 |
+| `role="tablist"` | 패널 탭 (화살표, Home, End) |
 | `canvas.ids-plexus` | 네트워크 배경. 부모는 `position: relative`여야 한다 (`ids-frame`, `ids-login__aside`) |

@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+File        : templates/viewer.html
+Description : 원격 뷰어: 도구줄, 원격 화면 프레임, 전체 화면, 클립보드 Drawer (샘플)
+              서비스에 복사한 뒤 ../dist/ 를 https://design.itdice.net/v1/ 로 바꾼다.
+Created     : 2026-12-19
+Last Updated: 2026-12-19
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eceded" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+<title>원격 화면 · IT DICE</title>
+<link rel="icon" href="../dist/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../dist/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../dist/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="../dist/itdice-design.css">
+<script src="../dist/itdice-design.js"></script>
+</head>
+<body>
+<!-- href="#todo": 아직 연결하지 않은 자리. 서비스에서 실제 주소로 바꾼다 -->
+<span id="todo" hidden></span>
+<a class="ids-skip" href="#main">본문 바로가기</a>
+<div class="ids-menu" id="user-menu" popover><a href="#todo"><i class="ids-icon ids-icon--user" aria-hidden="true"></i>내 계정</a><a href="#todo"><i class="ids-icon ids-icon--gear" aria-hidden="true"></i>설정</a><hr><a href="login.html"><i class="ids-icon ids-icon--power" aria-hidden="true"></i>로그아웃</a></div>
+<div class="ids-shell">
+<header class="ids-topbar">
+  <a class="ids-brand" href="#todo"><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span><span class="ids-brand__svc">Cloud</span></a>
+  <nav class="ids-gnb" aria-label="주 메뉴"><a href="app-shell.html" aria-current="page">콘솔</a><a href="landing.html">소개</a></nav>
+  <div class="ids-topbar__end"><label class="ids-search"><i class="ids-icon ids-icon--search" aria-hidden="true"></i><input type="search" placeholder="검색" aria-label="검색"><kbd>Ctrl K</kbd></label><button class="ids-btn ids-btn--ghost ids-btn--icon" type="button" data-ids-theme-toggle aria-label="테마 전환"><i class="ids-icon ids-icon--theme" aria-hidden="true"></i></button><button class="ids-avatar" type="button" popovertarget="user-menu" aria-label="계정 메뉴">AD</button></div>
+</header>
+<aside class="ids-side">
+  <nav aria-label="서비스 메뉴"><a class="ids-side__item" href="app-shell.html"><i class="ids-icon ids-icon--grid" aria-hidden="true"></i><span>개요</span></a><a class="ids-side__item" href="machines.html" aria-current="page"><i class="ids-icon ids-icon--monitor" aria-hidden="true"></i><span>원격 데스크톱</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--route" aria-hidden="true"></i><span>게이트웨이</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--globe" aria-hidden="true"></i><span>DNS</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--user" aria-hidden="true"></i><span>사용자</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--log" aria-hidden="true"></i><span>로그</span></a></nav>
+  <nav aria-label="보조 메뉴"><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--gear" aria-hidden="true"></i><span>설정</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--help" aria-hidden="true"></i><span>도움말</span></a></nav>
+</aside>
+<main class="ids-main" id="main">
+  <nav class="ids-crumb" aria-label="현재 위치"><a href="app-shell.html">Cloud</a><a href="machines.html">원격 데스크톱</a><a href="machine-detail.html">workstation-01</a><a href="viewer.html" aria-current="page">화면</a></nav>
+  <div class="ids-toolbar" role="toolbar" aria-label="원격 화면 도구">
+    <div class="ids-toolbar__group"><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>연결됨</span><span class="ids-muted ids-mono">workstation-01 · 24ms</span></div>
+    <span class="ids-toolbar__spacer"></span>
+    <div class="ids-toolbar__group">
+      <button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" aria-label="클립보드 보내기" data-ids-open="#clip-drawer"><i class="ids-icon ids-icon--clipboard" aria-hidden="true"></i></button>
+      <button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" aria-label="Ctrl+Alt+Del 보내기" id="cad"><i class="ids-icon ids-icon--keyboard" aria-hidden="true"></i></button>
+      <button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" aria-label="전체 화면" aria-pressed="false" data-ids-fullscreen="#screen"><i class="ids-icon ids-icon--maximize" aria-hidden="true"></i></button>
+    </div>
+    <span class="ids-toolbar__sep" aria-hidden="true"></span>
+    <button class="ids-btn ids-btn--danger ids-btn--sm" type="button" id="end">연결 끊기</button>
+  </div>
+  <div class="ids-viewer" id="screen"><div class="ids-stack" style="align-items:center;gap:8px"><span class="ids-logo ids-logo--mark" style="height:40px" aria-hidden="true"></span><span class="ids-mono">원격 화면 영역 · 1920×1080 · RDP</span></div></div>
+
+  <dialog class="ids-drawer" id="clip-drawer" aria-labelledby="clip-title">
+    <div class="ids-drawer__head"><h3 id="clip-title">클립보드 보내기</h3><button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" data-ids-close aria-label="닫기"><i class="ids-icon ids-icon--close" aria-hidden="true"></i></button></div>
+    <form class="ids-drawer__body" id="clip-form" method="dialog">
+      <p class="ids-muted">여기에 붙여넣은 글자를 원격 컴퓨터의 클립보드로 보내요.</p>
+      <div class="ids-field ids-field--required"><label class="ids-field__label" for="clip-text">글자</label><textarea class="ids-input" id="clip-text" rows="6" required data-ids-count="2000"></textarea><small class="ids-count">0 / 2000</small></div>
+    </form>
+    <div class="ids-drawer__foot"><button class="ids-btn ids-btn--ghost" type="button" data-ids-close>취소</button><button class="ids-btn ids-btn--primary" type="submit" form="clip-form">보내기</button></div>
+  </dialog>
+</main>
+<footer class="ids-footer">
+  <div class="ids-footer__brand"><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span><span>© 2026 IT DICE. All rights reserved.</span></div>
+  <nav aria-label="하단 메뉴"><a href="#todo">서비스 상태</a><a href="#todo">문서</a><a href="#todo">개인정보처리방침</a></nav>
+  <span class="ids-footer__version">Cloud Console v1.0.0</span>
+</footer>
+</div>
+<script>
+document.getElementById("clip-form").addEventListener("submit", function () { IDS.toast("클립보드를 보냈어요"); this.reset(); });
+document.getElementById("cad").addEventListener("click", function () { IDS.toast("Ctrl+Alt+Del을 보냈어요", { tone: "info" }); });
+document.getElementById("end").addEventListener("click", async function () {
+  if (await IDS.confirm({ title: "연결을 끊을까요?", message: "작업 중인 내용은 원격 컴퓨터에 그대로 남아요.", confirm: "연결 끊기", tone: "danger" })) {
+    IDS.toast("연결을 끊었어요", { tone: "info", label: "종료" });
+    setTimeout(function () { location.href = "machines.html"; }, 900);
+  }
+});
+</script>
+</body>
+</html>

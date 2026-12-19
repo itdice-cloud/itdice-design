@@ -6,6 +6,21 @@ Last Updated: 2026-12-19
 -->
 # 변경 내역
 
+## 1.1.0
+
+새 요소를 추가했다. 1.0.0과 호환된다.
+
+- **Toast API** `IDS.toast()`, **확인 대화상자** `IDS.confirm()`
+- **패널 탭** (`role="tablist"`, 화살표·Home·End, `#해시` 열기)
+- **Field 확장**: 필수 표시, 입력 그룹(접두·접미·버튼), 숫자 스테퍼, 비밀번호 보기, 파일 선택(끌어다 놓기), 글자 수, 필드 묶음
+- **상태 점**(`ids-status`), **진행 바**, **단계 표시**
+- **Drawer**
+- **Table 확장**: 정렬, 행 선택과 선택 바, 고정 헤더
+- **도구줄**, **원격 화면 프레임**, 전체 화면 전환
+- 아이콘 13개 추가(eye, eye-off, upload, download, maximize, minimize, clipboard, keyboard, chevron-up, sort, minus, lock, server)
+- 예시 화면: 머신 목록, 머신 상세, 원격 뷰어. 로그인에 비밀번호 보기와 필수 표시
+- `dist/error/`의 페이지는 새 CSS와 JS를 함께 담아 커졌다. 모양은 같다.
+
 ## 1.0.0
 
 - 첫 버전. Soft Console 디자인.

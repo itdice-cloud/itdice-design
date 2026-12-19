@@ -34,7 +34,7 @@ Last Updated: 2026-12-19
 <main class="site-main" id="main">
   <section class="ids-frame ids-error site-hero">
     <canvas class="ids-plexus" aria-hidden="true"></canvas>
-    <header><span class="site-eyebrow">itdice-design · v1.0.0</span></header>
+    <header><span class="site-eyebrow">itdice-design · v1.1.0</span></header>
     <div class="ids-error__body">
       <h1>서비스가 달라도, 같은 도구처럼.</h1>
       <p>IT DICE Cloud의 모든 웹 화면이 함께 쓰는 디자인 리소스 팩이에요. 링크 한 줄이면 같은 모습으로 시작해요.</p>
@@ -144,6 +144,18 @@ Last Updated: 2026-12-19
         <div class="site-visual" inert><div class="ids-toast"><span class="ids-badge ids-badge--ok">완료</span>저장했어요</div></div></article>
       <article class="ids-card"><header class="ids-card__head"><h3><a href="components.html#nav">Tabs · Pager</a></h3></header>
         <div class="site-visual" inert><div class="ids-tabs"><button type="button" aria-pressed="true">전체</button><button type="button" aria-pressed="false">온라인</button></div><nav class="ids-pager" aria-label="예시"><button type="button" aria-current="page">1</button><button type="button">2</button></nav></div></article>
+            <article class="ids-card"><header class="ids-card__head"><h3><a href="components.html#toast">Toast · Confirm</a></h3></header>
+        <div class="site-visual" inert><div class="ids-toast ids-toast--ok"><span class="ids-badge ids-badge--ok">완료</span><span class="ids-toast__msg">저장했어요</span></div></div></article>
+      <article class="ids-card"><header class="ids-card__head"><h3><a href="components.html#status">Status · Progress</a></h3></header>
+        <div class="site-visual" inert style="flex-direction:column;align-items:stretch"><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>온라인</span><div class="ids-progress" role="progressbar" aria-label="예시" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--ids-progress:60%"><i></i></div></div></article>
+      <article class="ids-card"><header class="ids-card__head"><h3><a href="components.html#tabpanel">Tabs (패널)</a></h3></header>
+        <div class="site-visual" inert><div class="ids-tablist" style="width:100%"><span class="ids-tab" aria-selected="true">개요</span><span class="ids-tab">로그</span><span class="ids-tab">설정</span></div></div></article>
+      <article class="ids-card"><header class="ids-card__head"><h3><a href="components.html#field-more">Field 확장</a></h3></header>
+        <div class="site-visual" inert><div class="ids-input-group"><span class="ids-input-group__text">rdp://</span><input class="ids-input" value="192.0.2.24" aria-label="예시"></div></div></article>
+      <article class="ids-card"><header class="ids-card__head"><h3><a href="components.html#table-more">Table 확장</a></h3></header>
+        <div class="site-visual" inert><span class="ids-bulkbar" style="position:static;transform:none;animation:none"><span><b>2</b>개 선택</span><button class="ids-btn ids-btn--danger ids-btn--sm" type="button">삭제</button></span></div></article>
+      <article class="ids-card"><header class="ids-card__head"><h3><a href="components.html#toolbar">Toolbar</a></h3></header>
+        <div class="site-visual" inert><div class="ids-toolbar" style="width:100%;padding:4px 8px"><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>연결됨</span><span class="ids-toolbar__spacer"></span><i class="ids-icon ids-icon--maximize"></i></div></div></article>
       <article class="ids-card"><header class="ids-card__head"><h3><a href="components.html#icon">Icon</a></h3></header>
         <div class="site-visual" inert><i class="ids-icon ids-icon--grid"></i><i class="ids-icon ids-icon--monitor"></i><i class="ids-icon ids-icon--route"></i><i class="ids-icon ids-icon--globe"></i><i class="ids-icon ids-icon--key"></i><i class="ids-icon ids-icon--gear"></i></div></article>
     </div>
@@ -154,6 +166,9 @@ Last Updated: 2026-12-19
     <header class="site-head"><span class="site-eyebrow">05 예시 화면</span><h2>이렇게 이어져요</h2><p>요소를 조합해서 만든 화면이에요. 복사해서 시작점으로 쓸 수 있어요.</p></header>
     <div class="site-shots">
       <a href="examples.html#app-shell"><img src="../docs/images/hero-light.png" alt="콘솔 화면" loading="lazy"><span><b>콘솔</b> 상단바, 아이콘 레일, 대시보드</span></a>
+      <a href="examples.html#machines"><img src="../docs/images/screen-machines.png" alt="머신 목록 화면" loading="lazy"><span><b>머신 목록</b> 상태 점, 정렬·선택, Drawer, 연결 단계</span></a>
+      <a href="examples.html#machine-detail"><img src="../docs/images/screen-machine-detail.png" alt="머신 상세 화면" loading="lazy"><span><b>머신 상세</b> 패널 탭, 진행 바</span></a>
+      <a href="examples.html#viewer"><img src="../docs/images/screen-viewer.png" alt="원격 화면" loading="lazy"><span><b>원격 화면</b> 도구줄, 전체 화면</span></a>
       <a href="examples.html#login"><img src="../docs/images/screen-login.png" alt="로그인 화면" loading="lazy"><span><b>로그인</b> 네트워크 배경과 폼</span></a>
       <a href="examples.html#error"><img src="../docs/images/screen-error.png" alt="오류 화면" loading="lazy"><span><b>HTTP 오류</b> 외부 요청 없는 완성본 포함</span></a>
       <a href="examples.html#landing"><img src="../docs/images/screen-landing.png" alt="소개 화면" loading="lazy"><span><b>소개</b> 첫 화면과 기능 카드</span></a>
@@ -185,7 +200,7 @@ Last Updated: 2026-12-19
 <footer class="ids-footer">
   <div class="ids-footer__brand"><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span><span>© 2026 IT DICE. All rights reserved.</span></div>
   <nav aria-label="하단 메뉴"><a href="https://github.com/itdice-cloud/itdice-design">GitHub</a><a href="../docs/usage.md">사용법</a><a href="../AGENTS.md">AGENTS.md</a></nav>
-  <span class="ids-footer__version">itdice-design v1.0.0</span>
+  <span class="ids-footer__version">itdice-design v1.1.0</span>
 </footer>
 <script>
 IDS.columnChart(document.getElementById("mini-chart"), { unit: "h", labels: ["월", "화", "수", "목", "금"], values: [5.2, 6.8, 4.1, 7.4, 6] });

@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+File        : templates/machine-detail.html
+Description : 머신 상세: 패널 탭, 진행 바, 정렬 가능한 로그 표, 설정 폼 (샘플 데이터)
+              서비스에 복사한 뒤 ../dist/ 를 https://design.itdice.net/v1/ 로 바꾼다.
+Created     : 2026-12-19
+Last Updated: 2026-12-19
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eceded" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+<title>workstation-01 · IT DICE</title>
+<link rel="icon" href="../dist/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../dist/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../dist/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="../dist/itdice-design.css">
+<script src="../dist/itdice-design.js"></script>
+</head>
+<body>
+<!-- href="#todo": 아직 연결하지 않은 자리. 서비스에서 실제 주소로 바꾼다 -->
+<span id="todo" hidden></span>
+<a class="ids-skip" href="#main">본문 바로가기</a>
+<div class="ids-menu" id="user-menu" popover><a href="#todo"><i class="ids-icon ids-icon--user" aria-hidden="true"></i>내 계정</a><a href="#todo"><i class="ids-icon ids-icon--gear" aria-hidden="true"></i>설정</a><hr><a href="login.html"><i class="ids-icon ids-icon--power" aria-hidden="true"></i>로그아웃</a></div>
+<div class="ids-shell">
+<header class="ids-topbar">
+  <a class="ids-brand" href="#todo"><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span><span class="ids-brand__svc">Cloud</span></a>
+  <nav class="ids-gnb" aria-label="주 메뉴"><a href="app-shell.html" aria-current="page">콘솔</a><a href="landing.html">소개</a></nav>
+  <div class="ids-topbar__end"><label class="ids-search"><i class="ids-icon ids-icon--search" aria-hidden="true"></i><input type="search" placeholder="검색" aria-label="검색"><kbd>Ctrl K</kbd></label><button class="ids-btn ids-btn--ghost ids-btn--icon" type="button" data-ids-theme-toggle aria-label="테마 전환"><i class="ids-icon ids-icon--theme" aria-hidden="true"></i></button><button class="ids-avatar" type="button" popovertarget="user-menu" aria-label="계정 메뉴">AD</button></div>
+</header>
+<aside class="ids-side">
+  <nav aria-label="서비스 메뉴"><a class="ids-side__item" href="app-shell.html"><i class="ids-icon ids-icon--grid" aria-hidden="true"></i><span>개요</span></a><a class="ids-side__item" href="machines.html" aria-current="page"><i class="ids-icon ids-icon--monitor" aria-hidden="true"></i><span>원격 데스크톱</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--route" aria-hidden="true"></i><span>게이트웨이</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--globe" aria-hidden="true"></i><span>DNS</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--user" aria-hidden="true"></i><span>사용자</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--log" aria-hidden="true"></i><span>로그</span></a></nav>
+  <nav aria-label="보조 메뉴"><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--gear" aria-hidden="true"></i><span>설정</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--help" aria-hidden="true"></i><span>도움말</span></a></nav>
+</aside>
+<main class="ids-main" id="main">
+  <nav class="ids-crumb" aria-label="현재 위치"><a href="app-shell.html">Cloud</a><a href="machines.html">원격 데스크톱</a><a href="machine-detail.html" aria-current="page">workstation-01</a></nav>
+  <div class="ids-pagehead">
+    <div><h1>workstation-01</h1><p class="ids-muted"><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>온라인</span> · RDP · 192.0.2.11</p></div>
+    <div class="ids-row"><button class="ids-btn ids-btn--secondary" type="button" id="del"><i class="ids-icon ids-icon--trash" aria-hidden="true"></i>삭제</button><a class="ids-btn ids-btn--primary" href="viewer.html"><i class="ids-icon ids-icon--monitor" aria-hidden="true"></i>접속</a></div>
+  </div>
+
+  <div class="ids-tablist" role="tablist" aria-label="머신 상세" data-ids-tabs>
+    <button class="ids-tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" type="button">개요</button>
+    <button class="ids-tab" role="tab" id="tab-logs" aria-controls="logs" aria-selected="false" type="button">로그</button>
+    <button class="ids-tab" role="tab" id="tab-settings" aria-controls="settings" aria-selected="false" type="button">설정</button>
+  </div>
+
+  <div class="ids-tabpanel ids-stack" role="tabpanel" id="overview" aria-labelledby="tab-overview">
+    <div class="ids-grid ids-grid--3"><article class="ids-card ids-stat"><header><span>CPU</span><span class="ids-iconbox"><i class="ids-icon ids-icon--gear" aria-hidden="true"></i></span></header><strong>62%</strong><div class="ids-progress" role="progressbar" aria-label="CPU 사용률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" style="--ids-progress:62%"><i></i></div><p class="ids-delta">8코어 · 3.2GHz</p></article><article class="ids-card ids-stat"><header><span>메모리</span><span class="ids-iconbox"><i class="ids-icon ids-icon--server" aria-hidden="true"></i></span></header><strong>48%</strong><div class="ids-progress" role="progressbar" aria-label="메모리 사용률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48" style="--ids-progress:48%"><i></i></div><p class="ids-delta">15.3GB / 32GB</p></article><article class="ids-card ids-stat"><header><span>디스크</span><span class="ids-iconbox"><i class="ids-icon ids-icon--log" aria-hidden="true"></i></span></header><strong>71%</strong><div class="ids-progress" role="progressbar" aria-label="디스크 사용률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="71" style="--ids-progress:71%"><i></i></div><p class="ids-delta">340GB / 480GB</p></article></div>
+    <div class="ids-grid ids-grid--2">
+      <section class="ids-card"><header class="ids-card__head"><h2>연결 정보</h2></header><ul class="ids-list"><li><span class="ids-iconbox"><i class="ids-icon ids-icon--server" aria-hidden="true"></i></span><div><b>주소</b><span>192.0.2.11:3389</span></div></li><li><span class="ids-iconbox"><i class="ids-icon ids-icon--lock" aria-hidden="true"></i></span><div><b>인증</b><span>사용자 admin · 비밀번호</span></div></li><li><span class="ids-iconbox"><i class="ids-icon ids-icon--monitor" aria-hidden="true"></i></span><div><b>프로토콜</b><span>RDP</span></div></li><li><span class="ids-iconbox"><i class="ids-icon ids-icon--power" aria-hidden="true"></i></span><div><b>자동 절전</b><span>30분 동안 사용하지 않으면</span></div></li></ul></section>
+      <section class="ids-card"><header class="ids-card__head"><h2>최근 접속</h2></header><ul class="ids-list"><li><span class="ids-iconbox"><i class="ids-icon ids-icon--user" aria-hidden="true"></i></span><div><b>admin</b><span>RDP · 192.0.2.101</span></div><time>14:32</time></li><li><span class="ids-iconbox"><i class="ids-icon ids-icon--user" aria-hidden="true"></i></span><div><b>admin</b><span>RDP · 192.0.2.101</span></div><time>어제</time></li><li><span class="ids-iconbox"><i class="ids-icon ids-icon--user" aria-hidden="true"></i></span><div><b>build-bot</b><span>SSH · 192.0.2.8</span></div><time>12-09</time></li></ul></section>
+    </div>
+  </div>
+
+  <div class="ids-tabpanel" role="tabpanel" id="logs" aria-labelledby="tab-logs" hidden>
+    <section class="ids-card"><header class="ids-card__head"><h2>최근 이벤트</h2><span class="ids-muted">시각을 눌러 정렬해요</span></header>
+      <div class="ids-scroll ids-scroll--tall"><table class="ids-table ids-table--sticky">
+        <thead><tr><th aria-sort="ascending"><button class="ids-sort" type="button" data-ids-sort>시각<i class="ids-icon ids-icon--chevron-up" aria-hidden="true"></i></button></th><th>이벤트</th><th>상태</th></tr></thead>
+        <tbody><tr><td class="ids-mono" data-sort="2">2분 전</td><td>원격 접속 시작 · admin</td><td><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>정상</span></td></tr><tr><td class="ids-mono" data-sort="130">2시간 전</td><td>절전에서 깨움</td><td><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>정상</span></td></tr><tr><td class="ids-mono" data-sort="400">6시간 전</td><td>CPU 사용률 90% 초과</td><td><span class="ids-status"><i class="ids-dot ids-dot--warn" aria-hidden="true"></i>주의</span></td></tr><tr><td class="ids-mono" data-sort="1500">1일 전</td><td>연결이 끊겼어요 · 네트워크 오류</td><td><span class="ids-status"><i class="ids-dot ids-dot--err" aria-hidden="true"></i>장애</span></td></tr><tr><td class="ids-mono" data-sort="1520">1일 전</td><td>원격 접속 종료 · admin</td><td><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>정상</span></td></tr><tr><td class="ids-mono" data-sort="2900">2일 전</td><td>자동 절전 진입</td><td><span class="ids-status"><i class="ids-dot ids-dot--off" aria-hidden="true"></i>절전</span></td></tr><tr><td class="ids-mono" data-sort="4300">2일 전</td><td>설정 변경 · 포트 3389</td><td><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>정상</span></td></tr><tr><td class="ids-mono" data-sort="5800">4일 전</td><td>디스크 사용량 70% 초과</td><td><span class="ids-status"><i class="ids-dot ids-dot--warn" aria-hidden="true"></i>주의</span></td></tr></tbody></table></div></section>
+  </div>
+
+  <div class="ids-tabpanel" role="tabpanel" id="settings" aria-labelledby="tab-settings" hidden>
+    <form class="ids-card ids-stack" id="settings-form" style="max-width:640px">
+      <fieldset class="ids-fieldset"><legend>연결 정보</legend>
+        <div class="ids-field ids-field--required"><label class="ids-field__label" for="s-name">이름</label><input class="ids-input" id="s-name" value="workstation-01" required></div>
+        <div class="ids-field ids-field--required"><label class="ids-field__label" for="s-host">주소</label><input class="ids-input ids-input--mono" id="s-host" value="192.0.2.11" required></div>
+        <div class="ids-field"><label class="ids-field__label" for="s-port">포트</label><div class="ids-input-group" data-ids-stepper><button class="ids-input-group__btn" type="button" data-ids-step="-1" aria-label="포트 줄이기"><i class="ids-icon ids-icon--minus" aria-hidden="true"></i></button><input class="ids-input ids-input--mono" id="s-port" type="number" min="1" max="65535" value="3389" inputmode="numeric"><button class="ids-input-group__btn" type="button" data-ids-step="1" aria-label="포트 늘리기"><i class="ids-icon ids-icon--plus" aria-hidden="true"></i></button></div></div>
+      </fieldset>
+      <fieldset class="ids-fieldset"><legend>인증</legend>
+        <div class="ids-field ids-field--required"><label class="ids-field__label" for="s-user">사용자 이름</label><input class="ids-input" id="s-user" value="admin" required autocomplete="off"></div>
+        <div class="ids-field"><label class="ids-field__label" for="s-pw">비밀번호</label><div class="ids-input-group"><input class="ids-input" id="s-pw" type="password" placeholder="바꿀 때만 입력해요" autocomplete="new-password"><button class="ids-input-group__btn" type="button" data-ids-reveal aria-label="비밀번호 보기" aria-pressed="false"><i class="ids-icon ids-icon--eye" aria-hidden="true"></i></button></div></div>
+      </fieldset>
+      <div class="ids-field"><label class="ids-field__label" for="s-note">설명</label><textarea class="ids-input" id="s-note" rows="2" data-ids-count="120">개발용 Windows 머신</textarea><small class="ids-count">0 / 120</small></div>
+      <label class="ids-switch"><input type="checkbox" role="switch" checked><i></i>30분 동안 사용하지 않으면 자동 절전</label>
+      <div class="ids-row ids-row--end"><button class="ids-btn ids-btn--ghost" type="reset">되돌리기</button><button class="ids-btn ids-btn--primary" type="submit">저장</button></div>
+    </form>
+  </div>
+</main>
+<footer class="ids-footer">
+  <div class="ids-footer__brand"><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span><span>© 2026 IT DICE. All rights reserved.</span></div>
+  <nav aria-label="하단 메뉴"><a href="#todo">서비스 상태</a><a href="#todo">문서</a><a href="#todo">개인정보처리방침</a></nav>
+  <span class="ids-footer__version">Cloud Console v1.0.0</span>
+</footer>
+</div>
+<script>
+document.getElementById("settings-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  IDS.toast("설정을 저장했어요");
+});
+document.getElementById("del").addEventListener("click", async function () {
+  if (await IDS.confirm({ title: "workstation-01을 삭제할까요?", message: "설정과 접속 기록이 지워져요. 되돌릴 수 없어요.", confirm: "삭제", tone: "danger" })) {
+    IDS.toast("삭제했어요", { tone: "info", label: "삭제" });
+    setTimeout(function () { location.href = "machines.html"; }, 900);
+  }
+});
+</script>
+</body>
+</html>

@@ -35,7 +35,7 @@ Last Updated: 2026-12-19
     <div><h1>요소</h1><p class="ids-muted">가져다 쓰는 부품 전체예요. 마크업은 <a href="../docs/components.md">components.md</a>에 있어요.</p></div>
   </div>
   <nav class="ids-pager site-quick" aria-label="바로가기">
-    <a href="#button">Button</a><a href="#field">Field</a><a href="#card">Card</a><a href="#table">Table</a><a href="#chart">Chart</a><a href="#feedback">Badge · Alert</a><a href="#overlay">Dialog · Menu</a><a href="#empty">Empty</a><a href="#nav">Tabs · Pager</a><a href="#color">Color</a><a href="#icon">Icon</a>
+    <a href="#button">Button</a><a href="#field">Field</a><a href="#card">Card</a><a href="#table">Table</a><a href="#toast">Toast</a><a href="#tabpanel">Tabs 패널</a><a href="#field-more">Field 확장</a><a href="#status">Status</a><a href="#drawer">Drawer</a><a href="#table-more">Table 확장</a><a href="#toolbar">Toolbar</a><a href="#chart">Chart</a><a href="#feedback">Badge · Alert</a><a href="#overlay">Dialog · Menu</a><a href="#empty">Empty</a><a href="#nav">Tabs · Pager</a><a href="#color">Color</a><a href="#icon">Icon</a>
   </nav>
   <div class="ids-grid ids-grid--2"><section class="ids-card" id="button"><header class="ids-card__head"><h2>Button</h2></header>
 <div class="ids-row"><button class="ids-btn ids-btn--primary" type="button">Primary</button><button class="ids-btn ids-btn--secondary" type="button">Secondary</button><button class="ids-btn ids-btn--ghost" type="button">Ghost</button><button class="ids-btn ids-btn--danger" type="button">삭제</button></div>
@@ -65,6 +65,114 @@ wakeonlan 00:00:5E:00:53:01
 ssh admin@192.0.2.11</code></pre></section></div>
   <section class="ids-stack" id="card"><h2 class="site-label">Card · Stat · List</h2><div class="ids-grid ids-grid--3"><article class="ids-card ids-stat"><header><span>요청 수</span><span class="ids-iconbox"><i class="ids-icon ids-icon--route" aria-hidden="true"></i></span></header><strong>128.4K</strong><p class="ids-delta ids-delta--up">+8.2% 어제 대비</p></article><article class="ids-card ids-stat"><header><span>p95 응답</span><span class="ids-iconbox"><i class="ids-icon ids-icon--globe" aria-hidden="true"></i></span></header><strong>182<small>ms</small></strong><p class="ids-delta ids-delta--down">+24ms 어제 대비</p></article><section class="ids-card"><header class="ids-card__head"><h3>최근 활동</h3></header><ul class="ids-list"><li><span class="ids-iconbox"><i class="ids-icon ids-icon--user" aria-hidden="true"></i></span><div><b>workstation-01에 접속</b><span>RDP · 192.0.2.101</span></div><time>14:32</time></li><li><span class="ids-iconbox"><i class="ids-icon ids-icon--power" aria-hidden="true"></i></span><div><b>lab-mini 절전 전환</b><span>자동 정책</span></div><time>13:05</time></li></ul></section></div></section>
   <section class="ids-card" id="table"><header class="ids-card__head"><h2>Table</h2></header><div class="ids-scroll"><table class="ids-table"><thead><tr><th>이름</th><th>프로토콜</th><th>상태</th><th>IP</th><th>CPU</th><th><span class="ids-sr">동작</span></th></tr></thead><tbody><tr><th scope="row">workstation-01</th><td><code>RDP</code></td><td><span class="ids-badge ids-badge--ok">온라인</span></td><td class="ids-mono">192.0.2.11</td><td><span class="ids-meter" aria-hidden="true"><i style="width:62%"></i></span><span class="ids-mono">62%</span></td><td class="ids-table__actions"><button class="ids-btn ids-btn--secondary ids-btn--sm" type="button">접속</button></td></tr><tr><th scope="row">build-server</th><td><code>SSH</code></td><td><span class="ids-badge ids-badge--warn">부하 높음</span></td><td class="ids-mono">192.0.2.24</td><td><span class="ids-meter" aria-hidden="true"><i style="width:91%"></i></span><span class="ids-mono">91%</span></td><td class="ids-table__actions"><button class="ids-btn ids-btn--secondary ids-btn--sm" type="button">접속</button></td></tr><tr><th scope="row">lab-mini</th><td><code>RDP</code></td><td><span class="ids-badge ids-badge--off">절전</span></td><td class="ids-mono">192.0.2.37</td><td><span class="ids-meter" aria-hidden="true"><i style="width:0%"></i></span><span class="ids-mono">0%</span></td><td class="ids-table__actions"><button class="ids-btn ids-btn--secondary ids-btn--sm" type="button">깨우기</button></td></tr></tbody></table></div></section>
+    <div class="ids-grid ids-grid--2">
+    <section class="ids-card" id="toast"><header class="ids-card__head"><h2>Toast · Confirm</h2></header>
+      <p class="ids-muted">모서리에 잠깐 떴다 사라지는 알림과, 되돌릴 수 없는 동작 전의 확인이에요. 코드로 불러요.</p>
+      <div class="ids-row">
+        <button class="ids-btn ids-btn--secondary ids-btn--sm" type="button" data-demo-toast="ok">완료</button>
+        <button class="ids-btn ids-btn--secondary ids-btn--sm" type="button" data-demo-toast="info">알림</button>
+        <button class="ids-btn ids-btn--secondary ids-btn--sm" type="button" data-demo-toast="warn">주의</button>
+        <button class="ids-btn ids-btn--secondary ids-btn--sm" type="button" data-demo-toast="err">실패</button>
+        <button class="ids-btn ids-btn--secondary ids-btn--sm" type="button" data-demo-toast="undo">되돌리기 포함</button>
+      </div>
+      <div class="ids-row"><button class="ids-btn ids-btn--danger ids-btn--sm" type="button" id="demo-confirm">삭제 확인 열기</button><span class="ids-muted" id="demo-confirm-result">결과가 여기에 표시돼요</span></div>
+      <pre class="ids-code"><code><span class="k">IDS</span>.toast(<span class="s">"설정을 저장했어요"</span>);
+<span class="k">IDS</span>.toast(<span class="s">"접속할 수 없어요"</span>, { tone: <span class="s">"err"</span> });
+<span class="k">if</span> (<span class="k">await</span> IDS.confirm({ title: <span class="s">"삭제할까요?"</span>, tone: <span class="s">"danger"</span> })) { … }</code></pre></section>
+
+    <section class="ids-card" id="tabpanel"><header class="ids-card__head"><h2>Tabs (패널)</h2></header>
+      <div class="ids-tablist" role="tablist" aria-label="머신 상세" data-ids-tabs>
+        <button class="ids-tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" type="button">개요</button>
+        <button class="ids-tab" role="tab" id="tab-logs" aria-controls="panel-logs" aria-selected="false" type="button">로그</button>
+        <button class="ids-tab" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" type="button">설정</button>
+      </div>
+      <div class="ids-tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview"><p>상태, 사용량, 최근 접속을 한눈에 봐요.</p></div>
+      <div class="ids-tabpanel" role="tabpanel" id="panel-logs" aria-labelledby="tab-logs" hidden><p>최근 이벤트가 시간 순서로 나와요.</p></div>
+      <div class="ids-tabpanel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden><p>주소, 포트, 인증 방식을 바꿔요.</p></div>
+      <p class="ids-muted">화살표 키, Home, End로 옮길 수 있어요. 필터용 Tabs(버튼)와는 달라요.</p></section>
+
+    <section class="ids-card" id="field-more"><header class="ids-card__head"><h2>Field 확장</h2></header>
+      <form class="ids-stack" onsubmit="return false">
+        <div class="ids-field ids-field--required"><label class="ids-field__label" for="f-name">이름</label><input class="ids-input" id="f-name" value="build-server" required></div>
+        <fieldset class="ids-fieldset"><legend>연결 정보</legend>
+          <div class="ids-field ids-field--required"><label class="ids-field__label" for="f-host">주소</label>
+            <div class="ids-input-group"><span class="ids-input-group__text">rdp://</span><input class="ids-input ids-input--mono" id="f-host" value="192.0.2.24"><span class="ids-input-group__text">.local</span></div></div>
+          <div class="ids-field"><label class="ids-field__label" for="f-port">포트</label>
+            <div class="ids-input-group" data-ids-stepper><button class="ids-input-group__btn" type="button" data-ids-step="-1" aria-label="포트 줄이기"><i class="ids-icon ids-icon--minus" aria-hidden="true"></i></button><input class="ids-input ids-input--mono" id="f-port" type="number" min="1" max="65535" value="3389" inputmode="numeric"><button class="ids-input-group__btn" type="button" data-ids-step="1" aria-label="포트 늘리기"><i class="ids-icon ids-icon--plus" aria-hidden="true"></i></button></div></div>
+        </fieldset>
+        <div class="ids-field ids-field--required"><label class="ids-field__label" for="f-pw">비밀번호</label>
+          <div class="ids-input-group"><input class="ids-input" id="f-pw" type="password" value="sample-password" autocomplete="new-password"><button class="ids-input-group__btn" type="button" data-ids-reveal aria-label="비밀번호 보기" aria-pressed="false"><i class="ids-icon ids-icon--eye" aria-hidden="true"></i></button></div></div>
+        <div class="ids-field"><span class="ids-field__label" id="f-key-l">SSH 개인 키</span>
+          <label class="ids-file"><input type="file" aria-labelledby="f-key-l"><i class="ids-icon ids-icon--upload" aria-hidden="true"></i><span class="ids-file__text"><b>파일 선택</b><span class="ids-file__name">끌어다 놓거나 눌러서 선택해요</span></span></label></div>
+        <div class="ids-field"><label class="ids-field__label" for="f-desc">설명</label><textarea class="ids-input" id="f-desc" rows="2" data-ids-count="80" placeholder="이 머신의 용도"></textarea><small class="ids-count">0 / 80</small></div>
+      </form></section>
+
+    <section class="ids-card" id="status"><header class="ids-card__head"><h2>Status · Progress · Steps</h2></header>
+      <div class="ids-row" style="gap:18px">
+        <span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>온라인</span>
+        <span class="ids-status"><i class="ids-dot ids-dot--warn" aria-hidden="true"></i>부하 높음</span>
+        <span class="ids-status"><i class="ids-dot ids-dot--err" aria-hidden="true"></i>장애</span>
+        <span class="ids-status"><i class="ids-dot ids-dot--off" aria-hidden="true"></i>절전</span>
+        <span class="ids-status"><i class="ids-dot ids-dot--busy" aria-hidden="true"></i>깨우는 중</span>
+      </div>
+      <div class="ids-stack" style="gap:10px">
+        <div class="ids-progress" role="progressbar" aria-label="업로드" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--ids-progress:60%"><i></i></div>
+        <div class="ids-progress ids-progress--ok" role="progressbar" aria-label="백업" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--ids-progress:100%"><i></i></div>
+        <div class="ids-progress ids-progress--err" role="progressbar" aria-label="복원" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" style="--ids-progress:35%"><i></i></div>
+        <div class="ids-progress ids-progress--indeterminate" role="progressbar" aria-label="연결 중"><i></i></div>
+      </div>
+      <ol class="ids-steps" aria-label="연결 단계">
+        <li class="is-done"><span class="ids-steps__mark"><i class="ids-icon ids-icon--check" aria-hidden="true"></i></span><span class="ids-steps__label">깨우는 중</span></li>
+        <li class="is-current" aria-current="step"><span class="ids-steps__mark">2</span><span class="ids-steps__label">부팅 대기</span></li>
+        <li><span class="ids-steps__mark">3</span><span class="ids-steps__label">연결 중</span></li>
+        <li><span class="ids-steps__mark">4</span><span class="ids-steps__label">접속됨</span></li>
+      </ol>
+      <p class="ids-muted">상태는 색뿐 아니라 점의 모양(원, 마름모, 사각, 빈 원)과 글자로도 구분돼요.</p></section>
+  </div>
+
+  <section class="ids-card" id="drawer"><header class="ids-card__head"><h2>Drawer</h2></header>
+    <p class="ids-muted">목록을 떠나지 않고 옆에서 편집해요. 바깥을 누르거나 Esc로 닫아요.</p>
+    <div class="ids-row"><button class="ids-btn ids-btn--secondary" type="button" data-ids-open="#demo-drawer"><i class="ids-icon ids-icon--plus" aria-hidden="true"></i>머신 추가 열기</button></div>
+    <dialog class="ids-drawer" id="demo-drawer" aria-labelledby="demo-drawer-title">
+      <div class="ids-drawer__head"><h3 id="demo-drawer-title">머신 추가</h3><button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" data-ids-close aria-label="닫기"><i class="ids-icon ids-icon--close" aria-hidden="true"></i></button></div>
+      <form class="ids-drawer__body" id="demo-drawer-form" method="dialog">
+        <div class="ids-field ids-field--required"><label class="ids-field__label" for="d-name">이름</label><input class="ids-input" id="d-name" placeholder="workstation-02" required></div>
+        <div class="ids-field"><label class="ids-field__label" for="d-proto">프로토콜</label><select class="ids-input" id="d-proto"><option>RDP</option><option>SSH</option></select></div>
+        <div class="ids-field"><label class="ids-field__label" for="d-note">설명</label><textarea class="ids-input" id="d-note" rows="3" data-ids-count="120"></textarea><small class="ids-count">0 / 120</small></div>
+      </form>
+      <div class="ids-drawer__foot"><button class="ids-btn ids-btn--ghost" type="button" data-ids-close>취소</button><button class="ids-btn ids-btn--primary" type="submit" form="demo-drawer-form" id="demo-drawer-save">저장</button></div>
+    </dialog></section>
+
+  <section class="ids-card" id="table-more"><header class="ids-card__head"><h2>Table 확장</h2><span class="ids-muted">정렬 · 행 선택 · 고정 헤더</span></header>
+    <div class="ids-scroll ids-scroll--tall"><table class="ids-table ids-table--sticky" data-ids-table data-ids-bulkbar="#bulk-demo">
+      <thead><tr>
+        <th class="ids-table__check"><input type="checkbox" data-ids-select-all aria-label="전체 선택"></th>
+        <th aria-sort="none"><button class="ids-sort" type="button" data-ids-sort>이름<i class="ids-icon ids-icon--sort" aria-hidden="true"></i></button></th>
+        <th aria-sort="none"><button class="ids-sort" type="button" data-ids-sort>상태<i class="ids-icon ids-icon--sort" aria-hidden="true"></i></button></th>
+        <th aria-sort="none"><button class="ids-sort" type="button" data-ids-sort>CPU<i class="ids-icon ids-icon--sort" aria-hidden="true"></i></button></th>
+        <th aria-sort="none"><button class="ids-sort" type="button" data-ids-sort>마지막 접속<i class="ids-icon ids-icon--sort" aria-hidden="true"></i></button></th>
+      </tr></thead>
+      <tbody><tr><td class="ids-table__check"><input type="checkbox" data-ids-select aria-label="workstation-01 선택"></td><th scope="row">workstation-01</th><td data-sort="0"><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>온라인</span></td><td class="ids-mono" data-sort="62">62%</td><td data-sort="2">2분 전</td></tr><tr><td class="ids-table__check"><input type="checkbox" data-ids-select aria-label="build-server 선택"></td><th scope="row">build-server</th><td data-sort="1"><span class="ids-status"><i class="ids-dot ids-dot--warn" aria-hidden="true"></i>부하 높음</span></td><td class="ids-mono" data-sort="91">91%</td><td data-sort="18">18분 전</td></tr><tr><td class="ids-table__check"><input type="checkbox" data-ids-select aria-label="lab-mini 선택"></td><th scope="row">lab-mini</th><td data-sort="3"><span class="ids-status"><i class="ids-dot ids-dot--off" aria-hidden="true"></i>절전</span></td><td class="ids-mono" data-sort="0">0%</td><td data-sort="4320">72시간 전</td></tr><tr><td class="ids-table__check"><input type="checkbox" data-ids-select aria-label="nas-test 선택"></td><th scope="row">nas-test</th><td data-sort="2"><span class="ids-status"><i class="ids-dot ids-dot--err" aria-hidden="true"></i>장애</span></td><td class="ids-mono" data-sort="0">0%</td><td data-sort="9100">151시간 전</td></tr><tr><td class="ids-table__check"><input type="checkbox" data-ids-select aria-label="gpu-box 선택"></td><th scope="row">gpu-box</th><td data-sort="4"><span class="ids-status"><i class="ids-dot ids-dot--busy" aria-hidden="true"></i>깨우는 중</span></td><td class="ids-mono" data-sort="8">8%</td><td data-sort="95">1시간 전</td></tr><tr><td class="ids-table__check"><input type="checkbox" data-ids-select aria-label="dev-vm 선택"></td><th scope="row">dev-vm</th><td data-sort="0"><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>온라인</span></td><td class="ids-mono" data-sort="24">24%</td><td data-sort="41">41분 전</td></tr></tbody></table></div>
+    <div class="ids-bulkbar" id="bulk-demo" hidden role="region" aria-label="선택한 항목">
+      <span><b data-ids-selected>0</b>개 선택</span>
+      <button class="ids-btn ids-btn--secondary ids-btn--sm" type="button" id="bulk-wake">깨우기</button>
+      <button class="ids-btn ids-btn--danger ids-btn--sm" type="button" id="bulk-delete">삭제</button>
+      <button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" data-ids-clear-selection aria-label="선택 해제"><i class="ids-icon ids-icon--close" aria-hidden="true"></i></button>
+    </div></section>
+
+  <section class="ids-card" id="toolbar"><header class="ids-card__head"><h2>Toolbar · Viewer</h2></header>
+    <div class="ids-toolbar" role="toolbar" aria-label="원격 화면 도구">
+      <div class="ids-toolbar__group"><span class="ids-status"><i class="ids-dot ids-dot--ok" aria-hidden="true"></i>연결됨</span><span class="ids-muted ids-mono">workstation-01 · 24ms</span></div>
+      <span class="ids-toolbar__spacer"></span>
+      <div class="ids-toolbar__group">
+        <button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" aria-label="클립보드 보내기" id="tb-clip"><i class="ids-icon ids-icon--clipboard" aria-hidden="true"></i></button>
+        <button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" aria-label="Ctrl+Alt+Del 보내기" id="tb-cad"><i class="ids-icon ids-icon--keyboard" aria-hidden="true"></i></button>
+        <button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" aria-label="전체 화면" aria-pressed="false" data-ids-fullscreen="#viewer-demo"><i class="ids-icon ids-icon--maximize" aria-hidden="true"></i></button>
+      </div>
+      <span class="ids-toolbar__sep" aria-hidden="true"></span>
+      <button class="ids-btn ids-btn--danger ids-btn--sm" type="button" id="tb-end">연결 끊기</button>
+    </div>
+    <div class="ids-viewer" id="viewer-demo"><div class="ids-stack" style="align-items:center;gap:8px"><span class="ids-logo ids-logo--mark" style="height:40px" aria-hidden="true"></span><span class="ids-mono">원격 화면 영역 · 1920×1080 · RDP</span></div></div></section>
   <section class="ids-card" id="chart"><header class="ids-card__head"><h2>Chart</h2></header><div id="chart-line"></div><div id="chart-columns"></div></section>
   <section class="ids-card" id="color"><header class="ids-card__head"><h2>Color</h2></header><div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))"><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-bg)"></span><figcaption><code>--ids-color-bg</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-surface)"></span><figcaption><code>--ids-color-surface</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-sunken)"></span><figcaption><code>--ids-color-sunken</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-fg)"></span><figcaption><code>--ids-color-fg</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-muted)"></span><figcaption><code>--ids-color-muted</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-line-strong)"></span><figcaption><code>--ids-color-line-strong</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-ok)"></span><figcaption><code>--ids-color-ok</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-warn)"></span><figcaption><code>--ids-color-warn</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-err)"></span><figcaption><code>--ids-color-err</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-info)"></span><figcaption><code>--ids-color-info</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-chart-1)"></span><figcaption><code>--ids-color-chart-1</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-chart-2)"></span><figcaption><code>--ids-color-chart-2</code></figcaption></figure><figure class="ids-stack" style="gap:4px"><span style="height:48px;border-radius:var(--ids-radius-sm);border:1px solid var(--ids-color-line);background:var(--ids-color-chart-3)"></span><figcaption><code>--ids-color-chart-3</code></figcaption></figure></div></section>
   <section class="ids-card" id="icon"><header class="ids-card__head"><h2>Icon</h2></header><div class="ids-row"><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--grid" aria-hidden="true"></i><code>grid</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--monitor" aria-hidden="true"></i><code>monitor</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--route" aria-hidden="true"></i><code>route</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--globe" aria-hidden="true"></i><code>globe</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--user" aria-hidden="true"></i><code>user</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--log" aria-hidden="true"></i><code>log</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--gear" aria-hidden="true"></i><code>gear</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--help" aria-hidden="true"></i><code>help</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--search" aria-hidden="true"></i><code>search</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--theme" aria-hidden="true"></i><code>theme</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--plus" aria-hidden="true"></i><code>plus</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--power" aria-hidden="true"></i><code>power</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--more" aria-hidden="true"></i><code>more</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--retry" aria-hidden="true"></i><code>retry</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--home" aria-hidden="true"></i><code>home</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--key" aria-hidden="true"></i><code>key</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--close" aria-hidden="true"></i><code>close</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--check" aria-hidden="true"></i><code>check</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--chevron-down" aria-hidden="true"></i><code>chevron-down</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--chevron-right" aria-hidden="true"></i><code>chevron-right</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--edit" aria-hidden="true"></i><code>edit</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--trash" aria-hidden="true"></i><code>trash</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--external" aria-hidden="true"></i><code>external</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--warning" aria-hidden="true"></i><code>warning</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--info" aria-hidden="true"></i><code>info</code></span><span class="ids-row" style="gap:6px;min-width:130px"><i class="ids-icon ids-icon--copy" aria-hidden="true"></i><code>copy</code></span></div></section>
@@ -72,7 +180,7 @@ ssh admin@192.0.2.11</code></pre></section></div>
 <footer class="ids-footer">
   <div class="ids-footer__brand"><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span><span>© 2026 IT DICE. All rights reserved.</span></div>
   <nav aria-label="하단 메뉴"><a href="https://github.com/itdice-cloud/itdice-design">GitHub</a><a href="../docs/usage.md">사용법</a><a href="../AGENTS.md">AGENTS.md</a></nav>
-  <span class="ids-footer__version">itdice-design v1.0.0</span>
+  <span class="ids-footer__version">itdice-design v1.1.0</span>
 </footer>
 <script>
 IDS.lineChart(document.getElementById("chart-line"), {
@@ -86,6 +194,30 @@ document.querySelector("#nav .ids-pager").addEventListener("click", function (e)
   this.querySelectorAll("button").forEach(function (b) { b.removeAttribute("aria-current"); });
   page.setAttribute("aria-current", "page");
   this.firstElementChild.disabled = page.textContent === "1";
+});
+
+/* ---- 새 요소 데모 ---- */
+document.querySelectorAll("[data-demo-toast]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    const tone = b.dataset.demoToast;
+    if (tone === "undo") IDS.toast("머신을 삭제했어요", { tone: "info", label: "삭제", action: { label: "되돌리기", onClick: function () { IDS.toast("되돌렸어요"); } } });
+    else IDS.toast({ ok: "설정을 저장했어요", info: "새 버전이 있어요", warn: "디스크가 90%를 넘었어요", err: "접속할 수 없어요. 잠시 후 다시 시도해 주세요." }[tone], { tone: tone });
+  });
+});
+document.getElementById("demo-confirm").addEventListener("click", async function () {
+  const yes = await IDS.confirm({ title: "lab-mini를 삭제할까요?", message: "설정과 접속 기록이 지워져요. 되돌릴 수 없어요.", confirm: "삭제", tone: "danger" });
+  document.getElementById("demo-confirm-result").textContent = yes ? "삭제를 선택했어요" : "취소했어요";
+  IDS.toast(yes ? "삭제했어요" : "취소했어요", { tone: yes ? "ok" : "info" });
+});
+document.getElementById("demo-drawer-form").addEventListener("submit", function () { IDS.toast("머신을 추가했어요"); });
+document.getElementById("bulk-wake").addEventListener("click", function () { IDS.toast("선택한 머신을 깨우는 중이에요", { tone: "info" }); });
+document.getElementById("bulk-delete").addEventListener("click", async function () {
+  if (await IDS.confirm({ title: "선택한 머신을 삭제할까요?", confirm: "삭제", tone: "danger" })) IDS.toast("삭제했어요");
+});
+document.getElementById("tb-clip").addEventListener("click", function () { IDS.toast("클립보드를 보냈어요"); });
+document.getElementById("tb-cad").addEventListener("click", function () { IDS.toast("Ctrl+Alt+Del을 보냈어요", { tone: "info" }); });
+document.getElementById("tb-end").addEventListener("click", async function () {
+  if (await IDS.confirm({ title: "연결을 끊을까요?", message: "작업 중인 내용은 원격 컴퓨터에 그대로 남아요.", confirm: "연결 끊기", tone: "danger" })) IDS.toast("연결을 끊었어요", { tone: "info" });
 });
 </script>
 </body>

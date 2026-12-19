@@ -88,3 +88,20 @@ button.ids-avatar:hover { border-color: var(--ids-color-line-strong); }
   .ids-side__item { flex: none; }
   .ids-main { padding: 8px 12px 32px; }
 }
+
+/* ---------- 탭(패널): role=tablist. 필터용 .ids-tabs와 다르다 ---------- */
+.ids-tablist { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--ids-color-line); scrollbar-width: none; }
+.ids-tab { flex: none; margin-bottom: -1px; padding: 10px 14px; color: var(--ids-color-muted); border-bottom: 2px solid transparent; border-radius: var(--ids-radius-sm) var(--ids-radius-sm) 0 0; white-space: nowrap; }
+.ids-tab:hover { background: var(--ids-color-sunken); color: var(--ids-color-fg); }
+.ids-tab[aria-selected="true"] { color: var(--ids-color-fg); border-bottom-color: var(--ids-color-accent); }
+.ids-tab:focus-visible { outline-offset: -2px; }
+.ids-tabpanel { padding-top: var(--ids-space-4); }
+
+/* ---------- 도구줄, 원격 화면 프레임 ---------- */
+.ids-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 8px 12px; background: var(--ids-color-surface); border: 1px solid var(--ids-color-line); border-radius: var(--ids-radius-md); }
+.ids-toolbar__group { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ids-toolbar__spacer { flex: 1; }
+.ids-toolbar__sep { width: 1px; height: 20px; background: var(--ids-color-line-strong); }
+.ids-viewer { display: grid; place-items: center; min-height: 280px; max-height: calc(100dvh - 220px); aspect-ratio: 16 / 10; overflow: hidden; background: rgb(0 0 0); color: rgb(255 255 255 / .75); border-radius: var(--ids-radius-md); }
+.ids-viewer:fullscreen { width: 100%; max-height: none; height: 100%; aspect-ratio: auto; border-radius: 0; }
+@media (max-width: 720px) { .ids-toolbar__sep { display: none; } }

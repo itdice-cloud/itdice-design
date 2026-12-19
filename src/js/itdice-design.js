@@ -4,7 +4,8 @@
  *               data-ids-theme-toggle, data-ids-toggle-group, data-ids-tip, data-ids-copy,
  *               data-ids-open / data-ids-close(dialog), popover 메뉴, data-ids-retry, form[data-ids-busy],
  *               Ctrl K 검색, canvas.ids-plexus,
- *               IDS.lineChart(), IDS.columnChart()
+ *               IDS.toast(), IDS.confirm(), IDS.setProgress(), IDS.syncSelection(), IDS.lineChart(), IDS.columnChart()
+ *               탭(role=tablist), data-ids-reveal / -step / -count / -sort / -select / -fullscreen, 파일 끌어다 놓기, Drawer
  * Created     : 2026-12-08
  * Last Updated: 2026-12-19
  */
@@ -163,6 +164,256 @@
     menu.style.left = Math.max(8, Math.min(r.left, root.clientWidth - menu.offsetWidth - 8)) + "px";
     menu.style.top = (r.bottom + menu.offsetHeight + 12 > innerHeight ? r.top - menu.offsetHeight - 6 : r.bottom + 6) + "px";
   }, true);
+
+  /* ---------- Toast: IDS.toast(message, { tone, label, action, timeout }) ---------- */
+  const TONES = { ok: "완료", info: "알림", warn: "주의", err: "실패" };
+  let toasts;
+  function icon(name) {
+    const i = el("i", "ids-icon ids-icon--" + name);
+    i.setAttribute("aria-hidden", "true");
+    return i;
+  }
+  function toast(input, opts) {
+    const o = Object.assign({ tone: "ok" }, typeof input === "string" ? { message: input } : input, opts);
+    if (!TONES[o.tone]) o.tone = "ok";
+    if (!toasts) {
+      toasts = el("div", "ids-toasts");
+      toasts.setAttribute("role", "region");
+      toasts.setAttribute("aria-label", "알림");
+      toasts.setAttribute("aria-live", "polite");
+      document.body.appendChild(toasts);
+    }
+    const item = el("div", "ids-toast ids-toast--" + o.tone);
+    if (o.tone === "err") item.setAttribute("role", "alert");
+    item.append(el("span", "ids-badge ids-badge--" + o.tone, o.label || TONES[o.tone]), el("span", "ids-toast__msg", o.message));
+    let timer, closed = false;
+    function close() {
+      if (closed) return;
+      closed = true;
+      clearTimeout(timer);
+      item.classList.add("is-leaving");
+      setTimeout(function () { item.remove(); }, reduce ? 0 : 160);
+    }
+    if (o.action) {
+      const act = el("button", "ids-btn ids-btn--ghost ids-btn--sm", o.action.label);
+      act.type = "button";
+      act.addEventListener("click", function () { close(); if (o.action.onClick) o.action.onClick(); });
+      item.appendChild(act);
+    }
+    const x = el("button", "ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm");
+    x.type = "button";
+    x.setAttribute("aria-label", "닫기");
+    x.appendChild(icon("close"));
+    x.addEventListener("click", close);
+    item.appendChild(x);
+    const ms = o.timeout === undefined ? (o.tone === "err" ? 7000 : 4000) : o.timeout;
+    function arm() { clearTimeout(timer); if (ms > 0 && !closed) timer = setTimeout(close, ms); }
+    item.addEventListener("pointerenter", function () { clearTimeout(timer); });
+    item.addEventListener("pointerleave", arm);
+    item.addEventListener("focusin", function () { clearTimeout(timer); });
+    item.addEventListener("focusout", arm);
+    toasts.appendChild(item);
+    while (toasts.children.length > 4) toasts.firstElementChild.remove();
+    arm();
+    return { close: close, element: item };
+  }
+
+  /* ---------- 확인 대화상자: await IDS.confirm({ title, message, confirm, cancel, tone: "danger" }) → true/false ---------- */
+  function confirmDialog(input) {
+    const o = Object.assign({ confirm: "확인", cancel: "취소", tone: "default" }, typeof input === "string" ? { title: input } : input);
+    return new Promise(function (resolve) {
+      const dialog = el("dialog", "ids-dialog");
+      const heading = el("h3", "", o.title);
+      heading.id = "ids-confirm-" + Date.now();
+      dialog.setAttribute("aria-labelledby", heading.id);
+      dialog.appendChild(heading);
+      if (o.message) dialog.appendChild(el("p", "", o.message));
+      const form = el("form", "ids-row ids-row--end");
+      form.setAttribute("method", "dialog");
+      const cancel = el("button", "ids-btn ids-btn--ghost", o.cancel);
+      cancel.value = "cancel";
+      const ok = el("button", "ids-btn " + (o.tone === "danger" ? "ids-btn--danger" : "ids-btn--primary"), o.confirm);
+      ok.value = "ok";
+      form.append(cancel, ok);
+      dialog.appendChild(form);
+      dialog.addEventListener("close", function () {
+        const result = dialog.returnValue === "ok";
+        dialog.remove();
+        resolve(result);
+      });
+      document.body.appendChild(dialog);
+      dialog.showModal();
+      (o.tone === "danger" ? cancel : ok).focus();   // 되돌릴 수 없는 동작은 취소가 먼저 잡힌다
+    });
+  }
+
+  /* ---------- 진행 표시 ---------- */
+  function setProgress(node, value) {
+    const v = Math.max(0, Math.min(100, value));
+    node.style.setProperty("--ids-progress", v + "%");
+    node.setAttribute("aria-valuenow", String(Math.round(v)));
+    node.classList.remove("ids-progress--indeterminate");
+  }
+
+  /* ---------- 탭(패널): 화살표, Home, End ---------- */
+  function selectTab(tab, silent) {
+    const list = tab.closest('[role="tablist"]');
+    list.querySelectorAll('[role="tab"]').forEach(function (t) {
+      const on = t === tab, panel = document.getElementById(t.getAttribute("aria-controls"));
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (panel) panel.hidden = !on;
+    });
+    if (!silent) list.dispatchEvent(new CustomEvent("ids-tab-change", { bubbles: true, detail: { tab: tab, panel: document.getElementById(tab.getAttribute("aria-controls")) } }));
+  }
+  document.addEventListener("click", function (e) {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) selectTab(tab);
+  });
+  document.addEventListener("keydown", function (e) {
+    const tab = e.target.closest && e.target.closest('[role="tab"]');
+    if (!tab) return;
+    const tabs = Array.from(tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]'));
+    let i = tabs.indexOf(tab);
+    if (e.key === "ArrowRight") i = (i + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") i = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") i = 0;
+    else if (e.key === "End") i = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    tabs[i].focus();
+    selectTab(tabs[i]);
+  });
+  function initTabs() {
+    document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+      const byHash = location.hash && list.querySelector('[role="tab"][aria-controls="' + location.hash.slice(1) + '"]');
+      selectTab(byHash || list.querySelector('[role="tab"][aria-selected="true"]') || list.querySelector('[role="tab"]'), true);
+    });
+  }
+
+  /* ---------- 폼: 비밀번호 보기, 숫자 스테퍼, 글자 수, 파일 ---------- */
+  document.addEventListener("click", function (e) {
+    const reveal = e.target.closest("[data-ids-reveal]");
+    if (reveal) {
+      const input = reveal.parentElement.querySelector("input"), show = input.type === "password";
+      input.type = show ? "text" : "password";
+      reveal.setAttribute("aria-pressed", String(show));
+      reveal.setAttribute("aria-label", show ? "비밀번호 숨기기" : "비밀번호 보기");
+      const ic = reveal.querySelector(".ids-icon");
+      if (ic) { ic.classList.toggle("ids-icon--eye", !show); ic.classList.toggle("ids-icon--eye-off", show); }
+    }
+    const step = e.target.closest("[data-ids-step]");
+    if (step) {
+      const input = step.parentElement.querySelector("input");
+      try { if (Number(step.dataset.idsStep) > 0) input.stepUp(); else input.stepDown(); } catch (err) { /* 범위를 벗어나는 값 */ }
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  });
+  function updateCount(area) {
+    const out = area.parentElement.querySelector(".ids-count");
+    if (!out) return;
+    const max = Number(area.dataset.idsCount) || 0;
+    out.textContent = area.value.length + (max ? " / " + max : "");
+    out.classList.toggle("is-over", max > 0 && area.value.length > max);
+  }
+  document.addEventListener("input", function (e) { if (e.target.matches && e.target.matches("[data-ids-count]")) updateCount(e.target); });
+  function showFileName(input) {
+    const name = input.closest(".ids-file").querySelector(".ids-file__name"), files = input.files;
+    if (!name.dataset.idsDefault) name.dataset.idsDefault = name.textContent;
+    name.textContent = !files.length ? name.dataset.idsDefault : files[0].name + (files.length > 1 ? " 외 " + (files.length - 1) + "개" : "");
+  }
+  document.addEventListener("change", function (e) { if (e.target.matches && e.target.matches(".ids-file input[type=file]")) showFileName(e.target); });
+  ["dragenter", "dragover"].forEach(function (name) {
+    document.addEventListener(name, function (e) {
+      const zone = e.target.closest && e.target.closest(".ids-file");
+      if (zone) { e.preventDefault(); zone.classList.add("is-dragover"); }
+    });
+  });
+  document.addEventListener("dragleave", function (e) {
+    const zone = e.target.closest && e.target.closest(".ids-file");
+    if (zone && !zone.contains(e.relatedTarget)) zone.classList.remove("is-dragover");
+  });
+  document.addEventListener("drop", function (e) {
+    const zone = e.target.closest && e.target.closest(".ids-file");
+    if (!zone) return;
+    e.preventDefault();
+    zone.classList.remove("is-dragover");
+    const input = zone.querySelector("input[type=file]");
+    if (e.dataTransfer && e.dataTransfer.files.length) { input.files = e.dataTransfer.files; showFileName(input); input.dispatchEvent(new Event("change", { bubbles: true })); }
+  });
+
+  /* ---------- 표: 정렬, 행 선택 ---------- */
+  function setSortIcon(th, dir) {
+    const ic = th.querySelector(".ids-icon");
+    if (ic) ic.className = "ids-icon ids-icon--" + (dir === "ascending" ? "chevron-up" : dir === "descending" ? "chevron-down" : "sort");
+  }
+  function sortTable(th) {
+    const table = th.closest("table"), idx = th.cellIndex, dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+    table.querySelectorAll("th[aria-sort]").forEach(function (h) { h.setAttribute("aria-sort", "none"); setSortIcon(h, "none"); });
+    th.setAttribute("aria-sort", dir);
+    setSortIcon(th, dir);
+    const body = table.tBodies[0], rows = Array.from(body.rows);
+    const value = function (r) { const c = r.cells[idx]; return c.dataset.sort !== undefined ? c.dataset.sort : c.textContent.trim(); };
+    const toNum = function (v) { return Number(String(v).replace(/,/g, "")); };
+    const numeric = rows.every(function (r) { return value(r) !== "" && !isNaN(toNum(value(r))); });
+    rows.sort(function (a, b) {
+      const c = numeric ? toNum(value(a)) - toNum(value(b)) : value(a).localeCompare(value(b), "ko", { numeric: true });
+      return dir === "ascending" ? c : -c;
+    });
+    rows.forEach(function (r) { body.appendChild(r); });
+    table.dispatchEvent(new CustomEvent("ids-sort", { bubbles: true, detail: { column: idx, direction: dir } }));
+  }
+  function syncSelection(table) {
+    const boxes = Array.from(table.querySelectorAll("tbody input[data-ids-select]")), checked = boxes.filter(function (b) { return b.checked; });
+    boxes.forEach(function (b) { b.closest("tr").setAttribute("aria-selected", String(b.checked)); });
+    const all = table.querySelector("input[data-ids-select-all]");
+    if (all) { all.checked = boxes.length > 0 && checked.length === boxes.length; all.indeterminate = checked.length > 0 && checked.length < boxes.length; }
+    const bar = table.dataset.idsBulkbar && document.querySelector(table.dataset.idsBulkbar);
+    if (bar) {
+      bar.hidden = checked.length === 0;
+      const n = bar.querySelector("[data-ids-selected]");
+      if (n) n.textContent = String(checked.length);
+    }
+    table.dispatchEvent(new CustomEvent("ids-select", { bubbles: true, detail: { rows: checked.map(function (b) { return b.closest("tr"); }) } }));
+  }
+  document.addEventListener("click", function (e) {
+    const sort = e.target.closest("[data-ids-sort]");
+    if (sort) sortTable(sort.closest("th"));
+    const clear = e.target.closest("[data-ids-clear-selection]");
+    if (clear) {
+      const bar = clear.closest(".ids-bulkbar"), table = bar && document.querySelector('[data-ids-bulkbar="#' + bar.id + '"]');
+      if (table) { table.querySelectorAll("input[data-ids-select], input[data-ids-select-all]").forEach(function (b) { b.checked = false; }); syncSelection(table); }
+    }
+    const drawer = e.target;
+    if (drawer.matches && drawer.matches("dialog.ids-drawer") && drawer.open) drawer.close();   // 바깥(뒷배경)을 누르면 닫는다
+  });
+  document.addEventListener("change", function (e) {
+    const t = e.target, table = t.closest && t.closest("[data-ids-table]");
+    if (!table) return;
+    if (t.matches("input[data-ids-select-all]")) {
+      table.querySelectorAll("tbody input[data-ids-select]").forEach(function (b) { b.checked = t.checked; });
+      syncSelection(table);
+    } else if (t.matches("input[data-ids-select]")) syncSelection(table);
+  });
+
+  /* ---------- 전체 화면 ---------- */
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-ids-fullscreen]");
+    if (!btn) return;
+    const target = document.querySelector(btn.dataset.idsFullscreen);
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () { /* 이미 끝난 경우 */ });
+    else if (target && target.requestFullscreen) target.requestFullscreen().catch(function () { /* 브라우저가 거부하면 그대로 둔다 */ });
+  });
+  document.addEventListener("fullscreenchange", function () {
+    const on = !!document.fullscreenElement;
+    document.querySelectorAll("[data-ids-fullscreen]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", on ? "전체 화면 끝내기" : "전체 화면");
+      const ic = b.querySelector(".ids-icon");
+      if (ic) { ic.classList.toggle("ids-icon--maximize", !on); ic.classList.toggle("ids-icon--minimize", on); }
+    });
+  });
 
   /* ---------- 차트 ---------- */
   const NS = "http://www.w3.org/2000/svg";
@@ -350,6 +601,8 @@
 
   function init() {
     document.querySelectorAll("canvas.ids-plexus").forEach(plexus);
+    initTabs();
+    document.querySelectorAll("[data-ids-count]").forEach(function (a) { const max = Number(a.dataset.idsCount); if (max > 0) a.maxLength = max; updateCount(a); });
     if (mac) document.querySelectorAll(".ids-search kbd").forEach(function (k) { k.textContent = "⌘ K"; });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
@@ -358,5 +611,5 @@
 
   /* 서비스에서 부르는 공개 API */
   // noinspection JSUnusedGlobalSymbols
-  window.IDS = { busy: busy, idle: idle, lineChart: lineChart, columnChart: columnChart, setTheme: setTheme, plexus: plexus };
+  window.IDS = { syncSelection: syncSelection, toast: toast, confirm: confirmDialog, setProgress: setProgress, selectTab: selectTab, busy: busy, idle: idle, lineChart: lineChart, columnChart: columnChart, setTheme: setTheme, plexus: plexus };
 })();

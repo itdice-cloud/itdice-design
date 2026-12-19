@@ -56,6 +56,19 @@ ICONS = {
     "warning": "M12 4 2.5 20h19zM12 10v4M12 17v.1",
     "info": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v6M12 7v.1",
     "copy": "M9 9h11v11H9zM5 15H4V4h11v1",
+    "eye": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6",
+    "eye-off": "M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.6 6.7C3.9 8.4 2 12 2 12s4 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
+    "upload": "M12 16V4M7 9l5-5 5 5M4 20h16",
+    "download": "M12 4v12M7 11l5 5 5-5M4 20h16",
+    "maximize": "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+    "minimize": "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5",
+    "clipboard": "M9 4h6v3H9zM7 5.5H5v15h14v-15h-2M8 12h8M8 16h5",
+    "keyboard": "M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10",
+    "chevron-up": "M6 15l6-6 6 6",
+    "sort": "M8 9l4-4 4 4M8 15l4 4 4-4",
+    "minus": "M5 12h14",
+    "lock": "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
+    "server": "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
 }
 LOGOS = {"full": ("itdice-horizontal.svg", 18), "mark": ("itdice-symbol.svg", 28), "word": ("itdice-wordmark.svg", 20)}
 

@@ -152,6 +152,27 @@ def build_pages():
         '<div class="ids-toast" role="status"><span class="ids-badge ids-badge--ok">완료</span>설정을 저장했어요<button class="ids-btn ids-btn--ghost ids-btn--sm">되돌리기</button></div>',
         720, style=two)
 
+
+    # ---- 1.1.0에서 추가한 요소
+    PAGES["c-tabs"] = specimen(card("Tabs (패널)"), 660)
+    PAGES["c-field-more"] = specimen(card("Field 확장"), 660)
+    PAGES["c-status"] = specimen(card("Status · Progress · Steps"), 900)
+    PAGES["c-toolbar"] = specimen(card("Toolbar · Viewer"), 900)
+    toasts = "".join(
+        f'<div class="ids-toast ids-toast--{t}"><span class="ids-badge ids-badge--{t}">{lb}</span><span class="ids-toast__msg">{msg}</span><button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" aria-label="닫기">{icon("close")}</button></div>'
+        for t, lb, msg in [("ok", "완료", "설정을 저장했어요"), ("info", "알림", "새 버전이 있어요"), ("warn", "주의", "디스크가 90%를 넘었어요"), ("err", "실패", "접속할 수 없어요. 잠시 후 다시 시도해 주세요.")])
+    PAGES["c-toast"] = specimen(
+        f'<div class="two"><div class="ids-stack" style="align-items:flex-start">{toasts}'
+        '<div class="ids-toast ids-toast--info"><span class="ids-badge ids-badge--info">삭제</span><span class="ids-toast__msg">머신을 삭제했어요</span><button class="ids-btn ids-btn--ghost ids-btn--sm">되돌리기</button></div></div>'
+        '<div class="ids-dialog"><h3>lab-mini를 삭제할까요?</h3><p>설정과 접속 기록이 지워져요. 되돌릴 수 없어요.</p>'
+        '<div class="ids-row ids-row--end"><button class="ids-btn ids-btn--ghost">취소</button><button class="ids-btn ids-btn--danger">삭제</button></div></div></div>', 900, style=two)
+    machines = read("templates/machines.html")
+    drawer = machines[machines.index('<dialog class="ids-drawer" id="add-drawer"'):machines.index("</dialog>", machines.index('id="add-drawer"')) + len("</dialog>")]
+    drawer = drawer.replace('<dialog class="ids-drawer" id="add-drawer"', '<dialog open class="ids-drawer" style="position:static;width:100%;height:auto;max-height:none;animation:none;border:1px solid var(--ids-color-line);border-radius:var(--ids-radius-md)"', 1)
+    PAGES["c-drawer"] = specimen(f'<div style="width:480px">{drawer}</div>', 520)
+    more = card("Table 확장")
+    PAGES["c-table-more"] = specimen(more, 900, script='var b=document.querySelectorAll("[data-ids-select]");b[0].click();b[2].click();', style="body{padding-bottom:96px}")
+
     # 로고
     tile = "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:150px"
     PAGES["logo"] = specimen(
@@ -226,6 +247,16 @@ SHOTS = [
     ("c-overlay", "/_shot/c-overlay", 760, None, 1.5),
     ("c-nav", "/_shot/c-nav", 660, None, 1.5),
     ("c-icons", "/_shot/c-icons", 940, None, 1.5),
+    ("c-toast", "/_shot/c-toast", 940, None, 1.5),
+    ("c-tabs", "/_shot/c-tabs", 700, None, 1.5),
+    ("c-field-more", "/_shot/c-field-more", 700, None, 1.5),
+    ("c-status", "/_shot/c-status", 940, None, 1.5),
+    ("c-drawer", "/_shot/c-drawer", 560, None, 1.5),
+    ("c-table-more", "/_shot/c-table-more", 940, None, 1.5),
+    ("c-toolbar", "/_shot/c-toolbar", 940, None, 1.5),
+    ("screen-machines", "/templates/machines.html?state=connecting", 1280, 880, 0.8),
+    ("screen-machine-detail", "/templates/machine-detail.html", 1280, 880, 0.8),
+    ("screen-viewer", "/templates/viewer.html", 1280, 780, 0.8),
 ]
 
 

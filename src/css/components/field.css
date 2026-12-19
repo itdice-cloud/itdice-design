@@ -5,7 +5,7 @@
  * Last Updated: 2026-12-19
  */
 .ids-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.ids-field > span { font-size: var(--ids-text-sm); font-weight: 600; }
+.ids-field > span, .ids-field > .ids-field__label { font-size: var(--ids-text-sm); font-weight: 600; }
 .ids-field small { font-size: var(--ids-text-xs); color: var(--ids-color-muted); }
 .ids-fieldrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--ids-space-3); }
 .ids-input { width: 100%; height: var(--ids-size-control); padding: 0 12px; background: var(--ids-color-surface); border: 1px solid var(--ids-color-line-strong); border-radius: var(--ids-radius-sm); }
@@ -27,3 +27,34 @@ textarea.ids-input { height: auto; padding: 8px 12px; resize: vertical; }
 .ids-switch input:checked + i::after { transform: translateX(14px); }
 .ids-switch input:focus-visible + i { outline: 2px solid var(--ids-color-accent); outline-offset: 2px; }
 .ids-switch input:disabled + i { opacity: .38; }
+
+/* ---------- 필수 표시, 입력 그룹(접두·접미·버튼), 숫자 스테퍼 ---------- */
+.ids-field--required > span::after, .ids-field--required > .ids-field__label::after { content: " *"; color: var(--ids-color-err); }
+.ids-input-group { display: flex; align-items: stretch; width: 100%; min-width: 0; }
+.ids-input-group > * + * { margin-left: -1px; }
+.ids-input-group > .ids-input { flex: 1; min-width: 0; border-radius: 0; }
+.ids-input-group > .ids-input:focus { position: relative; z-index: 1; }
+.ids-input-group > :first-child { border-top-left-radius: var(--ids-radius-sm); border-bottom-left-radius: var(--ids-radius-sm); }
+.ids-input-group > :last-child { border-top-right-radius: var(--ids-radius-sm); border-bottom-right-radius: var(--ids-radius-sm); }
+.ids-input-group__text { display: flex; align-items: center; padding: 0 12px; background: var(--ids-color-sunken); border: 1px solid var(--ids-color-line-strong); color: var(--ids-color-muted); font: var(--ids-text-sm) var(--ids-font-mono), monospace; white-space: nowrap; }
+.ids-input-group__btn { display: grid; flex: none; place-items: center; min-width: var(--ids-size-control); padding: 0 10px; background: var(--ids-color-surface); border: 1px solid var(--ids-color-line-strong); color: var(--ids-color-fg); }
+.ids-input-group__btn:hover:not(:disabled) { background: var(--ids-color-sunken); }
+.ids-input-group__btn:focus-visible { position: relative; z-index: 1; }
+input[type="number"].ids-input { appearance: textfield; -moz-appearance: textfield; }
+input[type="number"].ids-input::-webkit-inner-spin-button, input[type="number"].ids-input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+[data-ids-stepper] > .ids-input { text-align: center; }
+
+/* ---------- 파일 선택 (끌어다 놓기 포함) ---------- */
+.ids-file { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1.5px dashed var(--ids-color-line-strong); border-radius: var(--ids-radius-sm); cursor: pointer; transition: border-color var(--ids-motion-fast), background-color var(--ids-motion-fast); }
+.ids-file:hover, .ids-file.is-dragover { border-color: var(--ids-color-accent); background: var(--ids-color-sunken); }
+.ids-file:focus-within { outline: 2px solid var(--ids-color-accent); outline-offset: 2px; }
+.ids-file > input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.ids-file__text { display: flex; flex-direction: column; min-width: 0; }
+.ids-file__text > b { font-weight: 600; }
+.ids-file__name { overflow: hidden; color: var(--ids-color-muted); font-size: var(--ids-text-xs); text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 글자 수, 필드 묶음 ---------- */
+.ids-count { align-self: flex-end; font: var(--ids-text-xs) var(--ids-font-mono), monospace; color: var(--ids-color-muted); }
+.ids-count.is-over { color: var(--ids-color-err); }
+.ids-fieldset { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px 16px 16px; border: 1px solid var(--ids-color-line); border-radius: var(--ids-radius-sm); }
+.ids-fieldset > legend { margin-left: -6px; padding: 0 6px; font-size: var(--ids-text-sm); font-weight: 600; }
