@@ -32,6 +32,20 @@ flowchart LR
 
 ## 1. design.itdice.net
 
+<!-- 삭제 예정: 컷오버 전 임시 규칙 시작 -->
+> **임시 (게이트웨이 컷오버 전까지)**: 지금은 공유기의 80/443이 아직 DSM으로 가서, 포트 없는 `https://design.itdice.net/`은 이 사이트가 아니라 DSM 화면을 돌려준다. CSS 자리에 HTML이 와서 화면이 깨진다. 컷오버 전에는 주소에 테스트 포트 `:8443`을 붙인다. 내부망에서도 같다.
+>
+> ```html
+> <!-- TODO(컷오버): 컷오버가 끝나면 ":8443"을 지운다 -->
+> <link rel="stylesheet" href="https://design.itdice.net:8443/v1/itdice-design.css">
+> <script src="https://design.itdice.net:8443/v1/itdice-design.js" defer></script>
+> ```
+>
+> - 글꼴 CORS는 `https://*.itdice.net:8443` 출처도 허용한다.
+> - 이 주소를 쓰는 곳에는 `TODO(컷오버)` 주석을 달아 `grep`으로 찾을 수 있게 한다.
+> - 컷오버가 끝나면 `:8443`을 모두 지우고 이 블록을 삭제한다.
+<!-- 삭제 예정: 컷오버 전 임시 규칙 끝 -->
+
 ```html
 <link rel="stylesheet" href="https://design.itdice.net/v1/itdice-design.min.css">
 <script src="https://design.itdice.net/v1/itdice-design.js" defer></script>

@@ -34,7 +34,9 @@ IT DICE 서비스의 UI를 만들거나 고치는 AI 에이전트를 위한 규�
    <link rel="stylesheet" href="https://design.itdice.net/v1/itdice-design.css">
    <script src="https://design.itdice.net/v1/itdice-design.js" defer></script>
    ```
-   오프라인이거나 게이트웨이 장애 때도 보여야 하면 `dist/`를 복사한다. 자세한 방법은 `docs/usage.md`.
+   > 임시: 게이트웨이 컷오버 전에는 주소에 `:8443`을 붙인다(`https://design.itdice.net:8443/v1/…`). 자세한 내용은 `docs/usage.md`. <!-- 삭제 예정: 컷오버 -->
+
+   오프라인이거나 게이트웨이 장애 때도 보여야 하면 `dist/`를 복사한다. 자세한 방법은 `docs/usage.md`, 서비스에 적용하는 전체 순서는 `docs/adoption.md`.
 2. 화면 종류에 맞는 템플릿에서 시작한다: `templates/app-shell.html`, `login.html`, `error.html`, `landing.html`.
 3. 컴포넌트 마크업은 `docs/components.md`와 `site/components.html`을 그대로 따른다. 클래스 이름을 추측하지 않는다.
 

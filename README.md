@@ -98,6 +98,7 @@ python3 -m http.server 8766
 | [layout](docs/layout.md) | 화면 구성, 메뉴, 하단, 로그인, 오류, favicon |
 | [components](docs/components.md) | 컴포넌트 마크업 |
 | [tokens](docs/tokens.md) | 토큰 표 |
+| [adoption](docs/adoption.md) | 서비스에 적용하는 순서 (사람, AI 에이전트 공용) |
 | [usage](docs/usage.md) | 서비스에서 가져다 쓰는 법 |
 | [extending](docs/extending.md) | 새 리소스 추가, 릴리스, 배포 |
 | [AGENTS.md](AGENTS.md) | AI 에이전트용 규칙 |
