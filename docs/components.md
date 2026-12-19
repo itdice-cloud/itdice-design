@@ -326,6 +326,25 @@ Esc, 닫기 버튼, 바깥 클릭으로 닫히고 열려 있는 동안 뒤 화�
 
 `data-ids-fullscreen`은 대상을 전체 화면으로 바꾸고, 끝나면 아이콘과 `aria-label`이 돌아온다.
 
+### 작업 영역 `ids-stage`, 몰입형
+
+도구줄과 원격 화면을 `ids-stage`로 묶는 것이 기본형이다. 평소에는 상단바 아래의 창을 가득 채우고, 전체 화면과 몰입형(창 가득)이 이것을 기준으로 한다. 상태와 규칙은 [layout.md](layout.md#원격-화면-몰입형).
+
+```html
+<div class="ids-stage" id="stage">
+  <div class="ids-toolbar" role="toolbar" aria-label="원격 화면 도구">
+    …
+    <button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" aria-label="창 가득" aria-pressed="false" data-ids-immersive-toggle><i class="ids-icon ids-icon--window" aria-hidden="true"></i></button>
+    <button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" aria-label="전체 화면" aria-pressed="false" data-ids-fullscreen="#stage"><i class="ids-icon ids-icon--maximize" aria-hidden="true"></i></button>
+  </div>
+  <div class="ids-viewer" id="screen"> … </div>
+</div>
+```
+
+- `data-ids-immersive-toggle`을 누르면 `<html>`에 `data-ids-immersive`가 붙고, 상단바·레일·경로·페이지 머리·하단이 숨는다. 버튼의 `aria-pressed`와 `aria-label`("창 가득" ↔ "창 가득 끝내기")이 바뀐다.
+- 코드에서는 `IDS.setImmersive(true|false)`. 바뀔 때 `document`에서 `ids-immersive-change` 이벤트(`detail.on`)가 난다. 원격 화면 크기가 바뀌므로 이 이벤트나 `ResizeObserver`로 원격 해상도를 다시 맞춘다.
+- 뷰어 화면은 하단(`ids-footer`)을 넣지 않는다.
+
 ## JS API와 속성
 
 | API | 설명 |
@@ -337,6 +356,7 @@ Esc, 닫기 버튼, 바깥 클릭으로 닫히고 열려 있는 동안 뒤 화�
 | `IDS.selectTab(tab)` | 탭 선택 |
 | `IDS.lineChart(el, opts)`, `IDS.columnChart(el, opts)` | 차트 |
 | `IDS.setTheme("light"\|"dark")`, `IDS.busy(btn)`, `IDS.idle()`, `IDS.plexus(canvas)` | 테마, 로딩, 배경 |
+| `IDS.setImmersive(on)` | 몰입형 전환 (위 참고) |
 
 
 | 속성 | 동작 |
@@ -354,6 +374,7 @@ Esc, 닫기 버튼, 바깥 클릭으로 닫히고 열려 있는 동안 뒤 화�
 | `data-ids-step="-1\|1"` | 숫자 입력 스테퍼 버튼 |
 | `data-ids-count="120"` | 글자 수 표시와 최대 길이 |
 | `data-ids-table`, `data-ids-sort`, `data-ids-select`, `data-ids-select-all`, `data-ids-bulkbar`, `data-ids-clear-selection` | 표의 정렬과 행 선택 |
-| `data-ids-fullscreen="선택자"` | 대상을 전체 화면으로 |
+| `data-ids-fullscreen="선택자"` | 대상을 전체 화면으로 (원격 뷰어는 `#stage`) |
+| `data-ids-immersive-toggle` | 몰입형(창 가득) 전환. `<html data-ids-immersive>`가 붙는다 |
 | `role="tablist"` | 패널 탭 (화살표, Home, End) |
 | `canvas.ids-plexus` | 네트워크 배경. 부모는 `position: relative`여야 한다 (`ids-frame`, `ids-login__aside`) |

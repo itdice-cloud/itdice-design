@@ -1,4 +1,4 @@
-/*! itdice-design v1.1.1 | 생성 파일: scripts/build.py. 직접 고치지 않는다 */
+/*! itdice-design v1.2.0 | 생성 파일: scripts/build.py. 직접 고치지 않는다 */
 /*
  * File        : src/js/itdice-design.js
  * Description : 선택 동작. 의존성 없음. CSS만 써도 화면은 정상이다.
@@ -7,6 +7,7 @@
  *               Ctrl K 검색, canvas.ids-plexus,
  *               IDS.toast(), IDS.confirm(), IDS.setProgress(), IDS.syncSelection(), IDS.lineChart(), IDS.columnChart()
  *               탭(role=tablist), data-ids-reveal / -step / -count / -sort / -select / -fullscreen, 파일 끌어다 놓기, Drawer
+ *               data-ids-immersive-toggle(몰입형), IDS.setImmersive()
  * Created     : 2026-12-08
  * Last Updated: 2026-12-19
  */
@@ -174,6 +175,9 @@
     i.setAttribute("aria-hidden", "true");
     return i;
   }
+  /* 전체 화면일 때는 그 요소 안에 있어야 알림이 보인다 */
+  function toastHome() { return document.fullscreenElement || document.body; }
+  document.addEventListener("fullscreenchange", function () { if (toasts) toastHome().appendChild(toasts); });
   function toast(input, opts) {
     const o = Object.assign({ tone: "ok" }, typeof input === "string" ? { message: input } : input, opts);
     if (!TONES[o.tone]) o.tone = "ok";
@@ -182,7 +186,7 @@
       toasts.setAttribute("role", "region");
       toasts.setAttribute("aria-label", "알림");
       toasts.setAttribute("aria-live", "polite");
-      document.body.appendChild(toasts);
+      toastHome().appendChild(toasts);
     }
     const item = el("div", "ids-toast ids-toast--" + o.tone);
     if (o.tone === "err") item.setAttribute("role", "alert");
@@ -416,6 +420,20 @@
     });
   });
 
+  /* ---------- 몰입형(창 가득) ---------- */
+  function setImmersive(on) {
+    on = !!on;
+    root.toggleAttribute("data-ids-immersive", on);
+    document.querySelectorAll("[data-ids-immersive-toggle]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", on ? "창 가득 끝내기" : "창 가득");
+    });
+    document.dispatchEvent(new CustomEvent("ids-immersive-change", { detail: { on: on } }));
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-ids-immersive-toggle]")) setImmersive(!root.hasAttribute("data-ids-immersive"));
+  });
+
   /* ---------- 차트 ---------- */
   const NS = "http://www.w3.org/2000/svg";
   function el(tag, cls, text) {
@@ -612,5 +630,5 @@
 
   /* 서비스에서 부르는 공개 API */
   // noinspection JSUnusedGlobalSymbols
-  window.IDS = { syncSelection: syncSelection, toast: toast, confirm: confirmDialog, setProgress: setProgress, selectTab: selectTab, busy: busy, idle: idle, lineChart: lineChart, columnChart: columnChart, setTheme: setTheme, plexus: plexus };
+  window.IDS = { syncSelection: syncSelection, toast: toast, confirm: confirmDialog, setProgress: setProgress, selectTab: selectTab, busy: busy, idle: idle, lineChart: lineChart, columnChart: columnChart, setTheme: setTheme, setImmersive: setImmersive, plexus: plexus };
 })();

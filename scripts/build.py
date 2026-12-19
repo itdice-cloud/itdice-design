@@ -62,6 +62,7 @@ ICONS = {
     "download": "M12 4v12M7 11l5 5 5-5M4 20h16",
     "maximize": "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
     "minimize": "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5",
+    "window": "M3 5h18v14H3zM3 9h18",
     "clipboard": "M9 4h6v3H9zM7 5.5H5v15h14v-15h-2M8 12h8M8 16h5",
     "keyboard": "M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10",
     "chevron-up": "M6 15l6-6 6 6",
