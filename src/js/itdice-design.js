@@ -1,18 +1,17 @@
-/*! IT DICE Design v1.0.0 | 생성 파일: scripts/build.py. 직접 고치지 않는다 */
 /*
- * File        : src/js/itdice.js
+ * File        : src/js/itdice-design.js
  * Description : 선택 동작. 의존성 없음. CSS만 써도 화면은 정상이다.
- *               data-dc-theme-toggle, data-dc-toggle-group, data-dc-tip, data-dc-copy,
- *               data-dc-open / data-dc-close(dialog), popover 메뉴, data-dc-retry, form[data-dc-busy],
- *               Ctrl K 검색, canvas.dc-plexus,
- *               ITDice.lineChart(), ITDice.columnChart()
+ *               data-ids-theme-toggle, data-ids-toggle-group, data-ids-tip, data-ids-copy,
+ *               data-ids-open / data-ids-close(dialog), popover 메뉴, data-ids-retry, form[data-ids-busy],
+ *               Ctrl K 검색, canvas.ids-plexus,
+ *               IDS.lineChart(), IDS.columnChart()
  * Created     : 2026-12-08
- * Last Updated: 2026-12-09
+ * Last Updated: 2026-12-19
  */
 (function () {
   "use strict";
   const root = document.documentElement;
-  const KEY = "dc-theme";
+  const KEY = "ids-theme";
 
   /* ---------- 테마 ---------- */
   function store(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* 저장 불가 환경 */ } }
@@ -32,12 +31,12 @@
   function showTip(el, message) {
     if (!tip) {
       tip = document.createElement("div");
-      tip.className = "dc-tooltip";
+      tip.className = "ids-tooltip";
       tip.setAttribute("role", "status");
       document.body.appendChild(tip);
     }
     tip.replaceChildren();
-    (message || el.dataset.dcTip).split("|").forEach(function (text, i) {
+    (message || el.dataset.idsTip).split("|").forEach(function (text, i) {
       const line = document.createElement(i ? "span" : "b");
       line.textContent = text;
       tip.appendChild(line);
@@ -52,37 +51,37 @@
   /* ---------- 로딩 상태 ---------- */
   function busy(button) {
     button.setAttribute("aria-busy", "true");
-    if (button.dataset.dcBusyLabel) button.setAttribute("aria-label", button.dataset.dcBusyLabel);
-    if (!button.querySelector(".dc-icon") && button.classList.contains("dc-btn--block")) {
+    if (button.dataset.idsBusyLabel) button.setAttribute("aria-label", button.dataset.idsBusyLabel);
+    if (!button.querySelector(".ids-icon") && button.classList.contains("ids-btn--block")) {
       const spin = document.createElement("span");
-      spin.className = "dc-spinner";
+      spin.className = "ids-spinner";
       spin.setAttribute("aria-hidden", "true");
       spin.append.apply(spin, [1, 2, 3, 4].map(function () { return document.createElement("i"); }));
-      spin.dataset.dcAdded = "";
+      spin.dataset.idsAdded = "";
       button.prepend(spin);
     }
   }
   function idle() {
-    document.querySelectorAll("[data-dc-retry][aria-busy], form[data-dc-busy] [aria-busy]").forEach(function (b) {
+    document.querySelectorAll("[data-ids-retry][aria-busy], form[data-ids-busy] [aria-busy]").forEach(function (b) {
       b.removeAttribute("aria-busy");
       b.removeAttribute("aria-label");
-      b.querySelectorAll("[data-dc-added]").forEach(function (s) { s.remove(); });
+      b.querySelectorAll("[data-ids-added]").forEach(function (s) { s.remove(); });
     });
   }
   /* 뒤로 가기로 돌아왔을 때 로딩 상태가 남지 않게 */
   addEventListener("pageshow", function (e) { if (e.persisted) idle(); });
   /* 로딩 중인 버튼은 마우스와 키보드 모두 다시 눌리지 않는다 */
   document.addEventListener("click", function (e) {
-    if (e.target.closest('.dc-btn[aria-busy="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (e.target.closest('.ids-btn[aria-busy="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
   document.addEventListener("submit", function (e) {
     const form = e.target;
-    if (form.hasAttribute("data-dc-busy") && !e.defaultPrevented && e.submitter) busy(e.submitter);
+    if (form.hasAttribute("data-ids-busy") && !e.defaultPrevented && e.submitter) busy(e.submitter);
   });
   document.addEventListener("click", function (e) {
-    const retry = e.target.closest("[data-dc-retry]");
+    const retry = e.target.closest("[data-ids-retry]");
     if (retry) setTimeout(function () { busy(retry); }, 0);
-    const item = e.target.closest(".dc-menu > button, .dc-menu > a");
+    const item = e.target.closest(".ids-menu > button, .ids-menu > a");
     if (item && item.parentElement.matches(":popover-open")) item.parentElement.hidePopover();
   });
 
@@ -91,7 +90,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") hideTip();
     if ((e.key || "").toLowerCase() !== "k" || !(mac ? e.metaKey : e.ctrlKey) || e.altKey || e.shiftKey) return;
-    const input = document.querySelector(".dc-search input");
+    const input = document.querySelector(".ids-search input");
     if (!input) return;
     e.preventDefault();
     input.focus();
@@ -101,28 +100,28 @@
   /* 스크롤하면 떠 있는 것들은 닫는다 (버튼에서 떨어져 남지 않게) */
   addEventListener("scroll", function (e) {
     hideTip();
-    if (e.target.classList && e.target.classList.contains("dc-menu")) return;
-    document.querySelectorAll(".dc-menu:popover-open").forEach(function (m) { m.hidePopover(); });
+    if (e.target.classList && e.target.classList.contains("ids-menu")) return;
+    document.querySelectorAll(".ids-menu:popover-open").forEach(function (m) { m.hidePopover(); });
   }, { capture: true, passive: true });
 
   /* ---------- 이벤트 위임: 나중에 추가한 요소도 동작한다 ---------- */
   document.addEventListener("click", function (e) {
-    const t = e.target.closest("[data-dc-theme-toggle], [data-dc-toggle-group] > button, [data-dc-copy], [data-dc-open], [data-dc-close]");
+    const t = e.target.closest("[data-ids-theme-toggle], [data-ids-toggle-group] > button, [data-ids-copy], [data-ids-open], [data-ids-close]");
     if (!t) return;
-    if (t.hasAttribute("data-dc-theme-toggle")) setTheme(isDark() ? "light" : "dark");
-    else if (t.parentElement.hasAttribute("data-dc-toggle-group")) {
+    if (t.hasAttribute("data-ids-theme-toggle")) setTheme(isDark() ? "light" : "dark");
+    else if (t.parentElement.hasAttribute("data-ids-toggle-group")) {
       Array.prototype.forEach.call(t.parentElement.children, function (b) { b.setAttribute("aria-pressed", String(b === t)); });
-      t.parentElement.dispatchEvent(new CustomEvent("dc-change", { bubbles: true, detail: { button: t } }));
-    } else if (t.hasAttribute("data-dc-copy")) {
-      const source = document.querySelector(t.dataset.dcCopy);
+      t.parentElement.dispatchEvent(new CustomEvent("ids-change", { bubbles: true, detail: { button: t } }));
+    } else if (t.hasAttribute("data-ids-copy")) {
+      const source = document.querySelector(t.dataset.idsCopy);
       if (source && navigator.clipboard) navigator.clipboard.writeText(source.textContent).then(function () {
         /* 버튼 글자를 바꾸면 폭이 변한다. 말풍선으로 알린다 */
-        showTip(t, t.dataset.dcCopied || "복사됨");
+        showTip(t, t.dataset.idsCopied || "복사됨");
         clearTimeout(copied);
         copied = setTimeout(hideTip, 1500);
       });
-    } else if (t.hasAttribute("data-dc-open")) {
-      const dialog = document.querySelector(t.dataset.dcOpen);
+    } else if (t.hasAttribute("data-ids-open")) {
+      const dialog = document.querySelector(t.dataset.idsOpen);
       if (dialog && dialog.showModal) dialog.showModal();
     } else {
       const open = t.closest("dialog");
@@ -131,13 +130,13 @@
   });
   ["pointerover", "focusin"].forEach(function (name) {
     document.addEventListener(name, function (e) {
-      const el = e.target.closest && e.target.closest("[data-dc-tip]");
+      const el = e.target.closest && e.target.closest("[data-ids-tip]");
       if (el) showTip(el);
     });
   });
   ["pointerout", "focusout"].forEach(function (name) {
     document.addEventListener(name, function (e) {
-      const el = e.target.closest && e.target.closest("[data-dc-tip]");
+      const el = e.target.closest && e.target.closest("[data-ids-tip]");
       /* 터치는 손을 떼면 pointerout이 바로 오므로 툴팁을 남긴다 */
       if (el && e.pointerType !== "touch" && !el.contains(e.relatedTarget)) hideTip();
     });
@@ -150,11 +149,11 @@
   }, true);
   /* 위치를 잡기 전에는 보이지 않게 해서 한 프레임 번쩍임을 막는다 */
   document.addEventListener("beforetoggle", function (e) {
-    if (e.newState === "open" && e.target.classList && e.target.classList.contains("dc-menu")) e.target.style.visibility = "hidden";
+    if (e.newState === "open" && e.target.classList && e.target.classList.contains("ids-menu")) e.target.style.visibility = "hidden";
   }, true);
   document.addEventListener("toggle", function (e) {
     const menu = e.target;
-    if (e.newState !== "open" || !menu.classList || !menu.classList.contains("dc-menu")) return;
+    if (e.newState !== "open" || !menu.classList || !menu.classList.contains("ids-menu")) return;
     const from = opener && opener.getAttribute("popovertarget") === menu.id ? opener : document.querySelector('[popovertarget="' + menu.id + '"]');
     menu.style.visibility = "";
     if (!from) return;
@@ -185,7 +184,7 @@
     return Math.abs(v) >= 10000 ? new Intl.NumberFormat("ko-KR", COMPACT).format(v) : String(+v.toFixed(2));
   }
   function noData(target) {
-    const box = el("div", "dc-empty");
+    const box = el("div", "ids-empty");
     box.appendChild(el("span", "", "표시할 데이터가 없어요"));
     target.replaceChildren(box);
   }
@@ -197,16 +196,16 @@
 
   /* opts: { labels: [], series: [{ name, values: [] }] (최대 3), unit, max, title } */
   function lineChart(target, opts) {
-    if (opts.series.length > 3) throw new Error("ITDice.lineChart: 시리즈는 3개까지. 나머지는 '기타'로 합치거나 차트를 나누세요.");
+    if (opts.series.length > 3) throw new Error("IDS.lineChart: 시리즈는 3개까지. 나머지는 '기타'로 합치거나 차트를 나누세요.");
     let n = opts.labels.length, unit = opts.unit || "";
     if (!n || !opts.series.length) return noData(target);
     let max = opts.max || niceMax(Math.max.apply(null, opts.series.reduce(function (all, s) { return all.concat(s.values); }, [])));
     const X = function (i) { return n > 1 ? i / (n - 1) * 100 : 50; };
     const Y = function (v) { return 100 - v / max * 100; };
-    let figure = el("figure", "dc-chart"), legend = el("div", "dc-legend");
+    let figure = el("figure", "ids-chart"), legend = el("div", "ids-legend");
     if (opts.series.length > 1) opts.series.forEach(function (s, i) { legend.appendChild(el("span", "s" + (i + 1), s.name)); });
     if (unit) legend.appendChild(el("em", "", unit));
-    let plot = el("div", "dc-chart__plot"), grid = el("div", "dc-chart__grid");
+    let plot = el("div", "ids-chart__plot"), grid = el("div", "ids-chart__grid");
     for (let g = 0; g <= 5; g++) {
       const line = el("span");
       line.style.top = Y(max / 5 * g) + "%";
@@ -219,25 +218,25 @@
     svg.setAttribute("aria-hidden", "true");
     opts.series.forEach(function (s, i) {
       let d = "M" + s.values.map(function (v, j) { return X(j) + "," + Y(v); }).join(" L");
-      if (i === 0) svg.appendChild(path("dc-chart__area", d + " L100,100 L0,100Z"));
-      svg.appendChild(path("dc-chart__line s" + (i + 1), d));
+      if (i === 0) svg.appendChild(path("ids-chart__area", d + " L100,100 L0,100Z"));
+      svg.appendChild(path("ids-chart__line s" + (i + 1), d));
     });
     plot.append(grid, svg);
-    let axis = el("div", "dc-chart__x"), step = Math.max(1, Math.ceil(n / 8));
-    let table = el("table", "dc-table"), head = el("tr"), body = el("tbody"), thead = el("thead");
+    let axis = el("div", "ids-chart__x"), step = Math.max(1, Math.ceil(n / 8));
+    let table = el("table", "ids-table"), head = el("tr"), body = el("tbody"), thead = el("thead");
     head.appendChild(el("th", "", opts.title || "구간"));
     opts.series.forEach(function (s) { head.appendChild(el("th", "", s.name + (unit ? " (" + unit + ")" : ""))); });
     thead.appendChild(head);
     opts.labels.forEach(function (label, i) {
       const values = opts.series.map(function (s) { return s.name + " " + s.values[i] + (unit ? " " + unit : ""); });
-      const hit = el("button", "dc-chart__hit");
+      const hit = el("button", "ids-chart__hit");
       hit.type = "button";
       let half = 50 / Math.max(1, n - 1), left = Math.max(0, X(i) - half), width = Math.min(100, X(i) + half) - left;
       if (n === 1) { left = 0; width = 100; }
       hit.style.left = left + "%";
       hit.style.width = width + "%";
-      hit.style.setProperty("--dc-at", (X(i) - left) / width * 100 + "%");
-      hit.dataset.dcTip = [label, ...values].join("|");
+      hit.style.setProperty("--ids-at", (X(i) - left) / width * 100 + "%");
+      hit.dataset.idsTip = [label, ...values].join("|");
       hit.setAttribute("aria-label", label + " " + values.join(", "));
       opts.series.forEach(function (s, k) {
         const dot = el("i", "s" + (k + 1));
@@ -255,7 +254,7 @@
       opts.series.forEach(function (s) { row.appendChild(el("td", "", String(s.values[i]))); });
       body.appendChild(row);
     });
-    const details = el("details", "dc-chart__table");
+    const details = el("details", "ids-chart__table");
     table.append(thead, body);
     details.append(el("summary", "", "표로 보기"), table);
     figure.append(legend, plot, axis, details);
@@ -267,11 +266,11 @@
     if (!opts.values.length) return noData(target);
     const every = Math.ceil(opts.values.length / 12);
     let unit = opts.unit || "", peak = Math.max.apply(null, opts.values), max = opts.max || peak * 1.08 || 1;
-    const box = el("div", "dc-columns");
+    const box = el("div", "ids-columns");
     opts.values.forEach(function (v, i) {
-      let col = el("button", "dc-col" + (v === peak ? " dc-col--peak" : ""));
+      let col = el("button", "ids-col" + (v === peak ? " ids-col--peak" : ""));
       col.type = "button";
-      col.dataset.dcTip = opts.labels[i] + "|" + v + unit;
+      col.dataset.idsTip = opts.labels[i] + "|" + v + unit;
       col.setAttribute("aria-label", opts.labels[i] + " " + v + unit);
       const bar = el("i");
       bar.style.height = v / max * 100 + "%";
@@ -350,8 +349,8 @@
   }
 
   function init() {
-    document.querySelectorAll("canvas.dc-plexus").forEach(plexus);
-    if (mac) document.querySelectorAll(".dc-search kbd").forEach(function (k) { k.textContent = "⌘ K"; });
+    document.querySelectorAll("canvas.ids-plexus").forEach(plexus);
+    if (mac) document.querySelectorAll(".ids-search kbd").forEach(function (k) { k.textContent = "⌘ K"; });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
@@ -359,5 +358,5 @@
 
   /* 서비스에서 부르는 공개 API */
   // noinspection JSUnusedGlobalSymbols
-  window.ITDice = { busy: busy, idle: idle, lineChart: lineChart, columnChart: columnChart, setTheme: setTheme, plexus: plexus };
+  window.IDS = { busy: busy, idle: idle, lineChart: lineChart, columnChart: columnChart, setTheme: setTheme, plexus: plexus };
 })();

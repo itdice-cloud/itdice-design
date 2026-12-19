@@ -4,7 +4,7 @@ File        : templates/error.html
 Description : 앱 안에서 쓰는 HTTP 오류 화면. 외부 요청 없는 완성본은 dist/error/
               서비스에 복사한 뒤 ../dist/ 를 https://design.itdice.net/v1/ 로 바꾼다.
 Created     : 2026-12-08
-Last Updated: 2026-12-08
+Last Updated: 2026-12-19
 -->
 <html lang="ko">
 <head>
@@ -16,20 +16,20 @@ Last Updated: 2026-12-08
 <link rel="icon" href="../dist/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../dist/favicon/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../dist/favicon/apple-touch-icon.png">
-<link rel="stylesheet" href="../dist/itdice.css">
-<script src="../dist/itdice.js"></script>
+<link rel="stylesheet" href="../dist/itdice-design.css">
+<script src="../dist/itdice-design.js"></script>
 </head>
-<body class="dc-page">
-<main class="dc-frame dc-error">
-  <canvas class="dc-plexus" aria-hidden="true"></canvas>
-  <header><span class="dc-logo dc-logo--full" role="img" aria-label="IT DICE"></span></header>
-  <div class="dc-error__body">
-    <div class="dc-error__code">404</div>
+<body class="ids-page">
+<main class="ids-frame ids-error">
+  <canvas class="ids-plexus" aria-hidden="true"></canvas>
+  <header><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span></header>
+  <div class="ids-error__body">
+    <div class="ids-error__code">404</div>
     <h1>페이지를 찾을 수 없어요</h1>
     <p>찾으시는 페이지가 없거나 다른 곳으로 옮겨졌어요.</p>
-    <div class="dc-row"><a class="dc-btn dc-btn--primary" href="" data-dc-retry><i class="dc-icon dc-icon--retry" aria-hidden="true"></i>다시 시도</a><a class="dc-btn dc-btn--secondary" href="https://itdice.net/"><i class="dc-icon dc-icon--home" aria-hidden="true"></i>IT DICE 홈</a></div>
+    <div class="ids-row"><a class="ids-btn ids-btn--primary" href="" data-ids-retry><i class="ids-icon ids-icon--retry" aria-hidden="true"></i>다시 시도</a><a class="ids-btn ids-btn--secondary" href="https://itdice.net/"><i class="ids-icon ids-icon--home" aria-hidden="true"></i>IT DICE 홈</a></div>
   </div>
-  <footer class="dc-meta"><span><b>URL</b>app.example.net/machines</span><span><b>시각</b>2026-12-08 15:40:12</span></footer>
+  <footer class="ids-meta"><span><b>URL</b>app.example.net/machines</span><span><b>시각</b>2026-12-08 15:40:12</span></footer>
 </main>
 </body>
 </html>

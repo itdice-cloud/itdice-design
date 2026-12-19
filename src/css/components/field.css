@@ -2,28 +2,28 @@
  * File        : src/css/components/field.css
  * Description : 입력 필드, 체크, 라디오, 스위치
  * Created     : 2026-12-08
- * Last Updated: 2026-12-09
+ * Last Updated: 2026-12-19
  */
-.dc-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.dc-field > span { font-size: var(--dc-text-sm); font-weight: 600; }
-.dc-field small { font-size: var(--dc-text-xs); color: var(--dc-color-muted); }
-.dc-fieldrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--dc-space-3); }
-.dc-input { width: 100%; height: var(--dc-size-control); padding: 0 12px; background: var(--dc-color-surface); border: 1px solid var(--dc-color-line-strong); border-radius: var(--dc-radius-sm); }
-textarea.dc-input { height: auto; padding: 8px 12px; resize: vertical; }
-.dc-input:focus { outline: 2px solid var(--dc-color-accent); outline-offset: -1px; border-color: transparent; }
-.dc-input:disabled { background: var(--dc-color-sunken); color: var(--dc-color-muted); cursor: not-allowed; }
-.dc-input--mono { font-family: var(--dc-font-mono), monospace; }
-.dc-field--invalid .dc-input { border-color: var(--dc-color-err); }
-.dc-field--invalid small { color: var(--dc-color-err); }
-.dc-field--invalid small::before { content: "! "; font: 700 12px var(--dc-font-mono); }
+.ids-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ids-field > span { font-size: var(--ids-text-sm); font-weight: 600; }
+.ids-field small { font-size: var(--ids-text-xs); color: var(--ids-color-muted); }
+.ids-fieldrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--ids-space-3); }
+.ids-input { width: 100%; height: var(--ids-size-control); padding: 0 12px; background: var(--ids-color-surface); border: 1px solid var(--ids-color-line-strong); border-radius: var(--ids-radius-sm); }
+textarea.ids-input { height: auto; padding: 8px 12px; resize: vertical; }
+.ids-input:focus { outline: 2px solid var(--ids-color-accent); outline-offset: -1px; border-color: transparent; }
+.ids-input:disabled { background: var(--ids-color-sunken); color: var(--ids-color-muted); cursor: not-allowed; }
+.ids-input--mono { font-family: var(--ids-font-mono), monospace; }
+.ids-field--invalid .ids-input { border-color: var(--ids-color-err); }
+.ids-field--invalid small { color: var(--ids-color-err); }
+.ids-field--invalid small::before { content: "! "; font: 700 12px var(--ids-font-mono); }
 
-.dc-check, .dc-switch { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
-.dc-check input { width: 15px; height: 15px; accent-color: var(--dc-color-accent); }
-.dc-switch { position: relative; }
-.dc-switch input { position: absolute; opacity: 0; width: 34px; height: 20px; }
-.dc-switch i { position: relative; width: 34px; height: 20px; border-radius: var(--dc-radius-pill); background: var(--dc-color-line-strong); transition: background-color var(--dc-motion-fast); }
-.dc-switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--dc-color-surface); transition: transform var(--dc-motion-fast); }
-.dc-switch input:checked + i { background: var(--dc-color-accent); }
-.dc-switch input:checked + i::after { transform: translateX(14px); }
-.dc-switch input:focus-visible + i { outline: 2px solid var(--dc-color-accent); outline-offset: 2px; }
-.dc-switch input:disabled + i { opacity: .38; }
+.ids-check, .ids-switch { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.ids-check input { width: 15px; height: 15px; accent-color: var(--ids-color-accent); }
+.ids-switch { position: relative; }
+.ids-switch input { position: absolute; opacity: 0; width: 34px; height: 20px; }
+.ids-switch i { position: relative; width: 34px; height: 20px; border-radius: var(--ids-radius-pill); background: var(--ids-color-line-strong); transition: background-color var(--ids-motion-fast); }
+.ids-switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ids-color-surface); transition: transform var(--ids-motion-fast); }
+.ids-switch input:checked + i { background: var(--ids-color-accent); }
+.ids-switch input:checked + i::after { transform: translateX(14px); }
+.ids-switch input:focus-visible + i { outline: 2px solid var(--ids-color-accent); outline-offset: 2px; }
+.ids-switch input:disabled + i { opacity: .38; }

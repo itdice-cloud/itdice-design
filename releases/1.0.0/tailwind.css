@@ -1,41 +1,41 @@
-/*! IT DICE Design v1.0.0 | 생성 파일: scripts/build.py. 직접 고치지 않는다 */
+/*! itdice-design v1.0.0 | 생성 파일: scripts/build.py. 직접 고치지 않는다 */
 /* Tailwind v4: @import "tailwindcss"; 다음에 이 파일을 import 한다.
-   예) bg-dc-surface text-dc-muted rounded-dc-md shadow-dc-card font-dc-mono */
-@import "./itdice.tokens.css";
+   예) bg-ids-surface text-ids-muted rounded-ids-md shadow-ids-card font-ids-mono */
+@import "./itdice-design.tokens.css";
 
 @theme inline {
-  --color-dc-bg: var(--dc-color-bg);
-  --color-dc-surface: var(--dc-color-surface);
-  --color-dc-sunken: var(--dc-color-sunken);
-  --color-dc-fg: var(--dc-color-fg);
-  --color-dc-muted: var(--dc-color-muted);
-  --color-dc-line: var(--dc-color-line);
-  --color-dc-line-strong: var(--dc-color-line-strong);
-  --color-dc-accent: var(--dc-color-accent);
-  --color-dc-on-accent: var(--dc-color-on-accent);
-  --color-dc-ok: var(--dc-color-ok);
-  --color-dc-warn: var(--dc-color-warn);
-  --color-dc-err: var(--dc-color-err);
-  --color-dc-info: var(--dc-color-info);
-  --color-dc-chart-1: var(--dc-color-chart-1);
-  --color-dc-chart-2: var(--dc-color-chart-2);
-  --color-dc-chart-3: var(--dc-color-chart-3);
-  --font-dc-sans: var(--dc-font-sans);
-  --font-dc-mono: var(--dc-font-mono);
-  --text-dc-xs: var(--dc-text-xs);
-  --text-dc-sm: var(--dc-text-sm);
-  --text-dc-md: var(--dc-text-md);
-  --text-dc-lg: var(--dc-text-lg);
-  --text-dc-xl: var(--dc-text-xl);
-  --text-dc-2xl: var(--dc-text-2xl);
-  --text-dc-3xl: var(--dc-text-3xl);
-  --radius-dc-xs: var(--dc-radius-xs);
-  --radius-dc-sm: var(--dc-radius-sm);
-  --radius-dc-md: var(--dc-radius-md);
-  --radius-dc-lg: var(--dc-radius-lg);
-  --radius-dc-pill: var(--dc-radius-pill);
-  --shadow-dc-card: var(--dc-shadow-card);
-  --shadow-dc-overlay: var(--dc-shadow-overlay);
-  --breakpoint-dc-mobile: 720px;
-  --breakpoint-dc-tablet: 1100px;
+  --color-ids-bg: var(--ids-color-bg);
+  --color-ids-surface: var(--ids-color-surface);
+  --color-ids-sunken: var(--ids-color-sunken);
+  --color-ids-fg: var(--ids-color-fg);
+  --color-ids-muted: var(--ids-color-muted);
+  --color-ids-line: var(--ids-color-line);
+  --color-ids-line-strong: var(--ids-color-line-strong);
+  --color-ids-accent: var(--ids-color-accent);
+  --color-ids-on-accent: var(--ids-color-on-accent);
+  --color-ids-ok: var(--ids-color-ok);
+  --color-ids-warn: var(--ids-color-warn);
+  --color-ids-err: var(--ids-color-err);
+  --color-ids-info: var(--ids-color-info);
+  --color-ids-chart-1: var(--ids-color-chart-1);
+  --color-ids-chart-2: var(--ids-color-chart-2);
+  --color-ids-chart-3: var(--ids-color-chart-3);
+  --font-ids-sans: var(--ids-font-sans);
+  --font-ids-mono: var(--ids-font-mono);
+  --text-ids-xs: var(--ids-text-xs);
+  --text-ids-sm: var(--ids-text-sm);
+  --text-ids-md: var(--ids-text-md);
+  --text-ids-lg: var(--ids-text-lg);
+  --text-ids-xl: var(--ids-text-xl);
+  --text-ids-2xl: var(--ids-text-2xl);
+  --text-ids-3xl: var(--ids-text-3xl);
+  --radius-ids-xs: var(--ids-radius-xs);
+  --radius-ids-sm: var(--ids-radius-sm);
+  --radius-ids-md: var(--ids-radius-md);
+  --radius-ids-lg: var(--ids-radius-lg);
+  --radius-ids-pill: var(--ids-radius-pill);
+  --shadow-ids-card: var(--ids-shadow-card);
+  --shadow-ids-overlay: var(--ids-shadow-overlay);
+  --breakpoint-ids-mobile: 720px;
+  --breakpoint-ids-tablet: 1100px;
 }

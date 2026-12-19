@@ -2,11 +2,26 @@
 File        : AGENTS.md
 Description : AI 에이전트용 디자인 규칙
 Created     : 2026-12-08
-Last Updated: 2026-12-11
+Last Updated: 2026-12-19
 -->
-# AGENTS.md — IT DICE Design
+# AGENTS.md — itdice-design
 
 IT DICE 서비스의 UI를 만들거나 고치는 AI 에이전트를 위한 규칙이다. 이 문서의 규칙은 취향보다 우선한다.
+
+## 이름
+
+- 프로젝트는 **itdice-design**, 그 안의 디자인 시스템은 **itdice-design-system**이다. 짧게 쓸 때는 **IDS**(대문자) 또는 **ids**(소문자)를 쓴다.
+- `itdice`는 전부 소문자, `ITDICE`는 전부 대문자로 쓴다. `ITDice`, `ItDice`처럼 섞지 않는다. 화면의 로고 글자 `IT DICE`는 전부 대문자라 그대로 쓴다.
+- 코드의 이름은 모두 `ids`로 시작한다. 짧은 이름은 이 뜻을 항상 함께 적는다.
+
+| 종류 | 이름 | 예 |
+|---|---|---|
+| CSS 클래스 | `ids-` | `ids-btn`, `ids-card` |
+| CSS 변수 | `--ids-` | `--ids-color-fg` |
+| data 속성 | `data-ids-` | `data-ids-theme-toggle` |
+| 이벤트, 저장 키 | `ids-` | `ids-change`, `localStorage "ids-theme"` |
+| JS 전역 객체 | `IDS` | `IDS.lineChart()` |
+| 파일 | `itdice-design` | `itdice-design.css`, `itdice-design.js` |
 
 ## 목표 모습
 
@@ -16,8 +31,8 @@ IT DICE 서비스의 UI를 만들거나 고치는 AI 에이전트를 위한 규�
 
 1. CSS와 JS를 연결한다. 자체 reset, 자체 색 변수, 다른 UI 프레임워크를 함께 넣지 않는다.
    ```html
-   <link rel="stylesheet" href="https://design.itdice.net/v1/itdice.css">
-   <script src="https://design.itdice.net/v1/itdice.js" defer></script>
+   <link rel="stylesheet" href="https://design.itdice.net/v1/itdice-design.css">
+   <script src="https://design.itdice.net/v1/itdice-design.js" defer></script>
    ```
    오프라인이거나 게이트웨이 장애 때도 보여야 하면 `dist/`를 복사한다. 자세한 방법은 `docs/usage.md`.
 2. 화면 종류에 맞는 템플릿에서 시작한다: `templates/app-shell.html`, `login.html`, `error.html`, `landing.html`.
@@ -25,14 +40,14 @@ IT DICE 서비스의 UI를 만들거나 고치는 AI 에이전트를 위한 규�
 
 ## 반드시 지킨다
 
-- 색, 간격, 모서리, 글꼴은 `var(--dc-…)` 토큰만 쓴다. hex, rgb 값을 직접 적지 않는다.
-- 클래스는 `dc-` 접두사의 것을 쓴다. 서비스 전용 클래스에는 `dc-`를 붙이지 않는다.
+- 색, 간격, 모서리, 글꼴은 `var(--ids-…)` 토큰만 쓴다. hex, rgb 값을 직접 적지 않는다.
+- 클래스는 `ids-` 접두사의 것을 쓴다(`ids` = itdice-design-system). 서비스 전용 클래스에는 `ids-`를 붙이지 않는다.
 - Light와 Dark 모두에서 확인한다. `color: black`, `background: white` 같은 고정값을 쓰지 않는다.
-- 360px 폭에서 가로 스크롤이 없어야 한다. 넓은 표는 `.dc-scroll`로 감싼다.
-- 화면마다 primary 버튼은 하나다. 삭제처럼 되돌릴 수 없는 동작은 `.dc-btn--danger`와 확인 대화상자를 쓴다.
-- 상태는 색만으로 표시하지 않는다. `.dc-badge`에 글자를 함께 적는다. ok/warn/err/info 색은 상태에만 쓴다.
+- 360px 폭에서 가로 스크롤이 없어야 한다. 넓은 표는 `.ids-scroll`로 감싼다.
+- 화면마다 primary 버튼은 하나다. 삭제처럼 되돌릴 수 없는 동작은 `.ids-btn--danger`와 확인 대화상자를 쓴다.
+- 상태는 색만으로 표시하지 않는다. `.ids-badge`에 글자를 함께 적는다. ok/warn/err/info 색은 상태에만 쓴다.
 - 아이콘만 있는 버튼에는 `aria-label`을 단다. 입력창에는 `<label>`을 단다.
-- 코드, IP, ID, 수치 열은 고정폭(`<code>`, `.dc-mono`)으로 쓴다.
+- 코드, IP, ID, 수치 열은 고정폭(`<code>`, `.ids-mono`)으로 쓴다.
 - 상태(선택, 로딩, 복사 완료, 오류)가 바뀌어도 크기와 위치가 변하지 않게 한다.
 - 같은 서비스의 화면은 같은 상단바를 쓴다. 좁은 화면에서 이동 메뉴를 숨기지 않는다.
 - 동작하지 않는 UI(단축키 표시, 눌러도 반응 없는 버튼)를 두지 않는다.
@@ -42,8 +57,8 @@ IT DICE 서비스의 UI를 만들거나 고치는 AI 에이전트를 위한 규�
 ## 하지 않는다
 
 - 그라데이션 배경, 글래스모피즘, 네온 효과
-- 이모지를 아이콘으로 쓰기. `dc-icon--*`를 쓴다
-- 로고를 다시 그리거나 비율, 각도, 사선 개수를 바꾸기. `dc-logo--*` 또는 `dist/logo/`를 쓴다
+- 이모지를 아이콘으로 쓰기. `ids-icon--*`를 쓴다
+- 로고를 다시 그리거나 비율, 각도, 사선 개수를 바꾸기. `ids-logo--*` 또는 `dist/logo/`를 쓴다
 - Inter 등 다른 글꼴 추가, 외부 CDN에서 글꼴·CSS·JS 불러오기
 - plexus 배경을 로그인, 오류, 소개 첫 화면 밖에서 쓰기
 - 카드 안에 카드 넣기, 그림자를 새로 정의하기

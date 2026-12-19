@@ -2,9 +2,11 @@
 File        : docs/principles.md
 Description : 디자인 원칙, 로고, 글꼴, 색
 Created     : 2026-12-08
-Last Updated: 2026-12-08
+Last Updated: 2026-12-19
 -->
 # 원칙
+
+이 문서는 **itdice-design**(디자인 시스템 이름은 itdice-design-system, 줄여서 **IDS**)의 원칙이다. 코드의 이름은 모두 `ids`로 시작하고, 규칙은 [AGENTS.md](../AGENTS.md#이름)에 있다.
 
 ## 점과 선으로 이어진 하나의 네트워크
 
@@ -24,20 +26,20 @@ IT DICE의 서비스는 각각이 점이고, 사용자는 그 사이를 오간�
 
 | 형태 | 클래스 | 파일 (`dist/logo/`) | 쓰는 곳 |
 |---|---|---|---|
-| 가로형 | `dc-logo--full` | `itdice-horizontal*.svg` | 상단 메뉴, 하단, 로그인 |
-| 심볼 | `dc-logo--mark` | `itdice-symbol*.svg` | 빈 상태, 좁은 자리 |
-| 워드마크 | `dc-logo--word` | `itdice-wordmark*.svg` | 심볼이 이미 보이는 자리 |
+| 가로형 | `ids-logo--full` | `itdice-horizontal*.svg` | 상단 메뉴, 하단, 로그인 |
+| 심볼 | `ids-logo--mark` | `itdice-symbol*.svg` | 빈 상태, 좁은 자리 |
+| 워드마크 | `ids-logo--word` | `itdice-wordmark*.svg` | 심볼이 이미 보이는 자리 |
 | 세로형 | — | `itdice-vertical*.svg` | 프로필, 인쇄물 |
 
 - 파일 이름에 `-black`, `-white`가 붙은 것은 색이 고정된 것이다. 없는 것은 `currentColor`라서 SVG를 HTML에 직접 넣을 때 쓴다.
 - 클래스 로고는 글자색을 따른다. 크기는 `height`로만 바꾼다.
 - 로고 주위에는 심볼 높이의 절반 이상 여백을 둔다.
-- 서비스 이름은 로고를 바꾸지 말고 `dc-brand`로 옆에 붙인다.
+- 서비스 이름은 로고를 바꾸지 말고 `ids-brand`로 옆에 붙인다.
 
 ```html
-<a class="dc-brand" href="/">
-  <span class="dc-logo dc-logo--full" role="img" aria-label="IT DICE"></span>
-  <span class="dc-brand__svc">Gateway</span>
+<a class="ids-brand" href="/">
+  <span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span>
+  <span class="ids-brand__svc">Gateway</span>
 </a>
 ```
 
@@ -47,8 +49,8 @@ IT DICE의 서비스는 각각이 점이고, 사용자는 그 사이를 오간�
 
 | 글꼴 | 토큰 | 쓰는 곳 |
 |---|---|---|
-| Pretendard | `--dc-font-sans` | 모든 UI와 본문 |
-| Hack | `--dc-font-mono` | 코드, IP·ID, 수치 라벨, 단축키 |
+| Pretendard | `--ids-font-sans` | 모든 UI와 본문 |
+| Hack | `--ids-font-mono` | 코드, IP·ID, 수치 라벨, 단축키 |
 
 Hack에는 한글이 없어서 코드 안의 한글은 Pretendard로 나온다. Hack은 Latin 위주 subset이라 Nerd Font 아이콘은 들어 있지 않다.
 

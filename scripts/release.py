@@ -5,7 +5,7 @@
 #               python3 scripts/release.py prepare 1.0.1   버전 반영 + dist/ + releases/<버전>/
 #               python3 scripts/release.py check           배포해도 되는 상태인지 검사
 # Created     : 2026-12-08
-# Last Updated: 2026-12-09
+# Last Updated: 2026-12-19
 # ------------------------------------------------------------------
 import hashlib
 import json
@@ -73,7 +73,7 @@ def check():
     changelog = ROOT / "CHANGELOG.md"
     if not changelog.is_file() or not re.search(rf"^## {re.escape(version)}\b", read(changelog), re.M):
         errors.append(f"CHANGELOG.md에 '## {version}' 항목이 없다")
-    if not (ROOT / "releases" / version / "itdice.css").is_file():
+    if not (ROOT / "releases" / version / "itdice-design.css").is_file():
         errors.append(f"releases/{version}/이 없다 (python3 scripts/build.py --release)")
     if f"image: itdice-design:{version}" not in read(COMPOSE):
         errors.append("compose.yaml의 이미지 태그가 버전과 다르다")
@@ -84,7 +84,7 @@ def check():
     if f"v{version}" not in git("tag", "--points-at", "HEAD")[1].split():
         warnings.append(f"HEAD에 v{version} 태그가 아직 없다")
 
-    print(f"IT DICE Design v{version}")
+    print(f"itdice-design v{version}")
     for message in warnings:
         print(f"  [주의] {message}")
     for message in errors:

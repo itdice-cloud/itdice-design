@@ -2,7 +2,7 @@
 File        : docs/usage.md
 Description : 서비스에서 쓰는 법
 Created     : 2026-12-08
-Last Updated: 2026-12-11
+Last Updated: 2026-12-19
 -->
 # 사용법
 
@@ -22,9 +22,9 @@ flowchart LR
 
 | 파일 (`dist/`) | 내용 |
 |---|---|
-| `itdice.css` / `itdice.min.css` | 전부: 글꼴, reset, 토큰, 컴포넌트, 로고·아이콘 |
-| `itdice.tokens.css` | CSS 변수만 |
-| `itdice.js` | 선택 동작 (테마, 차트, 툴팁, 대화상자, plexus) |
+| `itdice-design.css` / `itdice-design.min.css` | 전부: 글꼴, reset, 토큰, 컴포넌트, 로고·아이콘 |
+| `itdice-design.tokens.css` | CSS 변수만 |
+| `itdice-design.js` | 선택 동작 (테마, 차트, 툴팁, 대화상자, plexus) |
 | `tailwind.css` | Tailwind v4 테마 |
 | `tokens.json` | 토큰 원본 |
 | `fonts/` `logo/` `favicon/` | 에셋 |
@@ -33,8 +33,8 @@ flowchart LR
 ## 1. design.itdice.net
 
 ```html
-<link rel="stylesheet" href="https://design.itdice.net/v1/itdice.min.css">
-<script src="https://design.itdice.net/v1/itdice.js" defer></script>
+<link rel="stylesheet" href="https://design.itdice.net/v1/itdice-design.min.css">
+<script src="https://design.itdice.net/v1/itdice-design.js" defer></script>
 ```
 
 - `/v1/`: 최신 1.x. 호환되는 수정이 자동으로 반영된다.
@@ -44,7 +44,7 @@ flowchart LR
 
 ## 2. 파일 복사
 
-`dist/`를 통째로 서비스의 정적 폴더에 복사한다. CSS가 글꼴을 상대 경로(`fonts/…`)로 찾으므로 구조를 유지한다. 복사한 버전은 `itdice.css` 첫 줄에 적혀 있다.
+`dist/`를 통째로 서비스의 정적 폴더에 복사한다. CSS가 글꼴을 상대 경로(`fonts/…`)로 찾으므로 구조를 유지한다. 복사한 버전은 `itdice-design.css` 첫 줄에 적혀 있다.
 
 ## Tailwind v4
 
@@ -53,14 +53,14 @@ flowchart LR
 @import "./vendor/itdice/tailwind.css";   /* dist/를 복사한 위치 */
 ```
 
-`bg-dc-surface`, `text-dc-muted`, `rounded-dc-md`, `shadow-dc-card`, `font-dc-mono`처럼 쓴다. 컴포넌트 클래스(`dc-btn` 등)도 쓰려면 `itdice.css`를 함께 불러온다.
+`bg-ids-surface`, `text-ids-muted`, `rounded-ids-md`, `shadow-ids-card`, `font-ids-mono`처럼 쓴다. 컴포넌트 클래스(`ids-btn` 등)도 쓰려면 `itdice-design.css`를 함께 불러온다.
 
 ## 테마
 
 기본은 OS 설정을 따른다. 고정하려면 `<html data-theme="light">` 또는 `"dark"`. 저장한 선택이 있을 때 깜박임을 없애려면 `<head>` 맨 앞에 넣는다.
 
 ```html
-<script>try{var t=localStorage.getItem("dc-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("ids-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 ```
 
 선택은 도메인(origin)별로 저장되므로 서비스끼리 공유되지 않는다.

@@ -2,43 +2,43 @@
  * File        : src/css/components/button.css
  * Description : 버튼과 로딩 스피너
  * Created     : 2026-12-08
- * Last Updated: 2026-12-08
+ * Last Updated: 2026-12-19
  */
-.dc-btn {
+.ids-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  height: var(--dc-size-control); padding: 0 18px;
-  border: 1px solid transparent; border-radius: var(--dc-radius-pill);
-  font-size: var(--dc-text-sm); font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
-  transition: transform var(--dc-motion-fast), box-shadow var(--dc-motion-base), background-color var(--dc-motion-base), opacity var(--dc-motion-fast);
+  height: var(--ids-size-control); padding: 0 18px;
+  border: 1px solid transparent; border-radius: var(--ids-radius-pill);
+  font-size: var(--ids-text-sm); font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: transform var(--ids-motion-fast), box-shadow var(--ids-motion-base), background-color var(--ids-motion-base), opacity var(--ids-motion-fast);
 }
-.dc-btn:active:not(:disabled) { transform: scale(.97); }
-.dc-btn--primary { background: var(--dc-color-accent); border-color: var(--dc-color-accent); color: var(--dc-color-on-accent); }
-.dc-btn--secondary { border-color: var(--dc-color-fg); background: transparent; color: var(--dc-color-fg); }
-.dc-btn--ghost { background: transparent; color: var(--dc-color-fg); }
-.dc-btn--danger { background: var(--dc-color-err); border-color: var(--dc-color-err); color: var(--dc-color-surface); }
-.dc-btn--sm { height: var(--dc-size-control-sm); padding: 0 12px; }
-.dc-btn--lg { height: var(--dc-size-control-lg); padding: 0 24px; font-size: 15px; }
-.dc-btn--icon { width: var(--dc-size-control); padding: 0; }
-.dc-btn--icon.dc-btn--sm { width: var(--dc-size-control-sm); }
-.dc-btn--block { width: 100%; }
-.dc-btn:disabled, .dc-btn[aria-disabled="true"] { opacity: .38; cursor: not-allowed; }
-.dc-btn[aria-busy="true"] { cursor: progress; opacity: .8; }
+.ids-btn:active:not(:disabled) { transform: scale(.97); }
+.ids-btn--primary { background: var(--ids-color-accent); border-color: var(--ids-color-accent); color: var(--ids-color-on-accent); }
+.ids-btn--secondary { border-color: var(--ids-color-fg); background: transparent; color: var(--ids-color-fg); }
+.ids-btn--ghost { background: transparent; color: var(--ids-color-fg); }
+.ids-btn--danger { background: var(--ids-color-err); border-color: var(--ids-color-err); color: var(--ids-color-surface); }
+.ids-btn--sm { height: var(--ids-size-control-sm); padding: 0 12px; }
+.ids-btn--lg { height: var(--ids-size-control-lg); padding: 0 24px; font-size: 15px; }
+.ids-btn--icon { width: var(--ids-size-control); padding: 0; }
+.ids-btn--icon.ids-btn--sm { width: var(--ids-size-control-sm); }
+.ids-btn--block { width: 100%; }
+.ids-btn:disabled, .ids-btn[aria-disabled="true"] { opacity: .38; cursor: not-allowed; }
+.ids-btn[aria-busy="true"] { cursor: progress; opacity: .8; }
 /* 로딩 중에도 글자를 바꾸지 않고 아이콘만 돌린다 (버튼 폭 유지) */
-.dc-btn[aria-busy="true"] > .dc-icon { animation: dc-spin .8s linear infinite; }
-@keyframes dc-spin { to { rotate: 360deg; } }
+.ids-btn[aria-busy="true"] > .ids-icon { animation: ids-spin .8s linear infinite; }
+@keyframes ids-spin { to { rotate: 360deg; } }
 
 /* hover는 마우스가 있는 환경에서만. 터치에서는 눌린 모양이 남는다 */
 @media (hover: hover) {
-  .dc-btn:hover:not(:disabled):not([aria-busy="true"]):not([aria-disabled="true"]) { transform: translateY(-1px); }
-  .dc-btn--primary:hover:not(:disabled) { box-shadow: 0 8px 22px color-mix(in srgb, var(--dc-color-accent) 22%, transparent); }
-  .dc-btn--secondary:hover:not(:disabled), .dc-btn--ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--dc-color-fg) 7%, transparent); }
-  .dc-btn--danger:hover:not(:disabled) { filter: brightness(1.12); }
+  .ids-btn:hover:not(:disabled):not([aria-busy="true"]):not([aria-disabled="true"]) { transform: translateY(-1px); }
+  .ids-btn--primary:hover:not(:disabled) { box-shadow: 0 8px 22px color-mix(in srgb, var(--ids-color-accent) 22%, transparent); }
+  .ids-btn--secondary:hover:not(:disabled), .ids-btn--ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--ids-color-fg) 7%, transparent); }
+  .ids-btn--danger:hover:not(:disabled) { filter: brightness(1.12); }
 }
 
 /* 로딩: 로고의 사선 4개 */
-.dc-spinner { display: inline-flex; gap: 3px; height: 13px; align-items: center; padding: 0 2px; }
-.dc-spinner i { width: 2px; height: 13px; background: currentColor; transform: rotate(36deg); animation: dc-slash 1s infinite; }
-.dc-spinner i:nth-child(2) { animation-delay: .12s; }
-.dc-spinner i:nth-child(3) { animation-delay: .24s; }
-.dc-spinner i:nth-child(4) { animation-delay: .36s; }
-@keyframes dc-slash { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
+.ids-spinner { display: inline-flex; gap: 3px; height: 13px; align-items: center; padding: 0 2px; }
+.ids-spinner i { width: 2px; height: 13px; background: currentColor; transform: rotate(36deg); animation: ids-slash 1s infinite; }
+.ids-spinner i:nth-child(2) { animation-delay: .12s; }
+.ids-spinner i:nth-child(3) { animation-delay: .24s; }
+.ids-spinner i:nth-child(4) { animation-delay: .36s; }
+@keyframes ids-slash { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }

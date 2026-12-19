@@ -2,50 +2,50 @@
  * File        : src/css/components/feedback.css
  * Description : 배지, 알림, 토스트, 빈 상태, 스켈레톤, 대화상자, 메뉴
  * Created     : 2026-12-08
- * Last Updated: 2026-12-08
+ * Last Updated: 2026-12-19
  */
-.dc-badge { --dc-tone: var(--dc-color-muted); display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--dc-radius-pill); background: color-mix(in srgb, var(--dc-tone) 12%, transparent); color: var(--dc-tone); font-size: var(--dc-text-xs); font-weight: 600; white-space: nowrap; }
-.dc-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.dc-badge--ok { --dc-tone: var(--dc-color-ok); }
-.dc-badge--warn { --dc-tone: var(--dc-color-warn); }
-.dc-badge--err { --dc-tone: var(--dc-color-err); }
-.dc-badge--info { --dc-tone: var(--dc-color-info); }
+.ids-badge { --ids-tone: var(--ids-color-muted); display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--ids-radius-pill); background: color-mix(in srgb, var(--ids-tone) 12%, transparent); color: var(--ids-tone); font-size: var(--ids-text-xs); font-weight: 600; white-space: nowrap; }
+.ids-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ids-badge--ok { --ids-tone: var(--ids-color-ok); }
+.ids-badge--warn { --ids-tone: var(--ids-color-warn); }
+.ids-badge--err { --ids-tone: var(--ids-color-err); }
+.ids-badge--info { --ids-tone: var(--ids-color-info); }
 /* 색만으로 구분하지 않도록 표식 모양도 다르게 */
-.dc-badge--warn::before { border-radius: 0; transform: rotate(45deg); }
-.dc-badge--err::before { border-radius: 0; }
-.dc-badge--off::before { background: none; border: 1px solid currentColor; }
+.ids-badge--warn::before { border-radius: 0; transform: rotate(45deg); }
+.ids-badge--err::before { border-radius: 0; }
+.ids-badge--off::before { background: none; border: 1px solid currentColor; }
 
-.dc-alert { --dc-tone: var(--dc-color-info); display: flex; flex-direction: column; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--dc-tone) 35%, transparent); background: color-mix(in srgb, var(--dc-tone) 7%, transparent); border-radius: var(--dc-radius-sm); }
-.dc-alert--ok { --dc-tone: var(--dc-color-ok); }
-.dc-alert--warn { --dc-tone: var(--dc-color-warn); }
-.dc-alert--err { --dc-tone: var(--dc-color-err); }
-.dc-alert b { color: var(--dc-tone); }
+.ids-alert { --ids-tone: var(--ids-color-info); display: flex; flex-direction: column; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--ids-tone) 35%, transparent); background: color-mix(in srgb, var(--ids-tone) 7%, transparent); border-radius: var(--ids-radius-sm); }
+.ids-alert--ok { --ids-tone: var(--ids-color-ok); }
+.ids-alert--warn { --ids-tone: var(--ids-color-warn); }
+.ids-alert--err { --ids-tone: var(--ids-color-err); }
+.ids-alert b { color: var(--ids-tone); }
 
-.dc-toast { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: var(--dc-color-surface); border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-pill); box-shadow: var(--dc-shadow-overlay); }
-.dc-toast > .dc-btn { margin-left: auto; }
-.dc-toasts { position: fixed; z-index: 90; right: var(--dc-space-4); bottom: var(--dc-space-4); left: var(--dc-space-4); display: flex; flex-direction: column; align-items: flex-end; gap: var(--dc-space-2); pointer-events: none; }
-.dc-toasts > * { pointer-events: auto; }
+.ids-toast { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; background: var(--ids-color-surface); border: 1px solid var(--ids-color-line); border-radius: var(--ids-radius-pill); box-shadow: var(--ids-shadow-overlay); }
+.ids-toast > .ids-btn { margin-left: auto; }
+.ids-toasts { position: fixed; z-index: 90; right: var(--ids-space-4); bottom: var(--ids-space-4); left: var(--ids-space-4); display: flex; flex-direction: column; align-items: flex-end; gap: var(--ids-space-2); pointer-events: none; }
+.ids-toasts > * { pointer-events: auto; }
 
-.dc-empty { display: flex; flex-direction: column; align-items: center; gap: var(--dc-space-2); padding: 28px 16px; text-align: center; border: 1px dashed var(--dc-color-line-strong); border-radius: var(--dc-radius-sm); }
-.dc-empty > span:not(.dc-logo) { color: var(--dc-color-muted); }
-.dc-empty > .dc-logo { color: var(--dc-color-line-strong); }
-.dc-loading { display: flex; align-items: center; gap: 10px; color: var(--dc-color-muted); }
-.dc-skeleton { display: flex; flex-direction: column; gap: var(--dc-space-2); }
-.dc-skeleton i { height: 12px; border-radius: var(--dc-radius-pill); background: var(--dc-color-sunken); animation: dc-pulse 1.4s ease-in-out infinite; }
-.dc-skeleton i:nth-child(2) { width: 80%; }
-.dc-skeleton i:nth-child(3) { width: 55%; }
-@keyframes dc-pulse { 50% { opacity: .45; } }
+.ids-empty { display: flex; flex-direction: column; align-items: center; gap: var(--ids-space-2); padding: 28px 16px; text-align: center; border: 1px dashed var(--ids-color-line-strong); border-radius: var(--ids-radius-sm); }
+.ids-empty > span:not(.ids-logo) { color: var(--ids-color-muted); }
+.ids-empty > .ids-logo { color: var(--ids-color-line-strong); }
+.ids-loading { display: flex; align-items: center; gap: 10px; color: var(--ids-color-muted); }
+.ids-skeleton { display: flex; flex-direction: column; gap: var(--ids-space-2); }
+.ids-skeleton i { height: 12px; border-radius: var(--ids-radius-pill); background: var(--ids-color-sunken); animation: ids-pulse 1.4s ease-in-out infinite; }
+.ids-skeleton i:nth-child(2) { width: 80%; }
+.ids-skeleton i:nth-child(3) { width: 55%; }
+@keyframes ids-pulse { 50% { opacity: .45; } }
 
-.dc-dialog { display: flex; flex-direction: column; gap: var(--dc-space-3); padding: var(--dc-space-5); background: var(--dc-color-surface); color: var(--dc-color-fg); border: 1px solid var(--dc-color-line-strong); border-radius: var(--dc-radius-md); box-shadow: var(--dc-shadow-overlay); }
-.dc-dialog p { color: var(--dc-color-muted); }
-dialog.dc-dialog { width: min(440px, calc(100vw - 32px)); margin: auto; }
-dialog.dc-dialog:not([open]) { display: none; }
-dialog.dc-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.ids-dialog { display: flex; flex-direction: column; gap: var(--ids-space-3); padding: var(--ids-space-5); background: var(--ids-color-surface); color: var(--ids-color-fg); border: 1px solid var(--ids-color-line-strong); border-radius: var(--ids-radius-md); box-shadow: var(--ids-shadow-overlay); }
+.ids-dialog p { color: var(--ids-color-muted); }
+dialog.ids-dialog { width: min(440px, calc(100vw - 32px)); margin: auto; }
+dialog.ids-dialog:not([open]) { display: none; }
+dialog.ids-dialog::backdrop { background: rgb(0 0 0 / .45); }
 
-.dc-menu { position: absolute; inset: auto; min-width: 180px; padding: 6px; background: var(--dc-color-surface); color: var(--dc-color-fg); border: 1px solid var(--dc-color-line); border-radius: var(--dc-radius-sm); box-shadow: var(--dc-shadow-overlay); }
-.dc-menu > * { display: flex; align-items: center; gap: var(--dc-space-2); width: 100%; padding: 8px 10px; border-radius: 8px; text-align: left; text-decoration: none; }
-.dc-menu > :hover { background: var(--dc-color-sunken); }
-.dc-menu > hr { height: 1px; padding: 0; margin: 4px 0; border: 0; background: var(--dc-color-line); }
+.ids-menu { position: absolute; inset: auto; min-width: 180px; padding: 6px; background: var(--ids-color-surface); color: var(--ids-color-fg); border: 1px solid var(--ids-color-line); border-radius: var(--ids-radius-sm); box-shadow: var(--ids-shadow-overlay); }
+.ids-menu > * { display: flex; align-items: center; gap: var(--ids-space-2); width: 100%; padding: 8px 10px; border-radius: 8px; text-align: left; text-decoration: none; }
+.ids-menu > :hover { background: var(--ids-color-sunken); }
+.ids-menu > hr { height: 1px; padding: 0; margin: 4px 0; border: 0; background: var(--ids-color-line); }
 /* 대화상자가 열려 있으면 뒤 화면을 스크롤하지 않는다 */
-html:has(dialog.dc-dialog:modal) { overflow: hidden; }
-dialog.dc-dialog { overscroll-behavior: contain; }
+html:has(dialog.ids-dialog:modal) { overflow: hidden; }
+dialog.ids-dialog { overscroll-behavior: contain; }

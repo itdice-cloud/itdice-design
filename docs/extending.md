@@ -2,7 +2,7 @@
 File        : docs/extending.md
 Description : 리소스 추가, 릴리스, 배포
 Created     : 2026-12-08
-Last Updated: 2026-12-11
+Last Updated: 2026-12-19
 -->
 # 새 리소스 추가, 릴리스, 배포
 
@@ -15,7 +15,7 @@ flowchart LR
   a["src · tokens 수정"] --> b["templates · docs에 예시"] --> c["build.py"] --> d["make-screenshots.py"] --> e["확인"] --> f["커밋"]
 ```
 
-1. `src/css/components/`의 알맞은 파일에 `dc-` 클래스를 쓴다. 새 파일이면 `scripts/build.py`의 `COMPONENTS`에 이름을 넣는다.
+1. `src/css/components/`의 알맞은 파일에 `ids-` 클래스를 쓴다. 새 파일이면 `scripts/build.py`의 `COMPONENTS`에 이름을 넣는다.
 2. 색·간격·모서리는 토큰만 쓴다. 새 값이 필요하면 `tokens/tokens.json`에 먼저 추가한다.
 3. 아이콘은 `scripts/build.py`의 `ICONS`에 24×24 path로 추가한다.
 4. `site/components.html`에 예시를, `docs/components.md`에 마크업을 넣는다.
@@ -54,7 +54,7 @@ docker compose up -d --build
 
 ```sh
 GATEWAY_IP=   # 게이트웨이(Traefik)의 LAN IP. universal-gateway 문서를 본다
-curl -s --resolve design.itdice.net:443:$GATEWAY_IP -D- -o /dev/null https://design.itdice.net/v1/itdice.css
+curl -s --resolve design.itdice.net:443:$GATEWAY_IP -D- -o /dev/null https://design.itdice.net/v1/itdice-design.css
 curl -s --resolve design.itdice.net:443:$GATEWAY_IP -D- -o /dev/null -H 'Origin: https://remote.itdice.net' \
   https://design.itdice.net/v1/fonts/hack/hack-regular-subset.woff2    # access-control-allow-origin 확인
 ```

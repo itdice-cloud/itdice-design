@@ -2,11 +2,11 @@
 File        : README.md
 Description : 저장소 소개
 Created     : 2026-12-08
-Last Updated: 2026-12-11
+Last Updated: 2026-12-19
 -->
-# IT DICE Design
+# itdice-design
 
-IT DICE 서비스가 함께 쓰는 디자인 리소스 팩과 가이드라인. IT DICE 서비스용이다.
+IT DICE 서비스가 함께 쓰는 디자인 시스템(**itdice-design-system**, 줄여서 **IDS**)의 리소스 팩과 가이드라인이다. 코드의 이름은 모두 `ids`로 시작한다(`ids-btn`, `--ids-color-fg`, `IDS.lineChart()`). 이름 규칙은 [AGENTS.md](AGENTS.md#이름).
 
 **https://design.itdice.net** — 소개, 설계 방향, 규칙, 요소, 예시 화면을 웹에서 볼 수 있다.
 
@@ -56,10 +56,10 @@ IT DICE 서비스가 함께 쓰는 디자인 리소스 팩과 가이드라인. I
 ## 바로 쓰기
 
 ```html
-<link rel="stylesheet" href="https://design.itdice.net/v1/itdice.css">
-<script src="https://design.itdice.net/v1/itdice.js" defer></script>
+<link rel="stylesheet" href="https://design.itdice.net/v1/itdice-design.css">
+<script src="https://design.itdice.net/v1/itdice-design.js" defer></script>
 
-<button class="dc-btn dc-btn--primary">저장</button>
+<button class="ids-btn ids-btn--primary">저장</button>
 ```
 
 > `design.itdice.net`은 2026-12-11부터 서비스 중이다. 오프라인이어야 하는 곳은 `dist/`를 복사해서 쓴다.
@@ -99,7 +99,7 @@ python3 -m http.server 8766
 
 ```
 tokens/      색·타이포·간격 원본 (DTCG JSON)
-src/         CSS 컴포넌트와 itdice.js
+src/         CSS 컴포넌트와 itdice-design.js
 assets/      로고, favicon, 글꼴
 vendor/      modern-normalize
 scripts/     build.py (dist 생성), release.py (릴리스 검사),

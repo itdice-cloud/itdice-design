@@ -4,7 +4,7 @@ File        : templates/app-shell.html
 Description : 앱 셸 + 대시보드 (샘플 데이터)
               서비스에 복사한 뒤 ../dist/ 를 https://design.itdice.net/v1/ 로 바꾼다.
 Created     : 2026-12-08
-Last Updated: 2026-12-11
+Last Updated: 2026-12-19
 -->
 <html lang="ko">
 <head>
@@ -16,49 +16,49 @@ Last Updated: 2026-12-11
 <link rel="icon" href="../dist/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../dist/favicon/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../dist/favicon/apple-touch-icon.png">
-<link rel="stylesheet" href="../dist/itdice.css">
-<script src="../dist/itdice.js"></script>
+<link rel="stylesheet" href="../dist/itdice-design.css">
+<script src="../dist/itdice-design.js"></script>
 </head>
 <body>
 <!-- href="#todo": 아직 연결하지 않은 자리. 서비스에서 실제 주소로 바꾼다 -->
 <span id="todo" hidden></span>
-<a class="dc-skip" href="#main">본문 바로가기</a>
-<div class="dc-menu" id="user-menu" popover><a href="#todo"><i class="dc-icon dc-icon--user" aria-hidden="true"></i>내 계정</a><a href="#todo"><i class="dc-icon dc-icon--gear" aria-hidden="true"></i>설정</a><hr><a href="login.html"><i class="dc-icon dc-icon--power" aria-hidden="true"></i>로그아웃</a></div>
-<div class="dc-shell">
-<header class="dc-topbar">
-  <a class="dc-brand" href="#todo"><span class="dc-logo dc-logo--full" role="img" aria-label="IT DICE"></span><span class="dc-brand__svc">Cloud</span></a>
-  <nav class="dc-gnb" aria-label="주 메뉴"><a href="app-shell.html" aria-current="page">콘솔</a><a href="landing.html">소개</a></nav>
-  <div class="dc-topbar__end"><label class="dc-search"><i class="dc-icon dc-icon--search" aria-hidden="true"></i><input type="search" placeholder="검색" aria-label="검색"><kbd>Ctrl K</kbd></label><button class="dc-btn dc-btn--ghost dc-btn--icon" type="button" data-dc-theme-toggle aria-label="테마 전환"><i class="dc-icon dc-icon--theme" aria-hidden="true"></i></button><button class="dc-avatar" type="button" popovertarget="user-menu" aria-label="계정 메뉴">AD</button></div>
+<a class="ids-skip" href="#main">본문 바로가기</a>
+<div class="ids-menu" id="user-menu" popover><a href="#todo"><i class="ids-icon ids-icon--user" aria-hidden="true"></i>내 계정</a><a href="#todo"><i class="ids-icon ids-icon--gear" aria-hidden="true"></i>설정</a><hr><a href="login.html"><i class="ids-icon ids-icon--power" aria-hidden="true"></i>로그아웃</a></div>
+<div class="ids-shell">
+<header class="ids-topbar">
+  <a class="ids-brand" href="#todo"><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span><span class="ids-brand__svc">Cloud</span></a>
+  <nav class="ids-gnb" aria-label="주 메뉴"><a href="app-shell.html" aria-current="page">콘솔</a><a href="landing.html">소개</a></nav>
+  <div class="ids-topbar__end"><label class="ids-search"><i class="ids-icon ids-icon--search" aria-hidden="true"></i><input type="search" placeholder="검색" aria-label="검색"><kbd>Ctrl K</kbd></label><button class="ids-btn ids-btn--ghost ids-btn--icon" type="button" data-ids-theme-toggle aria-label="테마 전환"><i class="ids-icon ids-icon--theme" aria-hidden="true"></i></button><button class="ids-avatar" type="button" popovertarget="user-menu" aria-label="계정 메뉴">AD</button></div>
 </header>
-<aside class="dc-side">
-  <nav aria-label="서비스 메뉴"><a class="dc-side__item" href="#todo" aria-current="page"><i class="dc-icon dc-icon--grid" aria-hidden="true"></i><span>개요</span></a><a class="dc-side__item" href="#todo"><i class="dc-icon dc-icon--monitor" aria-hidden="true"></i><span>원격 데스크톱</span></a><a class="dc-side__item" href="#todo"><i class="dc-icon dc-icon--route" aria-hidden="true"></i><span>게이트웨이</span></a><a class="dc-side__item" href="#todo"><i class="dc-icon dc-icon--globe" aria-hidden="true"></i><span>DNS</span></a><a class="dc-side__item" href="#todo"><i class="dc-icon dc-icon--user" aria-hidden="true"></i><span>사용자</span></a><a class="dc-side__item" href="#todo"><i class="dc-icon dc-icon--log" aria-hidden="true"></i><span>로그</span></a></nav>
-  <nav aria-label="보조 메뉴"><a class="dc-side__item" href="#todo"><i class="dc-icon dc-icon--gear" aria-hidden="true"></i><span>설정</span></a><a class="dc-side__item" href="#todo"><i class="dc-icon dc-icon--help" aria-hidden="true"></i><span>도움말</span></a></nav>
+<aside class="ids-side">
+  <nav aria-label="서비스 메뉴"><a class="ids-side__item" href="#todo" aria-current="page"><i class="ids-icon ids-icon--grid" aria-hidden="true"></i><span>개요</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--monitor" aria-hidden="true"></i><span>원격 데스크톱</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--route" aria-hidden="true"></i><span>게이트웨이</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--globe" aria-hidden="true"></i><span>DNS</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--user" aria-hidden="true"></i><span>사용자</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--log" aria-hidden="true"></i><span>로그</span></a></nav>
+  <nav aria-label="보조 메뉴"><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--gear" aria-hidden="true"></i><span>설정</span></a><a class="ids-side__item" href="#todo"><i class="ids-icon ids-icon--help" aria-hidden="true"></i><span>도움말</span></a></nav>
 </aside>
-<main class="dc-main" id="main">
-  <nav class="dc-crumb" aria-label="현재 위치"><a href="#todo">Cloud</a><a href="#todo" aria-current="page">개요</a></nav>
-  <div class="dc-pagehead">
-    <div><h1>개요</h1><p class="dc-muted">머신과 게이트웨이 상태 · 샘플 데이터</p></div>
-    <div class="dc-row">
-      <div class="dc-segmented" id="period" role="group" aria-label="기간" data-dc-toggle-group><button type="button" aria-pressed="true">24h</button><button type="button" aria-pressed="false">7d</button><button type="button" aria-pressed="false">30d</button></div>
-      <button class="dc-btn dc-btn--primary" type="button"><i class="dc-icon dc-icon--plus" aria-hidden="true"></i>머신 추가</button>
+<main class="ids-main" id="main">
+  <nav class="ids-crumb" aria-label="현재 위치"><a href="#todo">Cloud</a><a href="#todo" aria-current="page">개요</a></nav>
+  <div class="ids-pagehead">
+    <div><h1>개요</h1><p class="ids-muted">머신과 게이트웨이 상태 · 샘플 데이터</p></div>
+    <div class="ids-row">
+      <div class="ids-segmented" id="period" role="group" aria-label="기간" data-ids-toggle-group><button type="button" aria-pressed="true">24h</button><button type="button" aria-pressed="false">7d</button><button type="button" aria-pressed="false">30d</button></div>
+      <button class="ids-btn ids-btn--primary" type="button"><i class="ids-icon ids-icon--plus" aria-hidden="true"></i>머신 추가</button>
     </div>
   </div>
-  <div class="dc-grid dc-grid--4"><article class="dc-card dc-stat"><header><span>온라인 머신</span><span class="dc-iconbox"><i class="dc-icon dc-icon--monitor" aria-hidden="true"></i></span></header><strong>3<small>/4</small></strong><p class="dc-delta ">1대 절전 중</p></article><article class="dc-card dc-stat"><header><span>요청 수</span><span class="dc-iconbox"><i class="dc-icon dc-icon--route" aria-hidden="true"></i></span></header><strong>128.4K</strong><p class="dc-delta dc-delta--up">+8.2% 어제 대비</p></article><article class="dc-card dc-stat"><header><span>오류율</span><span class="dc-iconbox"><i class="dc-icon dc-icon--log" aria-hidden="true"></i></span></header><strong>0.42%</strong><p class="dc-delta dc-delta--up">-0.10p 어제 대비</p></article><article class="dc-card dc-stat"><header><span>p95 응답</span><span class="dc-iconbox"><i class="dc-icon dc-icon--globe" aria-hidden="true"></i></span></header><strong>182<small>ms</small></strong><p class="dc-delta dc-delta--down">+24ms 어제 대비</p></article></div>
-  <div class="dc-grid dc-grid--2-1">
-    <section class="dc-card"><header class="dc-card__head"><h2>네트워크 트래픽</h2></header><div id="traffic"></div></section>
-    <section class="dc-card"><header class="dc-card__head"><h2>원격 접속 시간</h2><span class="dc-muted">최근 7일</span></header><div id="usage"></div></section>
+  <div class="ids-grid ids-grid--4"><article class="ids-card ids-stat"><header><span>온라인 머신</span><span class="ids-iconbox"><i class="ids-icon ids-icon--monitor" aria-hidden="true"></i></span></header><strong>3<small>/4</small></strong><p class="ids-delta ">1대 절전 중</p></article><article class="ids-card ids-stat"><header><span>요청 수</span><span class="ids-iconbox"><i class="ids-icon ids-icon--route" aria-hidden="true"></i></span></header><strong>128.4K</strong><p class="ids-delta ids-delta--up">+8.2% 어제 대비</p></article><article class="ids-card ids-stat"><header><span>오류율</span><span class="ids-iconbox"><i class="ids-icon ids-icon--log" aria-hidden="true"></i></span></header><strong>0.42%</strong><p class="ids-delta ids-delta--up">-0.10p 어제 대비</p></article><article class="ids-card ids-stat"><header><span>p95 응답</span><span class="ids-iconbox"><i class="ids-icon ids-icon--globe" aria-hidden="true"></i></span></header><strong>182<small>ms</small></strong><p class="ids-delta ids-delta--down">+24ms 어제 대비</p></article></div>
+  <div class="ids-grid ids-grid--2-1">
+    <section class="ids-card"><header class="ids-card__head"><h2>네트워크 트래픽</h2></header><div id="traffic"></div></section>
+    <section class="ids-card"><header class="ids-card__head"><h2>원격 접속 시간</h2><span class="ids-muted">최근 7일</span></header><div id="usage"></div></section>
   </div>
-  <section class="dc-card">
-    <header class="dc-card__head"><h2>머신</h2><div class="dc-tabs" id="filter" role="group" aria-label="필터" data-dc-toggle-group><button type="button" aria-pressed="true">전체 3</button><button type="button" aria-pressed="false">온라인 2</button><button type="button" aria-pressed="false">절전 1</button></div></header>
-    <div class="dc-scroll"><table class="dc-table"><thead><tr><th>이름</th><th>프로토콜</th><th>상태</th><th>IP</th><th>CPU</th><th><span class="dc-sr">동작</span></th></tr></thead><tbody><tr><th scope="row">workstation-01</th><td><code>RDP</code></td><td><span class="dc-badge dc-badge--ok">온라인</span></td><td class="dc-mono">192.0.2.11</td><td><span class="dc-meter" aria-hidden="true"><i style="width:62%"></i></span><span class="dc-mono">62%</span></td><td class="dc-table__actions"><button class="dc-btn dc-btn--secondary dc-btn--sm" type="button">접속</button><button class="dc-btn dc-btn--ghost dc-btn--icon dc-btn--sm" type="button" popovertarget="row-menu" aria-label="workstation-01 더보기"><i class="dc-icon dc-icon--more" aria-hidden="true"></i></button></td></tr><tr><th scope="row">build-server</th><td><code>SSH</code></td><td><span class="dc-badge dc-badge--warn">부하 높음</span></td><td class="dc-mono">192.0.2.24</td><td><span class="dc-meter" aria-hidden="true"><i style="width:91%"></i></span><span class="dc-mono">91%</span></td><td class="dc-table__actions"><button class="dc-btn dc-btn--secondary dc-btn--sm" type="button">접속</button><button class="dc-btn dc-btn--ghost dc-btn--icon dc-btn--sm" type="button" popovertarget="row-menu" aria-label="build-server 더보기"><i class="dc-icon dc-icon--more" aria-hidden="true"></i></button></td></tr><tr><th scope="row">lab-mini</th><td><code>RDP</code></td><td><span class="dc-badge dc-badge--off">절전</span></td><td class="dc-mono">192.0.2.37</td><td><span class="dc-meter" aria-hidden="true"><i style="width:0"></i></span><span class="dc-mono">0%</span></td><td class="dc-table__actions"><button class="dc-btn dc-btn--secondary dc-btn--sm" type="button">깨우기</button><button class="dc-btn dc-btn--ghost dc-btn--icon dc-btn--sm" type="button" popovertarget="row-menu" aria-label="lab-mini 더보기"><i class="dc-icon dc-icon--more" aria-hidden="true"></i></button></td></tr></tbody></table></div>
-    <div class="dc-menu" id="row-menu" popover><button type="button"><i class="dc-icon dc-icon--edit" aria-hidden="true"></i>설정 편집</button><button type="button"><i class="dc-icon dc-icon--power" aria-hidden="true"></i>절전</button><hr><button type="button"><i class="dc-icon dc-icon--trash" aria-hidden="true"></i>삭제</button></div>
+  <section class="ids-card">
+    <header class="ids-card__head"><h2>머신</h2><div class="ids-tabs" id="filter" role="group" aria-label="필터" data-ids-toggle-group><button type="button" aria-pressed="true">전체 3</button><button type="button" aria-pressed="false">온라인 2</button><button type="button" aria-pressed="false">절전 1</button></div></header>
+    <div class="ids-scroll"><table class="ids-table"><thead><tr><th>이름</th><th>프로토콜</th><th>상태</th><th>IP</th><th>CPU</th><th><span class="ids-sr">동작</span></th></tr></thead><tbody><tr><th scope="row">workstation-01</th><td><code>RDP</code></td><td><span class="ids-badge ids-badge--ok">온라인</span></td><td class="ids-mono">192.0.2.11</td><td><span class="ids-meter" aria-hidden="true"><i style="width:62%"></i></span><span class="ids-mono">62%</span></td><td class="ids-table__actions"><button class="ids-btn ids-btn--secondary ids-btn--sm" type="button">접속</button><button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" popovertarget="row-menu" aria-label="workstation-01 더보기"><i class="ids-icon ids-icon--more" aria-hidden="true"></i></button></td></tr><tr><th scope="row">build-server</th><td><code>SSH</code></td><td><span class="ids-badge ids-badge--warn">부하 높음</span></td><td class="ids-mono">192.0.2.24</td><td><span class="ids-meter" aria-hidden="true"><i style="width:91%"></i></span><span class="ids-mono">91%</span></td><td class="ids-table__actions"><button class="ids-btn ids-btn--secondary ids-btn--sm" type="button">접속</button><button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" popovertarget="row-menu" aria-label="build-server 더보기"><i class="ids-icon ids-icon--more" aria-hidden="true"></i></button></td></tr><tr><th scope="row">lab-mini</th><td><code>RDP</code></td><td><span class="ids-badge ids-badge--off">절전</span></td><td class="ids-mono">192.0.2.37</td><td><span class="ids-meter" aria-hidden="true"><i style="width:0"></i></span><span class="ids-mono">0%</span></td><td class="ids-table__actions"><button class="ids-btn ids-btn--secondary ids-btn--sm" type="button">깨우기</button><button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" popovertarget="row-menu" aria-label="lab-mini 더보기"><i class="ids-icon ids-icon--more" aria-hidden="true"></i></button></td></tr></tbody></table></div>
+    <div class="ids-menu" id="row-menu" popover><button type="button"><i class="ids-icon ids-icon--edit" aria-hidden="true"></i>설정 편집</button><button type="button"><i class="ids-icon ids-icon--power" aria-hidden="true"></i>절전</button><hr><button type="button"><i class="ids-icon ids-icon--trash" aria-hidden="true"></i>삭제</button></div>
   </section>
-  <section class="dc-card"><header class="dc-card__head"><h2>최근 활동</h2></header><ul class="dc-list"><li><span class="dc-iconbox"><i class="dc-icon dc-icon--user" aria-hidden="true"></i></span><div><b>workstation-01에 접속</b><span>RDP · 192.0.2.101</span></div><time>14:32</time></li><li><span class="dc-iconbox"><i class="dc-icon dc-icon--power" aria-hidden="true"></i></span><div><b>lab-mini 절전 전환</b><span>자동 정책</span></div><time>13:05</time></li><li><span class="dc-iconbox"><i class="dc-icon dc-icon--key" aria-hidden="true"></i></span><div><b>SSH 키 교체</b><span>build-server</span></div><time>어제</time></li></ul></section>
+  <section class="ids-card"><header class="ids-card__head"><h2>최근 활동</h2></header><ul class="ids-list"><li><span class="ids-iconbox"><i class="ids-icon ids-icon--user" aria-hidden="true"></i></span><div><b>workstation-01에 접속</b><span>RDP · 192.0.2.101</span></div><time>14:32</time></li><li><span class="ids-iconbox"><i class="ids-icon ids-icon--power" aria-hidden="true"></i></span><div><b>lab-mini 절전 전환</b><span>자동 정책</span></div><time>13:05</time></li><li><span class="ids-iconbox"><i class="ids-icon ids-icon--key" aria-hidden="true"></i></span><div><b>SSH 키 교체</b><span>build-server</span></div><time>어제</time></li></ul></section>
 </main>
-<footer class="dc-footer">
-  <div class="dc-footer__brand"><span class="dc-logo dc-logo--full" role="img" aria-label="IT DICE"></span><span>© 2026 IT DICE. All rights reserved.</span></div>
+<footer class="ids-footer">
+  <div class="ids-footer__brand"><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span><span>© 2026 IT DICE. All rights reserved.</span></div>
   <nav aria-label="하단 메뉴"><a href="#todo">서비스 상태</a><a href="#todo">문서</a><a href="#todo">개인정보처리방침</a></nav>
-  <span class="dc-footer__version">Cloud Console v1.0.0</span>
+  <span class="ids-footer__version">Cloud Console v1.0.0</span>
 </footer>
 </div>
 <script>
@@ -72,21 +72,21 @@ const PERIODS = {
 };
 function traffic(key) {
   const d = PERIODS[key];
-  ITDice.lineChart(document.getElementById("traffic"), {
+  IDS.lineChart(document.getElementById("traffic"), {
     title: d.title, unit: "GB", labels: d.labels,
     series: [{ name: "수신", values: d.rx }, { name: "송신", values: d.tx }]
   });
 }
 traffic("24h");
-document.getElementById("period").addEventListener("dc-change", function (e) { traffic(e.detail.button.textContent); });
-document.getElementById("filter").addEventListener("dc-change", function (e) {
+document.getElementById("period").addEventListener("ids-change", function (e) { traffic(e.detail.button.textContent); });
+document.getElementById("filter").addEventListener("ids-change", function (e) {
   const want = e.detail.button.textContent.split(" ")[0];
-  document.querySelectorAll(".dc-table tbody tr").forEach(function (row) {
-    const asleep = row.querySelector(".dc-badge--off") !== null;
+  document.querySelectorAll(".ids-table tbody tr").forEach(function (row) {
+    const asleep = row.querySelector(".ids-badge--off") !== null;
     row.hidden = (want === "온라인" && asleep) || (want === "절전" && !asleep);
   });
 });
-ITDice.columnChart(document.getElementById("usage"), {
+IDS.columnChart(document.getElementById("usage"), {
   unit: "h", labels: ["월", "화", "수", "목", "금", "토", "일"], values: [5.2, 6.8, 4.1, 7.4, 6, 2.3, 1.5]
 });
 </script>

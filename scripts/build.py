@@ -7,7 +7,7 @@
 #               사용법: python3 scripts/build.py            dist/ 갱신
 #                       python3 scripts/build.py --release  releases/<버전>/ 고정본 추가
 # Created     : 2026-12-08
-# Last Updated: 2026-12-11
+# Last Updated: 2026-12-19
 # ------------------------------------------------------------------
 import base64
 import html
@@ -24,7 +24,7 @@ SRC = ROOT / "src"
 ASSETS = ROOT / "assets"
 VERSION = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
 MAJOR = VERSION.split(".")[0]
-BANNER = f"/*! IT DICE Design v{VERSION} | 생성 파일: scripts/build.py. 직접 고치지 않는다 */\n"
+BANNER = f"/*! itdice-design v{VERSION} | 생성 파일: scripts/build.py. 직접 고치지 않는다 */\n"
 
 COMPONENTS = ["button", "card", "field", "data", "feedback", "nav", "screens"]
 
@@ -99,7 +99,7 @@ def load_tokens():
 
 
 def css_name(path):
-    return "--dc-" + "-".join(path)
+    return "--ids-" + "-".join(path)
 
 
 def css_value(tokens, kind, value):
@@ -140,17 +140,17 @@ def tailwind_css(tokens):
             continue
         # breakpoint는 media query에 들어가서 var()를 쓸 수 없다
         value = node["$value"] if group == "breakpoint" else f"var({css_name(path)})"
-        theme.append(f"  --{mapping[group]}-dc-{name}: {value};")
+        theme.append(f"  --{mapping[group]}-ids-{name}: {value};")
     return (BANNER + "/* Tailwind v4: @import \"tailwindcss\"; 다음에 이 파일을 import 한다.\n"
-            "   예) bg-dc-surface text-dc-muted rounded-dc-md shadow-dc-card font-dc-mono */\n"
-            '@import "./itdice.tokens.css";\n\n@theme inline {\n' + "\n".join(theme) + "\n}\n")
+            "   예) bg-ids-surface text-ids-muted rounded-ids-md shadow-ids-card font-ids-mono */\n"
+            '@import "./itdice-design.tokens.css";\n\n@theme inline {\n' + "\n".join(theme) + "\n}\n")
 
 
 def tokens_doc(tokens):
     titles = {"color": "색", "font": "글꼴", "text": "글자 크기", "space": "간격", "radius": "모서리",
               "size": "크기", "shadow": "그림자", "motion": "동작 시간", "breakpoint": "분기점"}
     out = ["<!-- 생성 파일: scripts/build.py. tokens/tokens.json을 고친 뒤 다시 만든다 -->", "# 토큰", "",
-           "CSS에서는 `var(--dc-…)`로 쓴다. hex 값을 직접 적지 않는다."]
+           "CSS에서는 `var(--ids-…)`로 쓴다. hex 값을 직접 적지 않는다."]
     figures = {"color": "colors", "text": "typography", "radius": "shape"}
     group = None
     for path, (kind, node) in tokens.items():
@@ -187,19 +187,19 @@ def data_uri(svg):
 
 def glyph_css():
     """로고와 아이콘을 CSS mask로 넣는다. 다른 도메인에서도 CORS 없이 currentColor로 칠해진다."""
-    out = [".dc-logo, .dc-icon { display: inline-block; flex: none; background-color: currentColor; "
-           "-webkit-mask: var(--dc-glyph) center / contain no-repeat; mask: var(--dc-glyph) center / contain no-repeat; }",
-           ".dc-icon { width: 16px; height: 16px; vertical-align: -3px; }"]
+    out = [".ids-logo, .ids-icon { display: inline-block; flex: none; background-color: currentColor; "
+           "-webkit-mask: var(--ids-glyph) center / contain no-repeat; mask: var(--ids-glyph) center / contain no-repeat; }",
+           ".ids-icon { width: 16px; height: 16px; vertical-align: -3px; }"]
     for name, (filename, height) in LOGOS.items():
         svg = read(ASSETS / "logo" / filename)
         _, _, w, h = map(float, re.search(r'viewBox="([^"]+)"', svg).group(1).split())
         svg = re.sub(r' role="img" aria-label="IT DICE"', "", svg).replace("currentColor", "#000").replace('"', "'")
-        out.append(f".dc-logo--{name} {{ height: {height}px; aspect-ratio: {w / h:.4f}; --dc-glyph: {data_uri(svg)}; }}")
+        out.append(f".ids-logo--{name} {{ height: {height}px; aspect-ratio: {w / h:.4f}; --ids-glyph: {data_uri(svg)}; }}")
     for name, d in ICONS.items():
         svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='1.6' "
                f"stroke-linecap='round' stroke-linejoin='round'><path d='{d}'/></svg>")
-        out.append(f".dc-icon--{name} {{ --dc-glyph: {data_uri(svg)}; }}")
-    out.append("@media (forced-colors: active) { .dc-logo, .dc-icon { forced-color-adjust: none; background-color: CanvasText; } }")
+        out.append(f".ids-icon--{name} {{ --ids-glyph: {data_uri(svg)}; }}")
+    out.append("@media (forced-colors: active) { .ids-logo, .ids-icon { forced-color-adjust: none; background-color: CanvasText; } }")
     return "\n".join(out) + "\n"
 
 
@@ -240,10 +240,10 @@ def error_pages(core_css, script):
             is_default = code == "default"
             page_title = f"{title} | IT DICE" if is_default else f"{code} · {title} | IT DICE"
             big = ui["error"] if is_default else code
-            word = " dc-error__code--word" if is_default else ""
+            word = " ids-error__code--word" if is_default else ""
             e = html.escape
             (out / f"{code}.html").write_text(f"""<!doctype html>
-<!-- IT DICE Design v{VERSION} 생성 파일: scripts/build.py -->
+<!-- itdice-design v{VERSION} 생성 파일: scripts/build.py -->
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
@@ -253,20 +253,20 @@ def error_pages(core_css, script):
 <link rel="icon" href="{favicon}">
 <style>{css}</style>
 </head>
-<body class="dc-page">
-<main class="dc-frame dc-error">
-<canvas class="dc-plexus" aria-hidden="true"></canvas>
-<header><span class="dc-logo dc-logo--full" role="img" aria-label="IT DICE"></span></header>
-<div class="dc-error__body">
-<div class="dc-error__code{word}">{e(big)}</div>
+<body class="ids-page">
+<main class="ids-frame ids-error">
+<canvas class="ids-plexus" aria-hidden="true"></canvas>
+<header><span class="ids-logo ids-logo--full" role="img" aria-label="IT DICE"></span></header>
+<div class="ids-error__body">
+<div class="ids-error__code{word}">{e(big)}</div>
 <h1>{e(title)}</h1>
 <p>{e(desc)}</p>
-<div class="dc-row">
-<a class="dc-btn dc-btn--primary" href="" data-dc-retry data-dc-busy-label="{e(ui['retrying'])}"><i class="dc-icon dc-icon--retry"></i><span>{e(ui['retry'])}</span></a>
-<a class="dc-btn dc-btn--secondary" href="https://itdice.net/"><i class="dc-icon dc-icon--home"></i>{e(ui['home'])}</a>
+<div class="ids-row">
+<a class="ids-btn ids-btn--primary" href="" data-ids-retry data-ids-busy-label="{e(ui['retrying'])}"><i class="ids-icon ids-icon--retry"></i><span>{e(ui['retry'])}</span></a>
+<a class="ids-btn ids-btn--secondary" href="https://itdice.net/"><i class="ids-icon ids-icon--home"></i>{e(ui['home'])}</a>
 </div>
 </div>
-<footer class="dc-meta"><span data-url hidden><b>{e(ui['url'])}</b><i></i></span><span data-time hidden><b>{e(ui['time'])}</b><i></i></span></footer>
+<footer class="ids-meta"><span data-url hidden><b>{e(ui['url'])}</b><i></i></span><span data-time hidden><b>{e(ui['time'])}</b><i></i></span></footer>
 </main>
 <script>{script}</script>
 <script>
@@ -293,7 +293,7 @@ def main():
     shutil.copy(ROOT / "vendor/modern-normalize.LICENSE", DIST / "licenses")
 
     variables = tokens_css(tokens)
-    # IDE가 var(--dc-…)를 해석·자동완성할 수 있게 원본 폴더에도 둔다. 빌드 입력으로는 쓰지 않는다
+    # IDE가 var(--ids-…)를 해석·자동완성할 수 있게 원본 폴더에도 둔다. 빌드 입력으로는 쓰지 않는다
     (SRC / "css/tokens.generated.css").write_text(
         "/* 생성 파일: scripts/build.py. tokens/tokens.json을 고친다 */\n" + variables, encoding="utf-8")
     normalize = read(ROOT / "vendor/modern-normalize.css")
@@ -302,15 +302,15 @@ def main():
     core = layers(variables, normalize, base, components)
     full = BANNER + font_css() + core
 
-    (DIST / "itdice.tokens.css").write_text(BANNER + variables +
+    (DIST / "itdice-design.tokens.css").write_text(BANNER + variables +
                                             ':root[data-theme="light"] { color-scheme: light; }\n'
                                             ':root[data-theme="dark"] { color-scheme: dark; }\n', encoding="utf-8")
-    (DIST / "itdice.css").write_text(full, encoding="utf-8")
-    (DIST / "itdice.min.css").write_text(BANNER + minify(full.removeprefix(BANNER)), encoding="utf-8")
+    (DIST / "itdice-design.css").write_text(full, encoding="utf-8")
+    (DIST / "itdice-design.min.css").write_text(BANNER + minify(full.removeprefix(BANNER)), encoding="utf-8")
     (DIST / "tailwind.css").write_text(tailwind_css(tokens), encoding="utf-8")
     shutil.copy(ROOT / "tokens/tokens.json", DIST / "tokens.json")
-    script = read(SRC / "js/itdice.js")
-    (DIST / "itdice.js").write_text(BANNER + script, encoding="utf-8")
+    script = read(SRC / "js/itdice-design.js")
+    (DIST / "itdice-design.js").write_text(BANNER + script, encoding="utf-8")
     error_pages(core, script)
     (ROOT / "docs/tokens.md").write_text(tokens_doc(tokens), encoding="utf-8")
 

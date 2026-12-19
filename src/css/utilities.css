@@ -2,38 +2,38 @@
  * File        : src/css/utilities.css
  * Description : 배치 보조 클래스. 로고·아이콘 클래스는 scripts/build.py가 뒤에 덧붙인다
  * Created     : 2026-12-08
- * Last Updated: 2026-12-09
+ * Last Updated: 2026-12-19
  */
-.dc-grid { display: grid; gap: 14px; align-items: stretch; }
-.dc-grid > * { min-width: 0; }
-.dc-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.dc-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.dc-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.dc-grid--2-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-.dc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.dc-row--end { justify-content: flex-end; }
-.dc-row--between { justify-content: space-between; }
-.dc-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.dc-muted { color: var(--dc-color-muted); }
-.dc-mono { font-family: var(--dc-font-mono), monospace; font-variant-numeric: tabular-nums; }
-.dc-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ids-grid { display: grid; gap: 14px; align-items: stretch; }
+.ids-grid > * { min-width: 0; }
+.ids-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ids-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ids-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ids-grid--2-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.ids-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ids-row--end { justify-content: flex-end; }
+.ids-row--between { justify-content: space-between; }
+.ids-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ids-muted { color: var(--ids-color-muted); }
+.ids-mono { font-family: var(--ids-font-mono), monospace; font-variant-numeric: tabular-nums; }
+.ids-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 1100px) {
-  .dc-grid--2, .dc-grid--2-1, .dc-grid--3 { grid-template-columns: minmax(0, 1fr); }
-  .dc-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ids-grid--2, .ids-grid--2-1, .ids-grid--3 { grid-template-columns: minmax(0, 1fr); }
+  .ids-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
-  .dc-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--dc-space-3); }
+  .ids-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ids-space-3); }
 }
 
 /* 터치 환경: 누르는 대상은 40px 이상, 입력 글자는 16px 이상(iOS 자동 확대 방지) */
 @media (pointer: coarse) {
-  :root { --dc-size-control-sm: 40px; }
-  .dc-input, .dc-search input, .dc-fieldrow select { font-size: 16px; }
-  .dc-segmented button, .dc-tabs button, .dc-gnb a, .dc-pager button, .dc-pager a, .dc-menu > *:not(hr) { min-height: 40px; }
-  .dc-gnb a, .dc-tabs button { display: inline-flex; align-items: center; }
-  .dc-pager button, .dc-pager a { min-width: 40px; }
-  .dc-check, .dc-switch, .dc-chart__table summary { min-height: 40px; }
-  .dc-chart__table summary { line-height: 40px; }
-  .dc-brand, .dc-crumb a, .dc-footer nav a, .dc-login__form .dc-row a { display: inline-flex; align-items: center; min-height: 40px; }
+  :root { --ids-size-control-sm: 40px; }
+  .ids-input, .ids-search input, .ids-fieldrow select { font-size: 16px; }
+  .ids-segmented button, .ids-tabs button, .ids-gnb a, .ids-pager button, .ids-pager a, .ids-menu > *:not(hr) { min-height: 40px; }
+  .ids-gnb a, .ids-tabs button { display: inline-flex; align-items: center; }
+  .ids-pager button, .ids-pager a { min-width: 40px; }
+  .ids-check, .ids-switch, .ids-chart__table summary { min-height: 40px; }
+  .ids-chart__table summary { line-height: 40px; }
+  .ids-brand, .ids-crumb a, .ids-footer nav a, .ids-login__form .ids-row a { display: inline-flex; align-items: center; min-height: 40px; }
 }

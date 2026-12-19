@@ -1,0 +1,55 @@
+/*! itdice-design v1.0.0 | 생성 파일: scripts/build.py. 직접 고치지 않는다 */
+:root {
+  color-scheme: light dark;
+  --ids-color-bg: light-dark(#eceded, #0d0d0f);
+  --ids-color-surface: light-dark(#ffffff, #000000);
+  --ids-color-sunken: light-dark(#f3f3f4, #141417);
+  --ids-color-fg: light-dark(#0b0b0c, #f4f4f5);
+  --ids-color-muted: light-dark(#63636a, #9a9aa2);
+  --ids-color-line: light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.12));
+  --ids-color-line-strong: light-dark(rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.28));
+  --ids-color-accent: var(--ids-color-fg);
+  --ids-color-on-accent: var(--ids-color-surface);
+  --ids-color-ok: light-dark(#17703a, #52c47c);
+  --ids-color-warn: light-dark(#8a5a00, #e3ae3d);
+  --ids-color-err: light-dark(#b3261e, #ff7a70);
+  --ids-color-info: light-dark(#1d57b8, #7aa8ff);
+  --ids-color-chart-1: var(--ids-color-fg);
+  --ids-color-chart-2: light-dark(#4f7fd6, #6f9cef);
+  --ids-color-chart-3: light-dark(#85858c, #7c7c85);
+  --ids-font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --ids-font-mono: Hack, "Pretendard Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ids-text-xs: 12px;
+  --ids-text-sm: 13px;
+  --ids-text-md: 14px;
+  --ids-text-lg: 16px;
+  --ids-text-xl: 22px;
+  --ids-text-2xl: 30px;
+  --ids-text-3xl: 34px;
+  --ids-space-1: 4px;
+  --ids-space-2: 8px;
+  --ids-space-3: 12px;
+  --ids-space-4: 16px;
+  --ids-space-5: 22px;
+  --ids-space-6: 32px;
+  --ids-space-7: 48px;
+  --ids-radius-xs: 6px;
+  --ids-radius-sm: 12px;
+  --ids-radius-md: 22px;
+  --ids-radius-lg: 28px;
+  --ids-radius-pill: 999px;
+  --ids-size-control-sm: 32px;
+  --ids-size-control: 40px;
+  --ids-size-control-lg: 48px;
+  --ids-size-topbar: 64px;
+  --ids-size-rail: 92px;
+  --ids-size-content: 1440px;
+  --ids-shadow-card: 0 10px 30px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.5));
+  --ids-shadow-overlay: 0 16px 40px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.6));
+  --ids-motion-fast: 150ms;
+  --ids-motion-base: 200ms;
+  --ids-breakpoint-mobile: 720px;
+  --ids-breakpoint-tablet: 1100px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

@@ -4,7 +4,7 @@ File        : templates/login.html
 Description : 로그인 화면. 폼 action과 SSO 링크는 서비스에서 채운다
               서비스에 복사한 뒤 ../dist/ 를 https://design.itdice.net/v1/ 로 바꾼다.
 Created     : 2026-12-08
-Last Updated: 2026-12-09
+Last Updated: 2026-12-19
 -->
 <html lang="ko">
 <head>
@@ -16,37 +16,37 @@ Last Updated: 2026-12-09
 <link rel="icon" href="../dist/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../dist/favicon/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../dist/favicon/apple-touch-icon.png">
-<link rel="stylesheet" href="../dist/itdice.css">
-<script src="../dist/itdice.js"></script>
+<link rel="stylesheet" href="../dist/itdice-design.css">
+<script src="../dist/itdice-design.js"></script>
 </head>
-<body class="dc-page">
+<body class="ids-page">
 <!-- href="#todo": 아직 연결하지 않은 자리. 서비스에서 실제 주소로 바꾼다 -->
 <span id="todo" hidden></span>
-<main class="dc-frame dc-login">
-  <div class="dc-login__aside">
-    <canvas class="dc-plexus" aria-hidden="true"></canvas>
-    <span class="dc-logo dc-logo--mark" style="height:56px;align-self:flex-start" aria-hidden="true"></span>
+<main class="ids-frame ids-login">
+  <div class="ids-login__aside">
+    <canvas class="ids-plexus" aria-hidden="true"></canvas>
+    <span class="ids-logo ids-logo--mark" style="height:56px;align-self:flex-start" aria-hidden="true"></span>
     <p><b>IT DICE Cloud</b>내 머신과 서비스를 한 곳에서.</p>
   </div>
-  <form class="dc-login__form" method="post" data-dc-busy>
-    <span class="dc-logo dc-logo--full" style="align-self:flex-start" role="img" aria-label="IT DICE"></span>
+  <form class="ids-login__form" method="post" data-ids-busy>
+    <span class="ids-logo ids-logo--full" style="align-self:flex-start" role="img" aria-label="IT DICE"></span>
     <h1>로그인</h1>
-    <label class="dc-field"><span>아이디</span><input class="dc-input" name="username" autocomplete="username" placeholder="아이디 또는 이메일" required></label>
-    <label class="dc-field"><span>비밀번호</span><input class="dc-input" name="password" type="password" autocomplete="current-password" required></label>
-    <!-- 실패 시: <div class="dc-alert dc-alert--err" role="alert"><b>로그인할 수 없어요</b><span>아이디 또는 비밀번호를 확인해 주세요.</span></div> -->
-    <div class="dc-row dc-row--between"><label class="dc-check"><input type="checkbox" name="remember">로그인 유지</label><a href="#todo">비밀번호 찾기</a></div>
-    <button class="dc-btn dc-btn--primary dc-btn--lg dc-btn--block">로그인</button>
-    <div class="dc-divider">또는</div>
-    <a class="dc-btn dc-btn--secondary dc-btn--lg dc-btn--block" href="#todo"><i class="dc-icon dc-icon--key" aria-hidden="true"></i>IT DICE SSO로 계속</a>
-    <p class="dc-muted">접속 권한이 필요하면 관리자에게 요청해 주세요.</p>
+    <label class="ids-field"><span>아이디</span><input class="ids-input" name="username" autocomplete="username" placeholder="아이디 또는 이메일" required></label>
+    <label class="ids-field"><span>비밀번호</span><input class="ids-input" name="password" type="password" autocomplete="current-password" required></label>
+    <!-- 실패 시: <div class="ids-alert ids-alert--err" role="alert"><b>로그인할 수 없어요</b><span>아이디 또는 비밀번호를 확인해 주세요.</span></div> -->
+    <div class="ids-row ids-row--between"><label class="ids-check"><input type="checkbox" name="remember">로그인 유지</label><a href="#todo">비밀번호 찾기</a></div>
+    <button class="ids-btn ids-btn--primary ids-btn--lg ids-btn--block">로그인</button>
+    <div class="ids-divider">또는</div>
+    <a class="ids-btn ids-btn--secondary ids-btn--lg ids-btn--block" href="#todo"><i class="ids-icon ids-icon--key" aria-hidden="true"></i>IT DICE SSO로 계속</a>
+    <p class="ids-muted">접속 권한이 필요하면 관리자에게 요청해 주세요.</p>
   </form>
 </main>
 <script>
 /* 예시 화면: 서버로 보내지 않고 로딩 상태만 보여준다. 서비스에서는 지운다 */
 document.querySelector("form").addEventListener("submit", function (e) {
   e.preventDefault();
-  ITDice.busy(e.submitter);
-  setTimeout(ITDice.idle, 1200);
+  IDS.busy(e.submitter);
+  setTimeout(IDS.idle, 1200);
 });
 </script>
 </body>
