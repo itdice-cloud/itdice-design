@@ -1,4 +1,4 @@
-/*! itdice-design v1.1.0 | 생성 파일: scripts/build.py. 직접 고치지 않는다 */
+/*! itdice-design v1.1.1 | 생성 파일: scripts/build.py. 직접 고치지 않는다 */
 /*
 Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard.
 https://github.com/orioncactus/pretendard
@@ -931,8 +931,8 @@ http://scripts.sil.org/OFL
 @font-face { font-family: "Hack"; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/hack/hack-bold-subset.woff2) format("woff2"); }
 @font-face { font-family: "Hack"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/hack/hack-italic-subset.woff2) format("woff2"); }
 @font-face { font-family: "Hack"; font-weight: 700; font-style: italic; font-display: swap; src: url(fonts/hack/hack-bolditalic-subset.woff2) format("woff2"); }
-@layer dc.reset, dc.tokens, dc.base, dc.components, dc.utilities;
-@layer dc.reset {
+@layer ids.reset, ids.tokens, ids.base, ids.components, ids.utilities;
+@layer ids.reset {
 /*! modern-normalize v3.0.1 | MIT License | https://github.com/sindresorhus/modern-normalize */
 
 /*
@@ -1147,7 +1147,7 @@ summary {
 	display: list-item;
 }
 }
-@layer dc.tokens {
+@layer ids.tokens {
 :root {
   color-scheme: light dark;
   --ids-color-bg: light-dark(#eceded, #0d0d0f);
@@ -1201,7 +1201,7 @@ summary {
   --ids-breakpoint-tablet: 1100px;
 }
 }
-@layer dc.base {
+@layer ids.base {
 :root { color-scheme: light dark; }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -1235,7 +1235,7 @@ img, svg, canvas { max-width: 100%; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 }
-@layer dc.components {
+@layer ids.components {
 .ids-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   height: var(--ids-size-control); padding: 0 18px;
@@ -1683,7 +1683,7 @@ button.ids-avatar:hover { border-color: var(--ids-color-line-strong); }
   .ids-error::after { background: linear-gradient(0deg, var(--ids-color-surface) 0%, color-mix(in srgb, var(--ids-color-surface) 85%, transparent) 45%, transparent 75%); }
 }
 }
-@layer dc.utilities {
+@layer ids.utilities {
 .ids-grid { display: grid; gap: 14px; align-items: stretch; }
 .ids-grid > * { min-width: 0; }
 .ids-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

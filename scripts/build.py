@@ -228,10 +228,10 @@ def font_css():
 
 
 def layers(tokens, normalize, base, components):
-    return ("@layer dc.reset, dc.tokens, dc.base, dc.components, dc.utilities;\n"
-            f"@layer dc.reset {{\n{normalize}}}\n@layer dc.tokens {{\n{tokens}}}\n"
-            f"@layer dc.base {{\n{base}}}\n@layer dc.components {{\n{components}}}\n"
-            f"@layer dc.utilities {{\n{strip_header(read(SRC / 'css/utilities.css'))}{glyph_css()}}}\n")
+    return ("@layer ids.reset, ids.tokens, ids.base, ids.components, ids.utilities;\n"
+            f"@layer ids.reset {{\n{normalize}}}\n@layer ids.tokens {{\n{tokens}}}\n"
+            f"@layer ids.base {{\n{base}}}\n@layer ids.components {{\n{components}}}\n"
+            f"@layer ids.utilities {{\n{strip_header(read(SRC / 'css/utilities.css'))}{glyph_css()}}}\n")
 
 
 def minify(css):

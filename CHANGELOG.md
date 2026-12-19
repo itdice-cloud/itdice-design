@@ -6,6 +6,13 @@ Last Updated: 2026-12-19
 -->
 # 변경 내역
 
+## 1.1.1
+
+이름 규칙 정리. 화면과 동작은 같다.
+
+- CSS 레이어 이름을 `dc.*`에서 `ids.*`로 바꿨다(`ids.reset`, `ids.tokens`, `ids.base`, `ids.components`, `ids.utilities`). 서비스 CSS가 이 레이어 이름을 직접 쓰고 있었다면 맞춰서 바꾼다.
+- 문서 추가: `docs/adoption.md`(서비스 적용 가이드)
+
 ## 1.1.0
 
 새 요소를 추가했다. 1.0.0과 호환된다.
