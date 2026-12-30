@@ -2,7 +2,7 @@
 File        : docs/components.md
 Description : 컴포넌트 마크업
 Created     : 2026-12-08
-Last Updated: 2026-12-19
+Last Updated: 2026-12-30
 -->
 # 컴포넌트
 
@@ -213,6 +213,7 @@ if (await IDS.confirm({ title: "lab-mini를 삭제할까요?", message: "되돌�
 
 - 4초(`err`는 7초) 뒤에 사라지고, 마우스를 올리거나 포커스가 있으면 멈춘다. `timeout: 0`은 닫을 때까지 둔다. 최대 4개가 쌓인다.
 - 알림은 `aria-live`로 읽히고 `err`는 `role="alert"`다.
+- Drawer, 대화상자, 확인창이 열려 있는 동안에는 알림이 그 모달 안으로 옮겨 가서, 어두운 배경에 가리지 않고 눌러서 되돌릴 수 있다. 모달이 닫히면 원래 자리로 돌아간다. 서비스에서 따로 할 일은 없다.
 - `confirm`은 `true`/`false`를 돌려준다. `tone: "danger"`는 포커스가 **취소**에 있어서 Enter로 실수로 지우지 않는다.
 - 화면 안에 계속 남아야 하는 안내(폼 오류, 장애 공지)는 Toast가 아니라 `ids-alert`다.
 
