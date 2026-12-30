@@ -2,7 +2,7 @@
  * File        : site/site.css
  * Description : design.itdice.net 소개 사이트 전용 배치. 컴포넌트는 ids-* 를 그대로 쓰고 여기에는 페이지 배치만 둔다
  * Created     : 2026-12-11
- * Last Updated: 2026-12-19
+ * Last Updated: 2026-12-30
  */
 .site-main { display: flex; flex-direction: column; gap: 64px; width: 100%; max-width: 1180px; margin: 0 auto; padding: var(--ids-space-4) var(--ids-space-4) 72px; }
 .site-section { display: flex; flex-direction: column; gap: var(--ids-space-5); scroll-margin-top: calc(var(--ids-size-topbar) + 8px); }
@@ -44,7 +44,8 @@
 
 .site-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
 .site-shots a { display: flex; flex-direction: column; gap: 8px; text-decoration: none; }
-.site-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--ids-color-line); border-radius: var(--ids-radius-md); }
+/* 원본 비율이 제각각이라 같은 칸(3:2)에 맞추고, 화면의 왼쪽 위(상단바, 레일, 제목)가 보이게 오른쪽과 아래를 자른다 */
+.site-shots img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: left top; border: 1px solid var(--ids-color-line); border-radius: var(--ids-radius-md); }
 .site-shots a:hover img { border-color: var(--ids-color-line-strong); }
 .site-shots span { color: var(--ids-color-muted); font-size: var(--ids-text-sm); }
 .site-shots b { color: var(--ids-color-fg); }
