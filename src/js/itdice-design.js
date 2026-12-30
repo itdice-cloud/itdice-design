@@ -138,12 +138,19 @@
       if (open) open.close();
     }
   });
-  ["pointerover", "focusin"].forEach(function (name) {
-    document.addEventListener(name, function (e) {
-      const el = e.target.closest && e.target.closest(TIP_TARGET);
-      /* 이름표는 마우스와 키보드에서만 보인다. 터치는 손을 떼도 남아서 거슬린다 */
-      if (el && !(e.pointerType === "touch" && !el.dataset.idsTip)) showTip(el);
-    });
+  /* 포커스로 이름표를 띄우는 것은 Tab 으로 옮겨 왔을 때만이다.
+     Drawer 나 대화상자가 열리며 첫 버튼(닫기)이 자동으로 포커스를 받을 때, 마우스를 올리지 않았는데 뜨지 않게 한다 */
+  let tabbing = false;
+  document.addEventListener("keydown", function (e) { tabbing = e.key === "Tab"; }, true);
+  document.addEventListener("pointerdown", function () { tabbing = false; }, true);
+  document.addEventListener("pointerover", function (e) {
+    const el = e.target.closest && e.target.closest(TIP_TARGET);
+    /* 터치는 손을 떼도 남아서 거슬린다 */
+    if (el && !(e.pointerType === "touch" && !el.dataset.idsTip)) showTip(el);
+  });
+  document.addEventListener("focusin", function (e) {
+    const el = e.target.closest && e.target.closest(TIP_TARGET);
+    if (el && tabbing) showTip(el);
   });
   ["pointerout", "focusout"].forEach(function (name) {
     document.addEventListener(name, function (e) {
