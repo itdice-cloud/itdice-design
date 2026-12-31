@@ -122,13 +122,20 @@ button.ids-avatar:hover { border-color: var(--ids-color-line-strong); }
    전체 화면(Fullscreen API)과 몰입형(창 가득)이 모두 이 요소를 기준으로 한다 */
 .ids-stage { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 .ids-stage > .ids-viewer { flex: 1; max-height: none; aspect-ratio: auto; }
-.ids-stage:fullscreen { padding: 8px; background: var(--ids-color-bg); }
+.ids-stage:fullscreen { background: var(--ids-color-bg); }
 
 /* 몰입형(창 가득): 도구줄과 원격 화면만 남긴다. <html data-ids-immersive> 일 때 적용된다 */
 html[data-ids-immersive] .ids-topbar, html[data-ids-immersive] .ids-side, html[data-ids-immersive] .ids-footer,
 html[data-ids-immersive] .ids-crumb, html[data-ids-immersive] .ids-pagehead { display: none; }
 html[data-ids-immersive] .ids-shell { grid-template: "main" 1fr / minmax(0, 1fr); }
-html[data-ids-immersive] .ids-main { max-width: none; height: 100dvh; min-height: 0; padding: 8px; }
+html[data-ids-immersive] .ids-main { max-width: none; height: 100dvh; min-height: 0; padding: 0; }
+/* 스크롤이 필요 없는 화면이므로 스크롤바 자리(html의 scrollbar-gutter: stable)를 반납한다. 아니면 오른쪽에 밝은 띠가 남는다 */
+html[data-ids-immersive] { scrollbar-gutter: auto; overflow: hidden; }
+/* 창 가득·전체 화면: 둘레 여백과 둥근 모서리 없이 화면을 끝까지 채우고, 도구줄은 화면 위에 붙는 납작한 막대가 된다.
+   여백이 있으면 라이트 테마에서 검은 화면 둘레에 밝은 틀이 보인다 */
+:is(html[data-ids-immersive] .ids-stage, .ids-stage:fullscreen) { gap: 0; }
+:is(html[data-ids-immersive] .ids-stage, .ids-stage:fullscreen) > .ids-viewer { border-radius: 0; }
+:is(html[data-ids-immersive] .ids-stage, .ids-stage:fullscreen) > .ids-toolbar { border-radius: 0; border-width: 0 0 1px; }
 
 /* 도구줄 자동 숨김: <div class="ids-stage" data-ids-autohide> 이고 몰입형이나 전체 화면일 때만 적용된다.
    도구줄을 화면 위에 띄워 접어 두고(원격 화면이 도구줄 높이만큼 커진다) 위쪽의 작은 손잡이만 남긴다.
@@ -137,6 +144,7 @@ html[data-ids-immersive] .ids-main { max-width: none; height: 100dvh; min-height
 :is(html[data-ids-immersive] .ids-stage[data-ids-autohide], .ids-stage[data-ids-autohide]:fullscreen) { position: relative; }
 :is(html[data-ids-immersive] .ids-stage[data-ids-autohide], .ids-stage[data-ids-autohide]:fullscreen) > .ids-toolbar {
   position: absolute; top: var(--ids-space-3); left: 0; right: 0; z-index: 5; width: max-content; max-width: calc(100% - 2 * var(--ids-space-3)); margin-inline: auto;
+  border-width: 1px; border-radius: var(--ids-radius-md); /* 접힌 도구줄은 화면 위에 뜨는 막대라 납작하게 하지 않는다 */
   box-shadow: var(--ids-shadow-overlay); transform: translateY(calc(-100% - 24px)); opacity: 0; pointer-events: none;
   transition: transform var(--ids-motion-base), opacity var(--ids-motion-base);
 }
