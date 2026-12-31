@@ -65,6 +65,16 @@ button.ids-avatar:hover { border-color: var(--ids-color-line-strong); }
 .ids-footer nav a { text-decoration: none; }
 .ids-footer nav a:hover { color: var(--ids-color-fg); text-decoration: underline; }
 .ids-footer__version { font-family: var(--ids-font-mono), monospace; }
+/* 가운데 링크가 하단의 정중앙에 오게 3열(1fr auto 1fr)로 배치한다. 왼쪽 브랜드와 오른쪽 버전의 폭이 달라도 링크는 쏠리지 않는다.
+   세 덩어리가 한 줄에 들어가지 않는 1100px 이하에서는 세로로 쌓고 모두 가운데에 맞춘다 */
+@media (min-width: 1101px) {
+  .ids-footer:has(> nav) { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .ids-footer:has(> nav) > :last-child { justify-self: end; }
+}
+@media (max-width: 1100px) {
+  .ids-footer { flex-direction: column; justify-content: center; text-align: center; gap: var(--ids-space-3); }
+  .ids-footer__brand, .ids-footer nav { justify-content: center; }
+}
 
 @media (max-width: 1100px) {
   .ids-topbar { gap: var(--ids-space-3); }
