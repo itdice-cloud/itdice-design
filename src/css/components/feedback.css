@@ -2,7 +2,7 @@
  * File        : src/css/components/feedback.css
  * Description : 배지, 알림, 토스트, 빈 상태, 스켈레톤, 대화상자, 메뉴
  * Created     : 2026-12-08
- * Last Updated: 2026-12-19
+ * Last Updated: 2026-12-31
  */
 .ids-badge { --ids-tone: var(--ids-color-muted); display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--ids-radius-pill); background: color-mix(in srgb, var(--ids-tone) 12%, transparent); color: var(--ids-tone); font-size: var(--ids-text-xs); font-weight: 600; white-space: nowrap; }
 .ids-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -43,6 +43,8 @@ dialog.ids-dialog:not([open]) { display: none; }
 dialog.ids-dialog::backdrop { background: rgb(0 0 0 / .45); }
 
 .ids-menu { position: absolute; inset: auto; min-width: 180px; padding: 6px; background: var(--ids-color-surface); color: var(--ids-color-fg); border: 1px solid var(--ids-color-line); border-radius: var(--ids-radius-sm); box-shadow: var(--ids-shadow-overlay); }
+/* 띄우는 메뉴(popover)는 화면 폭에서 좌우 여백을 뺀 폭까지만 늘어난다. 정적으로 놓은 메뉴(미리보기 등)에는 걸지 않는다 */
+.ids-menu[popover] { max-width: calc(100% - 2 * var(--ids-space-4)); }
 .ids-menu > * { display: flex; align-items: center; gap: var(--ids-space-2); width: 100%; padding: 8px 10px; border-radius: 8px; text-align: left; text-decoration: none; }
 .ids-menu > :hover { background: var(--ids-color-sunken); }
 .ids-menu > hr { height: 1px; padding: 0; margin: 4px 0; border: 0; background: var(--ids-color-line); }
