@@ -2,9 +2,18 @@
 File        : CHANGELOG.md
 Description : 버전별 변경 내역
 Created     : 2026-12-08
-Last Updated: 2026-12-30
+Last Updated: 2026-12-31
 -->
 # 변경 내역
+
+## 1.3.0
+
+호환되는 추가.
+
+- **도구줄 자동 숨김**: 창 가득과 전체 화면에서 도구줄을 접어 화면을 더 크게 쓴다. 도구줄의 `data-ids-autohide-toggle` 버튼으로 켜고 끈다.
+  접으면 화면 위쪽에 작은 손잡이만 남고, 마우스를 위쪽에 가져가거나 키보드(Tab)로 도구줄에 들어오면 내려온다. 마우스로 버튼을 눌러 남은 포커스는 펼침을 유지하지 않는다. 선택은 `ids-autohide`로 저장된다.
+- 아이콘 `toolbar-hide` 추가.
+- 규칙 문서와 `templates/viewer.html` 갱신.
 
 ## 1.2.3
 

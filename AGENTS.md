@@ -2,7 +2,7 @@
 File        : AGENTS.md
 Description : AI 에이전트용 디자인 규칙
 Created     : 2026-12-08
-Last Updated: 2026-12-19
+Last Updated: 2026-12-31
 -->
 # AGENTS.md — itdice-design
 
@@ -54,7 +54,7 @@ IT DICE 서비스의 UI를 만들거나 고치는 AI 에이전트를 위한 규�
 - 고정 요소끼리 겹치지 않는다. 레일과 하단, 선택 바(`ids-bulkbar`)와 알림은 `ids-shell`과 `IDS.toast()`가 알아서 비켜 주므로, 직접 `position: fixed`로 비슷한 것을 만들지 않는다.
 - 같은 서비스의 화면은 같은 상단바를 쓴다. 좁은 화면에서 이동 메뉴를 숨기지 않는다. (예외: 원격 뷰어의 몰입형, `docs/layout.md`)
 - 상단 GNB는 **그 서비스 안**의 화면 이동이다. 다른 서비스로 가는 링크는 두지 않는다. 꼭 필요하면 사용자에게 먼저 확인받는다(`docs/layout.md`).
-- 원격 화면은 도구줄과 화면을 `ids-stage`로 묶는다. 전체 화면은 `ids-stage`를 대상으로 하고, 창 가득(몰입형)에서도 도구줄은 남긴다. 전체 화면 중에는 창 가득 버튼이 비활성화된다(`IDS`가 처리하므로 직접 끄지 않는다).
+- 원격 화면은 도구줄과 화면을 `ids-stage`로 묶는다. 전체 화면은 `ids-stage`를 대상으로 하고, 창 가득(몰입형)에서도 도구줄은 남긴다. 도구줄 자동 숨김(`data-ids-autohide-toggle`)은 이 두 상태에서만 켤 수 있고, `ids-stage`에 `data-ids-autohide`를 직접 붙이지 않는다. 전체 화면 중에는 창 가득 버튼이 비활성화된다(`IDS`가 처리하므로 직접 끄지 않는다).
 - 동작하지 않는 UI(단축키 표시, 눌러도 반응 없는 버튼)를 두지 않는다.
 - 되돌릴 수 없는 동작은 `await IDS.confirm({ tone: "danger" })`로 먼저 묻는다. 직접 `confirm()`이나 `alert()`를 쓰지 않는다.
 - 동작의 결과는 `IDS.toast()`로 알린다. 되돌릴 수 있으면 `action`으로 되돌리기를 준다. 화면에 계속 남아야 하는 안내만 `ids-alert`다.

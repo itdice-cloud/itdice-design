@@ -2,7 +2,7 @@
 File        : docs/components.md
 Description : 컴포넌트 마크업
 Created     : 2026-12-08
-Last Updated: 2026-12-30
+Last Updated: 2026-12-31
 -->
 # 컴포넌트
 
@@ -355,6 +355,23 @@ Esc, 닫기 버튼, 바깥 클릭으로 닫히고 열려 있는 동안 뒤 화�
 - 코드에서는 `IDS.setImmersive(true|false)`. 바뀔 때 `document`에서 `ids-immersive-change` 이벤트(`detail.on`)가 난다. 원격 화면 크기가 바뀌므로 이 이벤트나 `ResizeObserver`로 원격 해상도를 다시 맞춘다.
 - 뷰어 화면은 하단(`ids-footer`)을 넣지 않는다.
 
+### 도구줄 자동 숨김
+
+창 가득과 전체 화면에서 도구줄을 접어 화면을 더 크게 쓰는 선택 기능이다. 도구줄에 버튼 하나를 두면 `IDS`가 나머지를 처리한다.
+
+```html
+<button class="ids-btn ids-btn--ghost ids-btn--icon ids-btn--sm" type="button" aria-label="도구줄 자동 숨김" aria-pressed="false" data-ids-autohide-toggle disabled>
+  <i class="ids-icon ids-icon--toolbar-hide" aria-hidden="true"></i>
+</button>
+```
+
+- 버튼은 `ids-stage` 안에 둔다. 창 가득이나 전체 화면이 아니면 `IDS`가 비활성화하고, 그 상태가 되면 켠다. 처음 마크업에는 `disabled`를 적는다.
+- 켜면 `ids-stage`에 `data-ids-autohide`가 붙고, 도구줄이 화면 위로 접힌다. 화면 위쪽에 작은 손잡이만 남는다. `ids-stage`에 이 속성을 직접 붙이지 않는다.
+- 마우스를 화면 위쪽(24px)에 가져가거나 키보드(Tab)로 도구줄에 들어오면 내려온다. 마우스로 버튼을 눌러 남은 포커스로는 펼쳐 두지 않는다. 벗어나면 0.8초 뒤 접힌다. 터치에서는 위쪽을 누르면 내려온다.
+- 켠 직후와 창 가득·전체 화면에 들어간 직후에는 2.2초 동안 보여 준다.
+- 선택은 `localStorage "ids-autohide"`에 저장된다. 접고 펴면 원격 화면 크기가 도구줄 높이만큼 바뀐다.
+- 버튼 이름은 켜면 "도구줄 항상 표시", 끄면 "도구줄 자동 숨김"이 된다.
+
 ## JS API와 속성
 
 | API | 설명 |
@@ -386,5 +403,6 @@ Esc, 닫기 버튼, 바깥 클릭으로 닫히고 열려 있는 동안 뒤 화�
 | `data-ids-table`, `data-ids-sort`, `data-ids-select`, `data-ids-select-all`, `data-ids-bulkbar`, `data-ids-clear-selection` | 표의 정렬과 행 선택 |
 | `data-ids-fullscreen="선택자"` | 대상을 전체 화면으로 (원격 뷰어는 `#stage`) |
 | `data-ids-immersive-toggle` | 몰입형(창 가득) 전환. `<html data-ids-immersive>`가 붙는다 |
+| `data-ids-autohide-toggle` | 도구줄 자동 숨김 전환(`ids-stage` 안, 창 가득·전체 화면에서만 켜진다) |
 | `role="tablist"` | 패널 탭 (화살표, Home, End) |
 | `canvas.ids-plexus` | 네트워크 배경. 부모는 `position: relative`여야 한다 (`ids-frame`, `ids-login__aside`) |
