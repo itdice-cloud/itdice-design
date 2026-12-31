@@ -10,7 +10,7 @@ name: itdice-design
 services:
   web:
     build: .
-    image: itdice-design:1.3.5
+    image: itdice-design:1.3.6
     container_name: itdice-design-web
     restart: unless-stopped
     user: "1026:100"
