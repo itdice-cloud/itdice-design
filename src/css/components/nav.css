@@ -104,8 +104,18 @@ button.ids-avatar:hover { border-color: var(--ids-color-line-strong); }
 .ids-toolbar__sep { width: 1px; height: 20px; background: var(--ids-color-line-strong); }
 .ids-viewer { display: grid; place-items: center; min-height: 280px; max-height: calc(100dvh - 220px); aspect-ratio: 16 / 10; overflow: hidden; background: rgb(0 0 0); color: rgb(255 255 255 / .75); border-radius: var(--ids-radius-md); }
 .ids-viewer:fullscreen { width: 100%; max-height: none; height: 100%; aspect-ratio: auto; border-radius: 0; }
-/* 원격 화면은 키 입력을 받는 면이라, 입력하는 동안 포커스 테두리가 계속 보이면 거슬린다. 연결 상태는 도구줄이 알려 준다 */
-.ids-viewer:focus-visible { outline: none; }
+/* 원격 화면은 키 입력을 받는 면이라, 입력하는 동안(포커스가 있을 때) 포커스 테두리가 계속 보이면 거슬린다. 그래서 표시를 거꾸로 한다:
+   포커스가 *없을 때*(= 키 입력이 원격으로 가지 않을 때)만 연한 테두리와 아래 가운데의 안내 칩을 보여 준다.
+   tabindex 가 있는 원격 화면에만 적용된다. 안내 문구는 data-ids-hint 로 바꾼다 */
+.ids-viewer:focus, .ids-viewer:focus-visible { outline: none; }
+.ids-viewer[tabindex] { position: relative; }
+.ids-viewer[tabindex]:not(:focus) { outline: 1px solid rgb(255 255 255 / .3); outline-offset: -1px; }
+.ids-viewer[tabindex]:not(:focus)::after {
+  content: "화면을 누르면 입력해요"; position: absolute; left: 50%; bottom: var(--ids-space-4); transform: translateX(-50%); max-width: calc(100% - 2 * var(--ids-space-4));
+  padding: 5px 14px; background: var(--ids-color-surface); color: var(--ids-color-fg); border: 1px solid var(--ids-color-line-strong); border-radius: var(--ids-radius-pill);
+  font-size: var(--ids-text-xs); line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+}
+.ids-viewer[tabindex][data-ids-hint]:not(:focus)::after { content: attr(data-ids-hint); }
 .ids-toolbar .ids-btn[aria-pressed="true"] { background: var(--ids-color-sunken); color: var(--ids-color-fg); }
 
 /* 작업 영역: 도구줄 + 원격 화면. 평소에는 상단바 아래의 창을 가득 채우고,
