@@ -104,6 +104,8 @@ button.ids-avatar:hover { border-color: var(--ids-color-line-strong); }
 .ids-toolbar__sep { width: 1px; height: 20px; background: var(--ids-color-line-strong); }
 .ids-viewer { display: grid; place-items: center; min-height: 280px; max-height: calc(100dvh - 220px); aspect-ratio: 16 / 10; overflow: hidden; background: rgb(0 0 0); color: rgb(255 255 255 / .75); border-radius: var(--ids-radius-md); }
 .ids-viewer:fullscreen { width: 100%; max-height: none; height: 100%; aspect-ratio: auto; border-radius: 0; }
+/* 원격 화면은 키 입력을 받는 면이라, 입력하는 동안 포커스 테두리가 계속 보이면 거슬린다. 연결 상태는 도구줄이 알려 준다 */
+.ids-viewer:focus-visible { outline: none; }
 .ids-toolbar .ids-btn[aria-pressed="true"] { background: var(--ids-color-sunken); color: var(--ids-color-fg); }
 
 /* 작업 영역: 도구줄 + 원격 화면. 평소에는 상단바 아래의 창을 가득 채우고,
@@ -120,11 +122,12 @@ html[data-ids-immersive] .ids-main { max-width: none; height: 100dvh; min-height
 
 /* 도구줄 자동 숨김: <div class="ids-stage" data-ids-autohide> 이고 몰입형이나 전체 화면일 때만 적용된다.
    도구줄을 화면 위에 띄워 접어 두고(원격 화면이 도구줄 높이만큼 커진다) 위쪽의 작은 손잡이만 남긴다.
+   내려올 때는 전체 폭이 아니라 내용 폭의 작은 막대로 가운데에 뜬다(전체 폭이면 화면의 둥근 모서리가 막대 양 끝에 삐져나와 보인다).
    마우스를 위쪽에 가져가거나 키보드(Tab)로 도구줄에 들어오면 내려온다. 내려온 상태는 JS가 data-ids-toolbar-open으로 표시한다 */
 :is(html[data-ids-immersive] .ids-stage[data-ids-autohide], .ids-stage[data-ids-autohide]:fullscreen) { position: relative; }
 :is(html[data-ids-immersive] .ids-stage[data-ids-autohide], .ids-stage[data-ids-autohide]:fullscreen) > .ids-toolbar {
-  position: absolute; top: var(--ids-space-2); left: var(--ids-space-2); right: var(--ids-space-2); z-index: 5;
-  box-shadow: var(--ids-shadow-overlay); transform: translateY(calc(-100% - 16px)); opacity: 0; pointer-events: none;
+  position: absolute; top: var(--ids-space-3); left: 0; right: 0; z-index: 5; width: max-content; max-width: calc(100% - 2 * var(--ids-space-3)); margin-inline: auto;
+  box-shadow: var(--ids-shadow-overlay); transform: translateY(calc(-100% - 24px)); opacity: 0; pointer-events: none;
   transition: transform var(--ids-motion-base), opacity var(--ids-motion-base);
 }
 :is(html[data-ids-immersive] .ids-stage[data-ids-autohide], .ids-stage[data-ids-autohide]:fullscreen)[data-ids-toolbar-open] > .ids-toolbar { transform: none; opacity: 1; pointer-events: auto; }
